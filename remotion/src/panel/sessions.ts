@@ -82,6 +82,41 @@ export const SESSIONS = {
   zawaya: ZAWAYA('المحاماة والتدريب', ['المحاماة', 'والتدريب']),
   zawaya_law: ZAWAYA('أهمية المحاماة', ['أهمية', 'المحاماة']),
   zawaya_training: ZAWAYA('أهمية التدريب', ['أهمية', 'التدريب']),
+  // «التطلعات المستقبلية لتمكين ذوي الإعاقة» — 02.mp4
+  tamkeen: {
+    kicker: 'الجلسة الحوارية',
+    title: 'التطلعات المستقبلية لتمكين ذوي الإعاقة',
+    titleLines: ['التطلعات المستقبلية', 'لتمكين ذوي الإعاقة'],
+    event: EVENT,
+    dir: 'footage/panel/tamkeen',
+    postBg: 'footage/panel/tamkeen/bg02.jpg',
+    logos: [TARARWA],
+    host: 'host',
+    guests: ['kholoud', 'anwar', 'khaled'],
+    people: {
+      host: HOST,
+      kholoud: {name: 'أ. خلود المقيط', role: 'مدير إدارة مدارس التربية الخاصة بالتكليف', postRole: 'مدير إدارة مدارس\nالتربية الخاصة', side: 'right', pos: '50% 25%'},
+      anwar: {name: 'د. أنوار بو كبر', role: 'دكتوراه في فلسفة التربية — علم النفس التربوي', postRole: 'دكتوراه في فلسفة التربية\nعلم النفس التربوي', side: 'left', pos: '50% 25%'},
+      khaled: {name: 'أ. خالد المطيري', role: 'رئيس النادي الكويتي الرياضي للصم', postRole: 'رئيس النادي الكويتي\nالرياضي للصم', side: 'left', pos: '50% 25%'},
+      hanadi: {name: 'د. هنادي العماني', role: 'من الحضور', postRole: '', side: 'right', pos: '50% 25%'},
+    },
+  },
+  // قصة نجاح د. هنادي العماني «رائدة في فضاء التحدي» — آخر 02.mp4 مع التكريم
+  hanadi: {
+    kicker: 'قصة نجاح',
+    title: 'رائدة في فضاء التحدي',
+    titleLines: ['رائدة', 'في فضاء التحدي'],
+    event: EVENT,
+    dir: 'footage/panel/hanadi',
+    postBg: 'footage/panel/hanadi/bg02.jpg',
+    logos: [TARARWA],
+    host: 'hanadi',
+    guests: [],
+    people: {
+      hanadi: {name: 'د. هنادي العماني', role: 'محامية — أول عربية كفيفة تحصل على ليسانس الحقوق', postRole: 'محامية', side: 'right', pos: '50% 25%'},
+      salwa: {name: 'أ. سلوى الطراروة', role: 'رئيسة اللجنة المنظمة للمؤتمر', postRole: 'رئيسة اللجنة المنظمة', side: 'left', pos: '50% 25%'},
+    },
+  },
 } satisfies Record<string, Session>;
 
 export type SessionKey = keyof typeof SESSIONS;
