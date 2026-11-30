@@ -44,10 +44,14 @@ const SHOTS: Shot[] = [
   // ٣) أ. كوثر
   {kind: 'video', src: 'IMG_2248.mp4', dur: 3.3, vol: 0.5, name: 'أ. كوثر'},
   {kind: 'video', src: 'IMG_2239.mp4', dur: 1.73, vol: 0.5},
+  {kind: 'video', src: 'IMG_2271.mp4', dur: 3.3, vol: 0.5},
+  {kind: 'video', src: 'IMG_2279.mp4', dur: 3.4, vol: 0.5},
   {kind: 'video', src: 'IMG_2293.mp4', dur: 2.83, vol: 0.5},
   // ٤) أ. سحر لطفي
   {kind: 'video', src: 'IMG_2242.mp4', dur: 0.87, vol: 0.5},
   {kind: 'video', src: 'IMG_2292.mp4', dur: 4.85, vol: 0.5, name: 'أ. سحر لطفي'},
+  {kind: 'video', src: 'IMG_2276.mp4', dur: 3.7, vol: 0.5},
+  {kind: 'video', src: 'IMG_2284.mp4', dur: 4.0, vol: 0.5},
   {kind: 'video', src: 'IMG_2291.mp4', dur: 6.1, vol: 0.5},
   // ٥) أ. دلال زيدان (العباية): من أول ما تبين زين وهي تمشي، ثم حضنها عند الطاولة
   {kind: 'video', src: 'IMG_3847.mp4', from: 1.0, dur: 3.5, vol: 0.5, name: 'أ. دلال زيدان'},
@@ -58,11 +62,14 @@ const SHOTS: Shot[] = [
   {kind: 'video', src: 'IMG_2245.mp4', dur: 1.6},
   {kind: 'video', src: 'IMG_2229.mp4', dur: 2.58},
   {kind: 'video', src: 'IMG_2249.mp4', dur: 2.86},
+  {kind: 'video', src: 'IMG_2275.mp4', dur: 3.5, vol: 0.3},
   {kind: 'video', src: 'IMG_2251.mp4', dur: 3.34, vol: 0.3},
   {kind: 'video', src: 'IMG_2230.mp4', dur: 1.85, vol: 0.3},
   // النهاية: دموع الوداع
   {kind: 'video', src: 'IMG_2241.mp4', dur: 2.04, vol: 0.4},
   {kind: 'video', src: 'IMG_2257.mp4', dur: 2.77, vol: 0.5},
+  // صورة المكرَّمات مع بعض
+  {kind: 'video', src: 'IMG_2267.mp4', dur: 9.25, vol: 0.2},
   {kind: 'final', dur: 6.5},
 ];
 
