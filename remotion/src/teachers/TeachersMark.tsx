@@ -50,7 +50,9 @@ const SHOTS: Shot[] = [
   {kind: 'video', src: 'IMG_2242.mp4', dur: 0.87, vol: 0.5},
   {kind: 'video', src: 'IMG_2292.mp4', dur: 4.85, vol: 0.5, name: 'أ. سحر لطفي'},
   {kind: 'video', src: 'IMG_2291.mp4', from: 0.6, dur: 4.6, vol: 0.5},
-  // ٥) أ. دلال زيدان — بانتظار المقطع
+  // ٥) أ. دلال زيدان (العباية): من أول ما تبين زين وهي تمشي، ثم حضنها عند الطاولة
+  {kind: 'video', src: 'IMG_3847.mp4', from: 1.0, dur: 3.5, vol: 0.5, name: 'أ. دلال زيدان'},
+  {kind: 'video', src: 'IMG_3847.mp4', from: 8.9, dur: 2.55, vol: 0.5},
   // ٦) الوداع: المذيعة "عساكم على القوة..." ثم صوتها على الأحضان
   {kind: 'video', src: 'IMG_2238.mp4', from: 0, dur: 4.6, vol: 1},
   {kind: 'video', src: 'IMG_2225.mp4', dur: 2.98, vo: VO2},
