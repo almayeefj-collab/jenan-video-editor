@@ -1,0 +1,1258 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="كتاب تفاعلي لمادة الدستور وحقوق الإنسان - الصف الثاني عشر">
+<style>[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}</style>
+</head><body>
+<title>كتاب الدستور وحقوق الإنسان</title>
+<style>
+/* Layout: a physical golden schoolbook lying on a dark green desk; RTL spread with 3D page-turns. Single look on purpose (the book is an object). */
+:root{
+  --desk:#0f2a1f; --desk2:#1c4634;
+  --paper:#fffaf0; --paper2:#f8eccd; --ink:#2a1e0c; --muted:#6b5531;
+  --gold:#f2c14e; --gold-d:#d79a22; --green:#0b7a43; --green-d:#075a31; --red:#c8102e; --navy:#1d3b72;
+  --display:"Reem Kufi","Tajawal",system-ui,sans-serif; --body:"Tajawal","Segoe UI",Tahoma,system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% 35%,var(--desk2) 0%,var(--desk) 70%);color:#f6ecd2;font-family:var(--body);overflow:hidden;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+#app{height:100%;display:flex;flex-direction:column;align-items:center}
+header{width:100%;max-width:1200px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px 4px}
+header h1{font-family:var(--display);font-weight:700;font-size:clamp(16px,2.2vw,22px);margin:0;color:var(--gold)}
+header .sub{font-size:13px;color:#cdbf9c}
+#pageInfo{font-variant-numeric:tabular-nums;font-size:14px;color:#e8dcbc;white-space:nowrap}
+#scene{flex:1;width:100%;display:flex;align-items:center;justify-content:center;perspective:2400px;touch-action:pan-y;min-height:0}
+#book{position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.1,.2,1)}
+#book::before{content:"";position:absolute;inset:auto 4% -26px 4%;height:30px;background:radial-gradient(ellipse at center,rgba(0,0,0,.55),transparent 70%);transform:translateZ(-2px)}
+.leaf{position:absolute;top:0;left:0;transform-style:preserve-3d;transform-origin:right center;transition:transform 1s cubic-bezier(.35,.05,.2,1),opacity .25s}
+.leaf.flipped{transform:rotateY(180deg)}
+.leaf.single.flipped{opacity:0;pointer-events:none;transition:transform 1s cubic-bezier(.35,.05,.2,1),opacity .3s .7s}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:var(--paper);color:var(--ink)}
+.face.back{transform:rotateY(180deg)}
+.face.front{border-radius:3px 10px 10px 3px}
+.face.back{border-radius:10px 3px 3px 10px}
+/* spine shading */
+.face.front::after{content:"";position:absolute;inset:0 0 0 auto;width:9%;background:linear-gradient(90deg,transparent,rgba(90,60,10,.18));pointer-events:none;z-index:5}
+.face.back::after{content:"";position:absolute;inset:0 auto 0 0;width:9%;background:linear-gradient(270deg,transparent,rgba(90,60,10,.18));pointer-events:none;z-index:5}
+.leaf .shade{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:6;background:linear-gradient(90deg,rgba(0,0,0,.0),rgba(0,0,0,.28));transition:opacity .5s}
+.leaf.turning .shade{opacity:1}
+.paperback{background:repeating-linear-gradient(0deg,#f6e9c8 0 2px,#f3e3bd 2px 4px)}
+/* page chrome modelled on the original book */
+.pg{position:absolute;inset:0;display:flex;flex-direction:column;font-size:1em}
+.band{height:3.2em;flex:none;background:linear-gradient(180deg,#f7d57c,#f3c75a 55%,#fbe7b1);position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:linear-gradient(90deg,var(--gold-d),#fff3c8,var(--gold-d))}
+.band i{position:absolute;bottom:0;width:22%;height:70%;background:rgba(255,255,255,.35);clip-path:polygon(0 100%,0 30%,20% 30%,20% 0,80% 0,80% 30%,100% 30%,100% 100%)}
+.band .chap{position:absolute;top:.55em;inset-inline-start:1.1em;font-family:var(--display);font-size:.9em;color:#7a4c06}
+.body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:.9em 1.5em .4em;scrollbar-width:thin;scrollbar-color:#d9b25a transparent}
+.foot{flex:none;height:2.6em;display:flex;align-items:center;justify-content:center}
+.num{width:2.1em;height:2.1em;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffe9a6,#e2a72d);color:#5a3a00;font-weight:800;font-size:.85em;box-shadow:0 2px 4px rgba(120,80,0,.35)}
+h2.t{font-family:var(--display);font-weight:700;color:var(--red);font-size:1.55em;margin:.1em 0 .45em;text-wrap:balance;line-height:1.3}
+h3{font-family:var(--display);font-weight:700;color:var(--navy);font-size:1.08em;margin:.6em 0 .3em}
+p{margin:.3em 0;line-height:1.75;font-size:.95em}
+.quote{background:#fff3d2;border-inline-start:.3em solid var(--gold-d);padding:.5em .8em;border-radius:.4em;font-weight:700;font-size:.92em;line-height:1.7;margin:.4em 0}
+.quote small{display:block;color:var(--muted);font-weight:500;margin-top:.2em}
+.hint{font-size:.78em;color:var(--muted);display:flex;gap:.4em;align-items:center}
+.hint::before{content:"";width:.55em;height:.55em;border-radius:50%;background:var(--green);box-shadow:0 0 0 .25em rgba(11,122,67,.2);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 .5em rgba(11,122,67,0)}}
+button{font-family:inherit}
+:where(.face) button{color:var(--ink)}
+.chipbtn{border:0;border-radius:2em;padding:.38em .9em;font-weight:700;font-size:.85em;cursor:pointer;background:#fff;color:var(--ink);box-shadow:0 1px 0 rgba(0,0,0,.12),0 2px 6px rgba(120,80,0,.15);transition:transform .15s}
+.chipbtn:hover{transform:translateY(-2px)}
+.chipbtn[aria-pressed="true"]{background:var(--green);color:#fff}
+:focus-visible{outline:3px solid #3aa0ff;outline-offset:2px}
+/* cover */
+.cover{background:#f3c55c}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover .gloss{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 45%,transparent 60%);background-size:250% 100%;animation:gloss 5s ease-in-out infinite;pointer-events:none}
+@keyframes gloss{0%,60%{background-position:120% 0}100%{background-position:-60% 0}}
+.cover .open{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);background:var(--green-d);color:#fff;border:0;border-radius:2em;padding:.55em 1.4em;font-weight:800;font-size:1em;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+/* generic interactive bits */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.55em}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.5em}
+.flipcard{perspective:800px;cursor:pointer;min-height:6.2em;border:0;padding:0;background:none;text-align:inherit}
+.flipcard .in{position:relative;width:100%;height:100%;min-height:inherit;transform-style:preserve-3d;transition:transform .6s}
+.flipcard.on .in{transform:rotateY(180deg)}
+.flipcard .a,.flipcard .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:.7em;padding:.5em;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.flipcard .a{background:linear-gradient(160deg,#fff,#fbefcf);border:2px solid #efd18a;font-family:var(--display);font-weight:700;font-size:1em;color:var(--green-d)}
+.flipcard .a small{font-family:var(--body);font-size:.7em;color:var(--muted);font-weight:500;margin-top:.2em}
+.flipcard .b{transform:rotateY(180deg);background:var(--green);color:#fff;font-size:.8em;line-height:1.5}
+.steps{list-style:none;margin:.3em 0;padding:0;display:grid;gap:.4em}
+.steps li{display:grid;grid-template-columns:2em 1fr;gap:.5em;align-items:start;font-size:.88em;line-height:1.6;background:#fff;border-radius:.6em;padding:.45em .6em;box-shadow:0 1px 4px rgba(120,80,0,.12);opacity:.35;transform:translateX(-.6em);transition:.4s}
+.steps li.show{opacity:1;transform:none}
+.steps li b.n{width:1.8em;height:1.8em;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:#5a3a00}
+.tabs{display:flex;gap:.35em;flex-wrap:wrap;margin:.3em 0 .5em}
+.panel{background:#fff;border-radius:.7em;padding:.6em .8em;box-shadow:0 1px 6px rgba(120,80,0,.15);font-size:.92em;animation:fadeup .4s}
+@keyframes fadeup{from{opacity:0;transform:translateY(6px)}}
+.three{width:100%;border-radius:.7em;overflow:hidden;background:linear-gradient(#bfe3f7,#f8e7c0);position:relative;cursor:grab;touch-action:none}
+.three canvas{display:block;width:100%!important;height:100%!important}
+.three .lbl{position:absolute;bottom:.4em;inset-inline-end:.5em;font-size:.72em;background:rgba(255,255,255,.8);border-radius:1em;padding:.15em .6em;color:var(--ink);pointer-events:none}
+.photo{border:.3em solid #fff;border-radius:.4em;box-shadow:0 4px 12px rgba(80,50,0,.3);display:block}
+figure{margin:0}
+figcaption{font-size:.72em;color:var(--muted);text-align:center;margin-top:.25em}
+/* timeline */
+.tl{display:flex;justify-content:space-between;position:relative;margin:.5em 0 .4em}
+.tl::before{content:"";position:absolute;top:50%;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red),var(--gold-d),var(--green));transform:translateY(-50%)}
+.tl button{position:relative;z-index:1;border:0;background:#fff;border-radius:2em;padding:.3em .55em;font-weight:800;font-size:.8em;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.2);font-variant-numeric:tabular-nums}
+.tl button[aria-pressed="true"]{background:var(--red);color:#fff;transform:scale(1.12)}
+/* org chart */
+.org{display:grid;gap:.6em;justify-items:center;margin-top:.4em}
+.org .row{display:flex;gap:.6em;justify-content:center;flex-wrap:wrap}
+.org button{border:0;border-radius:.7em;padding:.55em .9em;font-family:var(--display);font-weight:700;font-size:.95em;cursor:pointer;background:#fff;color:var(--green-d);box-shadow:0 3px 0 var(--green),0 4px 10px rgba(0,0,0,.12)}
+.org button.emir{box-shadow:0 3px 0 var(--gold-d),0 4px 10px rgba(0,0,0,.12);color:#7a4c06}
+.org button[aria-pressed="true"]{background:var(--green);color:#fff}
+.org .ln{width:3px;height:.9em;background:var(--gold-d)}
+/* carousel */
+.ring-wrap{height:11em;perspective:700px;position:relative;touch-action:none;cursor:grab;margin:.2em 0}
+.ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.mcard{position:absolute;width:6.2em;height:8.2em;margin:-4.1em 0 0 -3.1em;border-radius:.8em;background:linear-gradient(170deg,#fff,#fdf0cf);border:2px solid #f0cf7f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3em;padding:.4em;text-align:center;backface-visibility:hidden;box-shadow:0 6px 14px rgba(80,50,0,.25)}
+.mcard svg{width:2.4em;height:2.4em}
+.mcard b{font-family:var(--display);font-size:.82em;color:var(--green-d);line-height:1.3}
+.mcard span{font-size:.62em;color:var(--muted);line-height:1.4}
+/* seats */
+.seats svg{width:100%;height:auto;display:block}
+/* sorting game */
+.items{display:flex;flex-wrap:wrap;gap:.35em;margin:.3em 0}
+.items button{border:2px dashed #d9b25a;background:#fff;border-radius:.6em;padding:.3em .55em;font-size:.8em;cursor:pointer;font-weight:600}
+.items button.sel{border-style:solid;border-color:var(--navy);background:#e6eefc}
+.items button.ok{display:none}
+.bins{display:grid;grid-template-columns:repeat(3,1fr);gap:.4em}
+.bin{border:0;border-radius:.7em;min-height:6.5em;padding:.4em;background:#fff;box-shadow:inset 0 0 0 2px #efd18a;cursor:pointer;display:flex;flex-direction:column;gap:.25em;align-items:stretch;text-align:center}
+.bin h4{margin:0;font-family:var(--display);font-size:.9em;color:var(--navy)}
+.bin .got{font-size:.68em;background:#e5f4ea;color:var(--green-d);border-radius:.4em;padding:.15em .3em;animation:fadeup .3s}
+.bin.bad{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.toast{font-size:.82em;font-weight:700;min-height:1.5em;color:var(--green-d)}
+/* quiz */
+.qcard{background:#fff;border-radius:.8em;padding:.7em .9em;box-shadow:0 2px 10px rgba(120,80,0,.15)}
+.qmeta{display:flex;justify-content:space-between;font-size:.78em;color:var(--muted);font-variant-numeric:tabular-nums}
+.qbar{height:.35em;background:#f1e3bf;border-radius:1em;overflow:hidden;margin:.3em 0 .5em}
+.qbar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--gold));transition:width .4s}
+.qq{font-weight:800;font-size:1em;line-height:1.6;margin:.2em 0 .5em}
+.opts{display:grid;gap:.35em}
+.opts button{text-align:start;border:2px solid #efd18a;background:#fffaf0;border-radius:.6em;padding:.45em .7em;font-size:.88em;cursor:pointer;font-weight:600}
+.opts button.right{background:#dff3e6;border-color:var(--green)}
+.opts button.wrong{background:#fde2e4;border-color:var(--red)}
+.opts button:disabled{cursor:default}
+.why{font-size:.8em;margin-top:.45em;color:var(--ink);background:#fff6dc;border-radius:.5em;padding:.4em .6em}
+.big{font-family:var(--display);font-size:2.6em;color:var(--green-d);text-align:center;margin:.2em 0}
+.medal{width:6em;height:6em;margin:.3em auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff2b8,#e0a22a 70%);box-shadow:0 6px 16px rgba(120,80,0,.4),inset 0 0 0 .35em rgba(255,255,255,.45);font-family:var(--display);font-size:1.4em;color:#6b4200}
+.primary{border:0;border-radius:2em;padding:.5em 1.2em;font-weight:800;cursor:pointer;background:var(--green);color:#fff;font-size:.9em}
+/* toc */
+.toc{list-style:none;padding:0;margin:.3em 0;display:grid;gap:.15em}
+.toc button{width:100%;display:flex;justify-content:space-between;border:0;background:none;border-bottom:1px dotted #d9b25a;padding:.35em .2em;font-size:.9em;cursor:pointer;color:var(--ink);font-weight:600}
+.toc button:hover{color:var(--red)}
+.toc span{font-variant-numeric:tabular-nums;color:var(--muted)}
+video{width:100%;border-radius:.6em;display:block;background:#000;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+/* nav */
+nav{display:flex;align-items:center;gap:10px;padding-block:6px max(10px,env(safe-area-inset-bottom,0px))}
+nav button{border:0;border-radius:2em;padding:9px 18px;font-weight:800;font-size:14px;cursor:pointer;background:var(--gold);color:#4a2f00;box-shadow:0 3px 0 #a87313}
+nav button:disabled{opacity:.35;cursor:default}
+nav #sound{background:#24543f;color:#f6ecd2;box-shadow:0 3px 0 #0b2a1d;padding:9px 12px}
+.corner{position:absolute;bottom:0;width:3.2em;height:3.2em;z-index:7;border:0;padding:0;cursor:pointer;background:none}
+.corner::before{content:"";position:absolute;inset:0;transition:.25s}
+.front .corner{left:0}
+.front .corner::before{background:linear-gradient(45deg,transparent 50%,rgba(0,0,0,.0) 50%)}
+.front .corner:hover::before{background:linear-gradient(45deg,#e9d39a 0 48%,rgba(0,0,0,.18) 50%,transparent 52%)}
+.back .corner{right:0}
+.back .corner:hover::before{background:linear-gradient(-45deg,#e9d39a 0 48%,rgba(0,0,0,.18) 50%,transparent 52%)}
+
+
+.vbtn{position:absolute;top:.45em;inset-inline-end:.8em;z-index:2;border:0;border-radius:2em;background:var(--red);color:#fff;font-weight:800;font-size:.78em;padding:.35em .9em;cursor:pointer;box-shadow:0 2px 6px rgba(120,0,0,.35);animation:vpulse 2.4s infinite}
+@keyframes vpulse{50%{box-shadow:0 0 0 .45em rgba(200,16,46,.15)}}
+#vmodal{position:fixed;inset:0;z-index:60;background:rgba(5,15,10,.86);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+#vmodal[hidden]{display:none!important}
+#vmodal .box{width:min(960px,100%);background:#1c3a2c;border-radius:16px;padding:12px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#vmodal .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+#vmodal h3{margin:0;font-family:var(--display);color:var(--gold);font-size:18px}
+#vmodal .x{border:0;border-radius:2em;background:#fff;color:#222;font-weight:800;padding:6px 14px;cursor:pointer}
+.mm{position:relative;margin-top:.5em}
+.mm-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mm-root{position:relative;margin:0 auto .9em;width:fit-content;max-width:90%;text-align:center;background:linear-gradient(160deg,#ffe9a6,#e2a72d);color:#4a2f00;font-family:var(--display);font-weight:700;font-size:1.15em;padding:.45em 1.2em;border-radius:2em;box-shadow:0 4px 12px rgba(120,80,0,.35)}
+.mm-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:.7em .6em;align-items:start}
+.mm-br{background:#fff;border-radius:.8em;box-shadow:0 2px 8px rgba(120,80,0,.15);border-top:.3em solid var(--c);overflow:hidden}
+.mm-h{width:100%;border:0;background:none;padding:.45em .5em;font-family:var(--display);font-weight:700;font-size:.95em;color:var(--c);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:.3em;text-align:start}
+.mm-h::after{content:"+";width:1.3em;height:1.3em;flex:none;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:.85em;transition:transform .3s}
+.mm-h[aria-expanded="true"]::after{content:"−"}
+.mm-leaves{list-style:none;margin:0;padding:0 .5em .5em;display:none;gap:.25em;flex-direction:column}
+.mm-br.open .mm-leaves{display:flex}
+.mm-leaves li{font-size:.76em;line-height:1.5;font-weight:600;background:#fbf4e2;border-inline-start:.25em solid var(--c);border-radius:.35em;padding:.2em .45em;animation:fadeup .35s backwards}
+
+.storyplay{position:relative;display:block;width:100%;border:0;padding:0;border-radius:.8em;overflow:hidden;cursor:pointer;box-shadow:0 6px 18px rgba(80,50,0,.35);margin:.5em 0}
+.storyplay img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .5s}
+.storyplay:hover img{transform:scale(1.05)}
+.storyplay span{position:absolute;inset:auto 0 0 0;padding:1.4em .8em .6em;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-weight:800;font-size:1.05em;text-align:center}
+.tt{display:flex;gap:.3em;flex-wrap:wrap;justify-content:center;margin:.3em 0 .5em}
+.tt button{border:0;border-radius:2em;padding:.3em .7em;font-weight:800;font-size:.82em;cursor:pointer;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2);font-variant-numeric:tabular-nums}
+.tt button[aria-pressed="true"]{background:var(--red);color:#fff;transform:scale(1.1)}
+.tt button.seen:not([aria-pressed="true"]){background:#e5f4ea}
+.ttart img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:.6em;display:block;animation:fadeup .5s}
+.ord{display:flex;flex-wrap:wrap;gap:.35em;margin:.5em 0}
+.ord button{border:2px solid #efd18a;background:#fff;border-radius:.6em;padding:.35em .6em;font-size:.82em;font-weight:700;cursor:pointer}
+.ord button.bad{animation:shake .4s;border-color:var(--red)}
+.ordline{list-style:none;padding:0;margin:.3em 0;display:grid;gap:.25em}
+.ordline li{background:#e5f4ea;border-inline-start:.3em solid var(--green);border-radius:.4em;padding:.25em .5em;font-size:.8em;font-weight:700;animation:fadeup .3s}
+#stars{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.25);border-radius:2em;padding:4px 12px;font-weight:800;color:var(--gold);font-size:15px;white-space:nowrap}
+#stars .lvl{color:#e8dcbc;font-weight:600;font-size:12px}
+#toastStar{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-20px);background:var(--gold);color:#3b2600;font-weight:800;border-radius:2em;padding:8px 18px;box-shadow:0 8px 24px rgba(0,0,0,.4);opacity:0;transition:.35s;z-index:70;pointer-events:none;white-space:nowrap}
+#toastStar.on{opacity:1;transform:translateX(-50%) translateY(0)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:69}
+.cover:hover img{filter:brightness(1.04)}
+
+.mcq{background:#fff;border-radius:.7em;padding:.5em .7em;margin:.6em 0;box-shadow:0 1px 6px rgba(120,80,0,.15)}
+.mcq b{display:block;font-size:.88em;margin-bottom:.3em}
+.mcq .opts button{font-size:.82em;padding:.35em .6em}
+.wtabs-panel{margin-bottom:.4em}
+.pyr{display:grid;gap:.3em;justify-items:center;margin:.4em 0}
+.pyr button{border:0;cursor:pointer;font-family:var(--display);font-weight:700;color:#fff;padding:.5em 0;clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);font-size:.95em}
+.pyr button:nth-child(1){width:40%;background:var(--red);clip-path:polygon(30% 0,70% 0,100% 100%,0 100%)}
+.pyr button:nth-child(2){width:70%;background:var(--navy)}
+.pyr button:nth-child(3){width:100%;background:var(--green)}
+.pyr button[aria-pressed="true"]{filter:brightness(1.2);outline:3px solid var(--gold)}
+.dist{display:grid;gap:3px;margin:.4em 0;aspect-ratio:2/1;max-width:100%}
+.dist i{display:grid;place-items:center;border-radius:4px;color:#fff;font-style:normal;font-weight:800;font-size:.7em;animation:fadeup .4s backwards}
+.ladder{display:grid;gap:.35em;margin:.4em 0}
+.ladder button{display:flex;justify-content:space-between;align-items:center;border:0;border-radius:.6em;padding:.45em .7em;font-weight:800;cursor:pointer;font-size:.88em;color:#fff;text-align:start}
+.ladder button span{font-size:.75em;opacity:.85;font-weight:600}
+.ladder button[aria-pressed="true"]{outline:3px solid var(--gold);transform:scale(1.02)}
+/* ===== walk-in hall overlay ===== */
+#hall [hidden],#hall[hidden]{display:none!important}
+#hall{position:fixed;inset:0;z-index:50;background:#0b1712;color:#fff;font-family:var(--body)}
+#hall canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#hall .top{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:linear-gradient(rgba(0,0,0,.6),transparent);pointer-events:none}
+#hall .top>*{pointer-events:auto}
+#hall h2{margin:0;font-family:var(--display);color:var(--gold);font-size:clamp(17px,2.4vw,24px)}
+#hall .top small{display:block;color:#d7cdb2;font-size:12px}
+#hallClose{border:0;border-radius:2em;background:#fff;color:#222;font-weight:800;padding:8px 16px;cursor:pointer}
+#hall .tour{position:absolute;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(118px,env(safe-area-inset-right,0px))}
+#hall .tour button{border:0;border-radius:2em;padding:8px 13px;font-weight:700;font-size:13px;cursor:pointer;background:rgba(255,255,255,.92);color:#2a1e0c}
+#hall .tour button[aria-pressed="true"]{background:var(--gold);color:#3b2600}
+#hall .pad{position:absolute;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(64px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(3,40px);grid-template-rows:repeat(3,40px);gap:4px}
+#hall .pad button{border:0;border-radius:10px;background:rgba(255,255,255,.85);font-size:18px;font-weight:900;cursor:pointer;color:#2a1e0c;touch-action:none}
+#hall .info{position:absolute;top:calc(64px + env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));max-width:min(340px,calc(100% - 32px));background:rgba(255,250,236,.96);color:#2a1e0c;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.7;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#hall .info b{font-family:var(--display);color:var(--red);font-size:16px;display:block}
+#hall .enter{position:absolute;left:50%;top:58%;transform:translateX(-50%);border:0;border-radius:2em;background:var(--green);color:#fff;font-weight:800;font-size:18px;padding:12px 26px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+@media (max-width:600px){#hall .help{display:none}}
+#hall .fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .6s}
+#hall .help{position:absolute;bottom:calc(60px + env(safe-area-inset-bottom,0px));left:max(16px,env(safe-area-inset-left,0px));font-size:12px;color:#e7dcc0;background:rgba(0,0,0,.45);border-radius:8px;padding:6px 10px;max-width:calc(100% - 180px)}
+@media (prefers-reduced-motion:reduce){.leaf,#book{transition-duration:.01s!important}.cover .gloss,.hint::before{animation:none}}
+</style>
+
+<div id="app">
+  <header>
+    <div><h1>الدستور وحقوق الإنسان</h1><div class="sub">كتاب تفاعلي · الصف الثاني عشر · الفصل الدراسي الأول</div></div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><div id="stars" title="نجومك"><span>★</span><b id="starN">٠</b><span class="lvl" id="starLvl">مستكشف</span></div><div id="pageInfo" aria-live="polite"></div></div>
+  </header>
+  <div id="scene"><div id="book" aria-label="الكتاب"></div></div>
+  <nav>
+    <button id="prev" type="button">→ السابقة</button>
+    <button id="sound" type="button" aria-pressed="true" title="صوت تقليب الصفحات">صوت: تشغيل</button>
+    <button id="next" type="button">التالية ←</button>
+  </nav>
+</div>
+
+
+<div id="toastStar" aria-live="polite"></div><canvas id="confetti"></canvas>
+<div id="vmodal" hidden role="dialog" aria-label="فيديو شرح الدرس"><div class="box"><div class="hd"><h3 id="vtitle"></h3><button class="x" id="vclose" type="button">إغلاق ✕</button></div><video id="vplayer" controls playsinline style="width:100%;border-radius:10px;background:#000;display:block"></video></div></div>
+<div id="hall" hidden role="dialog" aria-label="قاعة عبدالله السالم ثلاثية الأبعاد">
+  <canvas id="hallCanvas"></canvas>
+  <div class="top"><div><h2 id="hallTitle">مبنى مجلس الأمة</h2><small>تصوّر توضيحي ثلاثي الأبعاد</small></div><button id="hallClose" type="button">عودة للكتاب ✕</button></div>
+  <button class="enter" id="hallEnter" type="button">ادخل من البوابة الرئيسية</button>
+  <div class="info" id="hallInfo" hidden></div>
+  <div class="help" id="hallHelp">اسحب للنظر حولك · استخدم الأسهم أو W A S D للمشي · اضغط على اللافتات الذهبية</div>
+  <div class="pad" id="hallPad" hidden>
+    <span></span><button type="button" data-m="f" aria-label="للأمام">▲</button><span></span>
+    <button type="button" data-m="r" aria-label="يمين">▶</button><button type="button" data-m="b" aria-label="للخلف">▼</button><button type="button" data-m="l" aria-label="يسار">◀</button>
+  </div>
+  <div class="tour" id="hallTour" hidden></div>
+  <div class="fade" id="hallFade"></div>
+</div>
+
+<!-- ============ PAGES (in reading order) ============ -->
+<div id="pages" hidden>
+
+<template data-title="الغلاف"><div class="pg cover"><img src="assets/cover.jpg" alt="غلاف كتاب الدستور وحقوق الإنسان للصف الثاني عشر"><div class="gloss"></div><button class="open" data-go="next" type="button">افتح الكتاب</button></div></template>
+
+<template data-title="المحتوى"><div class="pg"><div class="band"><i style="left:8%"></i><i style="left:60%"></i></div><div class="body">
+  <h2 class="t">المحتوى</h2>
+  <p class="hint">اضغط على أي موضوع لتنتقل إليه، أو قلّب الصفحات بالأزرار أو بالسحب.</p>
+  <ul class="toc" id="toc"></ul>
+</div><div class="foot"><span class="num">١</span></div></div></template>
+
+<template data-title="الشورى"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="shura" data-vt="الشورى">▶ المعلّمة تشرح</button><span class="chap">الفصل الأول</span></div><div class="body">
+  <h2 class="t">الشورى: نظرة تاريخية</h2>
+  <div class="quote">الشورى تعني «التشاور» و«الاستماع إلى الرأي الآخر»، وتتم عادة بين الحاكم والمحكومين في أمورهم العامة.</div>
+  <p>يختار الحاكم مجموعة من <b>أهل الحلّ والعقد</b> ممن تتوافر فيهم رجاحة العقل والإلمام بأمور الدين والدنيا ليشيروا عليه.</p>
+  <h3>محطات الشورى (اقلب البطاقات)</h3>
+  <div class="grid2">
+    <button class="flipcard" type="button"><div class="in"><div class="a">قبل الإسلام<small>دار الندوة</small></div><div class="b">أنشأها قصي بن كلاب في مكة للتشاور في الحروب والتحالفات والتجارة</div></div></button>
+    <button class="flipcard" type="button"><div class="in"><div class="a">في القرآن الكريم<small>سورة آل عمران ١٥٩</small></div><div class="b">﴿وَشَاوِرْهُمْ فِي الْأَمْرِ﴾، ونزلت سورة كاملة باسم «الشورى»</div></div></button>
+    <button class="flipcard" type="button"><div class="in"><div class="a">في السيرة النبوية<small>بدر · الأحزاب · الحديبية</small></div><div class="b">أخذ ﷺ برأي الصحابة في بدر، وبمشورة حفر الخندق، وبرأي أم سلمة يوم الحديبية</div></div></button>
+    <button class="flipcard" type="button"><div class="in"><div class="a">الخلفاء الراشدون<small>منهج حياة</small></div><div class="b">تمسّكوا بالشورى طريقاً لاتخاذ القرار السليم فيما ليس فيه نص</div></div></button>
+  </div>
+  <div class="w-mcq"><script type="application/json">{"q":"الدار التي أنشأها قصي بن كلاب في مكة للتشاور تسمى:","o":["دار الأرقم","دار الندوة","دار الحكمة"],"a":1,"why":"دار الندوة أول دار أُنشئت للتشاور والتباحث."}</script></div>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+<template data-title="الديمقراطية"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="democracy" data-vt="الديمقراطية">▶ المعلّمة تشرح</button><span class="chap">الفصل الأول</span></div><div class="body">
+  <h2 class="t">الديمقراطية</h2>
+  <p>كلمة يونانية من لفظين: <b>ديموس</b> وتعني الشعب، و<b>كراتوس</b> وتعني السيادة؛ أي أن الحكم بيد الشعب. وهي منهج في الحكم وأسلوب في التعامل والسلوك، ووسيلة لتحقيق العدالة والمساواة.</p>
+  <div class="tabs w-tabs"><script type="application/json">[["المعنى القانوني","السيادة لمجموع أفراد الشعب: وضع القوانين وتنفيذها والإشراف عليها. ولها ثلاثة أشكال:<br>• <b>مباشرة</b>: يجتمع كل الشعب ويتخذون القرار (المدن اليونانية القديمة).<br>• <b>غير مباشرة</b>: ينتخب الشعب من ينوب عنه، ويُستفتى في الأمور المهمة كتعديل الدستور.<br>• <b>نيابية</b>: ينتخب الشعب نواباً يمارسون السيادة باسمه."],["المعنى السياسي الاجتماعي","مشاركة المواطن في تسيير الشؤون العامة بالانضمام التطوعي إلى <b>جمعيات النفع العام</b>، مثل: جمعيات المعلمين، المحامين، الصحفيين، والهلال الأحمر."]]</script></div>
+  <h3>لعبة: صنّف الموقف</h3>
+  <div class="w-classify"><script type="application/json">{"bins":[["direct","مباشرة"],["indirect","غير مباشرة"],["rep","نيابية"]],"items":[["كل أهل المدينة يجتمعون ويقررون بأنفسهم","direct"],["استفتاء الشعب على تعديل الدستور","indirect"],["انتخاب أعضاء مجلس الأمة","rep"],["مدينة يونانية قديمة يصوّت فيها كل المواطنين","direct"],["النواب يمارسون السيادة باسم الشعب","rep"]]}</script></div>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+<template data-title="الدستور: تعريفه ووظيفته"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="constitution" data-vt="الدستور: تعريفه ووظيفته">▶ المعلّمة تشرح</button><span class="chap">الدستور</span></div><div class="body">
+  <h2 class="t">ما الدستور؟</h2>
+  <p>كلمة «دستور» معرّبة تعني <b>القاعدة</b>. وهو في الاصطلاح المعاصر: <b>مجموعة القواعد الأساسية التي تبيّن شكل الدولة ونظام الحكم فيها وحقوق وحريات الأفراد ومدى سلطتها إزاءهم.</b></p>
+  <p>ومن يضعه يسمى <b>المشرّع الدستوري</b> أو <b>السلطة التأسيسية الأصلية</b>، لأنها تضع الدستور لأول مرة.</p>
+  <h3>الهرم التشريعي (اضغط على كل طبقة)</h3>
+  <div class="w-pyramid"><script type="application/json">[["الدستور","القانون الأعلى للدولة، تستمد منه بقية القواعد القانونية وجودها وشرعيتها."],["القانون","قواعد عامة لتنظيم موضوع معين تصدر عن السلطة التشريعية، مثل قانون الانتخابات."],["اللائحة","قرارات ذات قواعد عامة تصدر عن السلطة التنفيذية، مثل لوائح صيد الأسماك."]]</script></div>
+  <h3>وظائف الدستور</h3>
+  <ol class="steps"><li class="show"><b class="n">١</b><span>تحديد كيان الدولة ووجودها القانوني.</span></li><li class="show"><b class="n">٢</b><span>تحديد نوع الحكم وتكوين السلطات.</span></li><li class="show"><b class="n">٣</b><span>بيان اختصاصات السلطات العامة.</span></li><li class="show"><b class="n">٤</b><span>تحديد منهج الدولة الاقتصادي.</span></li><li class="show"><b class="n">٥</b><span>تنظيم الحقوق والحريات العامة.</span></li></ol>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+<template data-title="أنواع الدساتير"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="types" data-vt="أنواع الدساتير">▶ المعلّمة تشرح</button><span class="chap">الدستور</span></div><div class="body">
+  <h2 class="t">أنواع الدساتير</h2>
+  <div class="grid2">
+    <button class="flipcard" type="button"><div class="in"><div class="a">مكتوبة / عرفية<small>من حيث التدوين</small></div><div class="b">المكتوبة مدوّنة في وثيقة (الكويت)، والعرفية عادات وتقاليد متفق عليها (بريطانيا)</div></div></button>
+    <button class="flipcard" type="button"><div class="in"><div class="a">مرنة / جامدة<small>من حيث التعديل</small></div><div class="b">المرنة تُعدّل بسهولة (قطر ١٩٧٢م)، والجامدة بإجراءات مشددة (الكويت، مصر، أمريكا)</div></div></button>
+    <button class="flipcard" type="button"><div class="in"><div class="a">مطوّلة / مختصرة<small>من حيث المحتوى</small></div><div class="b">المطوّلة تفصيلية (الهند ١٩٥٠م)، والمختصرة تكتفي بالمبادئ المهمة (الكويت)</div></div></button>
+    <button class="flipcard" type="button"><div class="in"><div class="a">مؤقتة / دائمة<small>من حيث المدة</small></div><div class="b">المؤقتة لفترة محددة (الكويت ١٩٦١م لمدة عام)، والدائمة بلا مدة محددة</div></div></button>
+  </div>
+  <h3>تحدّي: ما نوع هذا الدستور؟</h3>
+  <div class="w-classify"><script type="application/json">{"bins":[["w","مكتوب"],["c","عرفي"],["f","مرن"],["t","مؤقت"]],"items":[["الدستور البريطاني","c"],["دستور الكويت ١٩٦١م (لمدة عام)","t"],["الدستور القطري السابق ١٩٧٢م","f"],["دستور مدوّن في وثيقة واحدة","w"]]}</script></div>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+<template data-title="الدساتير الكويتية الأربعة"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="kwconst" data-vt="الدساتير الكويتية الأربعة">▶ المعلّمة تشرح</button><span class="chap">الدستور الكويتي</span></div><div class="body">
+  <h2 class="t">الدساتير الكويتية الأربعة</h2>
+  <p class="hint">اضغط على كل دستور لتعرف قصته</p>
+  <div class="tabs w-tabs"><script type="application/json">[["١٩٢١م","<b>الدستور الأول</b>: أول دستور مكتوب، احتوى على <b>خمس مواد</b> فقط، ويُعدّ نقلة نوعية رغم قصوره. وأُنشئ تطبيقاً له مجلس استشاري من <b>١٢ عضواً بالتعيين</b>."],["١٩٣٨م","<b>الدستور الثاني</b>: صاغه المجلس التشريعي المنتخب (١٤ عضواً) في العام نفسه، وصادق عليه الشيخ أحمد الجابر الصباح، وكان أكثر تطوراً رغم إيجازه."],["١٩٦١م","<b>الدستور الثالث</b>: أصدره الشيخ عبدالله السالم لينظم عمل السلطات العامة حتى الانتهاء من الدستور الدائم، وعُمل به <b>عاماً واحداً</b> (دستور مؤقت)."],["١٩٦٢م","<b>الدستور الرابع (الحالي)</b>: أعدّه المجلس التأسيسي (٣١ عضواً: ٢٠ منتخباً والباقي وزراء)، وصدّق عليه الشيخ عبدالله السالم <b>دون أي تعديل</b>. مكتوب وجامد ومختصر، ويُلحق به مذكرة تفسيرية ملزمة. وتعديله يتطلب موافقة الأمير وثلثي أعضاء مجلس الأمة."]]</script></div>
+  <div class="w-mcq"><script type="application/json">{"q":"كم عدد مواد أول دستور كويتي مكتوب عام ١٩٢١م؟","o":["خمس مواد","عشر مواد","١٨٣ مادة"],"a":0,"why":"احتوى دستور ١٩٢١م على خمس مواد فقط."}</script></div>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+<template data-title="فيديو تعريفي"><div class="pg"><div class="band"><span class="chap">مدخل</span></div><div class="body">
+  <h2 class="t">فيديو تعريفي: مفهوم السلطة التنفيذية</h2>
+  <video controls playsinline preload="metadata" poster="assets/poster.jpg" src="assets/intro.mp4"></video>
+  <p>شاهد الفيديو، ثم أجب في ذهنك:</p>
+  <div class="quote">لماذا لم تعد جهود الأفراد كافية لتقديم الخدمات، وأصبحت الدولة تحتاج إلى سلطة تنفيذية؟</div>
+  <button class="chipbtn" data-reveal="ans-v" type="button">اكشف الإجابة</button>
+  <p id="ans-v" hidden>لأن الدولة تطورت وزاد عدد سكانها وكثرت مسؤولياتها، فلم تعد قدرات الأفراد كافية لرعاية مصالح المجتمع وحاجاته.</p>
+</div><div class="foot"><span class="num">٢</span></div></div></template>
+
+<template data-title="علم الكويت"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="flag" data-vt="علم الكويت">▶ المعلّمة تشرح</button><span class="chap">رموز الوطن</span></div><div class="body">
+  <h2 class="t">علم دولة الكويت</h2>
+  <div class="three" id="flag3d" style="height:12.5em"><span class="lbl">اسحب لتدوير العلم</span></div>
+  <p class="hint">اضغط على لون لتعرف معناه</p>
+  <div class="tabs" id="flagTabs">
+    <button class="chipbtn" data-c="g" type="button" style="border-inline-start:.6em solid #0b7a43">الأخضر</button>
+    <button class="chipbtn" data-c="w" type="button" style="border-inline-start:.6em solid #ddd">الأبيض</button>
+    <button class="chipbtn" data-c="r" type="button" style="border-inline-start:.6em solid #c8102e">الأحمر</button>
+    <button class="chipbtn" data-c="b" type="button" style="border-inline-start:.6em solid #111">الأسود</button>
+  </div>
+  <div class="panel" id="flagText">رُفع علم الكويت رسمياً عام ١٩٦١م بعد الاستقلال، وألوانه مستوحاة من بيت الشاعر صفي الدين الحلي: «بيضٌ صنائعنا، سودٌ وقائعنا، خضرٌ مرابعنا، حمرٌ مواضينا».</div>
+</div><div class="foot"><span class="num">٣</span></div></div></template>
+
+<template data-title="الشيخ عبدالله السالم"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="abdullah" data-vt="الشيخ عبدالله السالم">▶ المعلّمة تشرح</button><span class="chap">أبو الدستور</span></div><div class="body">
+  <h2 class="t">الشيخ عبدالله السالم الصباح</h2>
+  <div style="display:grid;grid-template-columns:38% 1fr;gap:.8em;align-items:start">
+    <figure><img class="photo" src="assets/abdullah.jpg" alt="صورة الشيخ عبدالله السالم الصباح" style="width:100%;filter:sepia(.3)"><figcaption>حاكم الكويت ١٩٥٠–١٩٦٥م</figcaption></figure>
+    <div><p>في عهده نالت الكويت استقلالها، وصدر <b>الدستور الكويتي</b> الذي أنشأ السلطات العامة الثلاث، لذلك يُلقَّب بـ«أبو الدستور».</p></div>
+  </div>
+  <button class="chipbtn" type="button" data-hall="1" style="margin:.3em 0">زر قاعة عبدالله السالم في مجلس الأمة</button>
+  <p class="hint">تنقّل بين محطات الخط الزمني</p>
+  <div class="tl" id="tl">
+    <button type="button" data-y="0">١٩٥٠</button><button type="button" data-y="1">١٩٦١</button><button type="button" data-y="2">١٩٦١</button><button type="button" data-y="3">١٩٦٢</button><button type="button" data-y="4">١٩٦٣</button>
+  </div>
+  <div class="panel" id="tlText"></div>
+</div><div class="foot"><span class="num">٤</span></div></div></template>
+
+<template data-title="قصة الديمقراطية في الكويت"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="story" data-vt="قصة الديمقراطية في الكويت">▶ المعلّمة تشرح</button><span class="chap">الفصل الثاني</span></div><div class="body">
+  <h2 class="t">قصة الديمقراطية في الكويت</h2>
+  <p>من مبايعة الشيخ صباح الأول عام ١٧٥٢م إلى صدور الدستور عام ١٩٦٢م: رحلة طويلة صنعها أهل الكويت خطوة بعد خطوة. شاهد المعلّمة نورة وهي تحكي القصة كاملة.</p>
+  <button class="storyplay" type="button" data-vid="story" data-vt="قصة الديمقراطية في الكويت"><img src="assets/story/art_1921.jpg" alt="رسم توضيحي لمجلس الشورى عام ١٩٢١م"><span>▶ شاهد القصة كاملة</span></button>
+  <p class="hint">مشاهدة القصة حتى النهاية تمنحك ٣ نجوم</p>
+  <div class="quote">كان اختيار الشيخ صباح الأول حاكماً للكويت عام ١٧٥٢م النواة الأولى لبداية النظام الديمقراطي في الكويت.</div>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+<template data-title="رحلة عبر الزمن"><div class="pg"><div class="band"><span class="chap">الفصل الثاني</span></div><div class="body">
+  <h2 class="t">رحلة عبر الزمن</h2>
+  <p class="hint">اضغط على أي سنة لتسافر إليها</p>
+  <div class="tt" id="tt"></div>
+  <figure class="ttart"><img id="ttImg" alt=""><figcaption id="ttCap">رسم توضيحي</figcaption></figure>
+  <div class="panel" id="ttText"></div>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+<template data-title="رتّب الأحداث"><div class="pg"><div class="band"><span class="chap">تحدٍّ</span></div><div class="body">
+  <h2 class="t">تحدّي: رتّب الأحداث</h2>
+  <p style="font-size:.9em">اضغط على الأحداث بالترتيب الزمني الصحيح، من الأقدم إلى الأحدث. كل إجابة خاطئة تُرجعك إلى البداية!</p>
+  <div id="order" class="ord"></div>
+  <ol class="ordline" id="orderDone"></ol>
+  <div class="toast" id="orderToast" aria-live="polite"></div>
+  <button class="chipbtn" id="orderReset" type="button">أعد التحدي</button>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+<template data-title="خصائص دستور ١٩٦٢م"><div class="pg"><div class="band"><span class="chap">الدستور الكويتي</span></div><div class="body">
+  <h2 class="t">الخصائص العامة لدستور ١٩٦٢م</h2>
+  <p>الدستور الكويتي دستور <b>دائم</b> و<b>مكتوب</b> و<b>جامد</b> و<b>مختصر</b>، يأخذ بالصورة النيابية من الديمقراطية.</p>
+  <h3>من مبادئه (اقلب البطاقات)</h3>
+  <div class="grid2">
+    <button class="flipcard" type="button" style="min-height:7em"><div class="in"><div class="a">الكويت جزء من الأمة العربية<small>المادة الأولى</small></div><div class="b">دولة عربية ذات سيادة تامة، ولغتها الرسمية اللغة العربية</div></div></button>
+    <button class="flipcard" type="button" style="min-height:7em"><div class="in"><div class="a">الكويت دولة إسلامية<small>المادة الثانية</small></div><div class="b">دين الدولة الإسلام، والشريعة الإسلامية مصدر رئيسي للتشريع</div></div></button>
+    <button class="flipcard" type="button" style="min-height:7em"><div class="in"><div class="a">الكويت إمارة وراثية<small>المادة الرابعة</small></div><div class="b">في ذرية المغفور له الشيخ مبارك الصباح، ولا يجوز تعديل هذا النص</div></div></button>
+    <button class="flipcard" type="button" style="min-height:7em"><div class="in"><div class="a">نظام الحكم ديمقراطي<small>المادة السادسة</small></div><div class="b">السيادة فيه للأمة مصدر السلطات جميعاً، مع الفصل بين السلطات وتعاونها</div></div></button>
+  </div>
+  <p class="hint" style="margin-top:.5em">اقلب البطاقات الأربع لتحصل على نجمة</p>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+<template data-title="السلطات العامة الثلاث"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="powers" data-vt="السلطات العامة الثلاث">▶ المعلّمة تشرح</button><span class="chap">السلطات العامة</span></div><div class="body">
+  <h2 class="t">السلطات العامة في النظام الدستوري الكويتي</h2>
+  <p>لم يكن النظام الدستوري في الكويت نتاج عصره الحاضر فقط؛ فقد كان الحاكم يتشاور ويستمع لأفراد المجتمع. ومع تطور الدولة أنشأ الدستور <b>ثلاث سلطات عامة</b> وحدد وظائفها وعلاقة كلٍّ منها بالأخرى.</p>
+  <p class="hint">اقلب كل بطاقة لتعرف وظيفتها</p>
+  <div class="grid3" style="margin-top:.4em">
+    <button class="flipcard" type="button" style="min-height:8em"><div class="in"><div class="a">التنفيذية<small>الأمير ومجلس الوزراء والوزراء</small></div><div class="b">تنفّذ القوانين وتقدّم الخدمات وتدير مصالح الدولة</div></div></button>
+    <button class="flipcard" type="button" style="min-height:8em"><div class="in"><div class="a">التشريعية<small>الأمير ومجلس الأمة</small></div><div class="b" style="background:#8a5a00">تسنّ القوانين وتراقب أعمال الحكومة</div></div></button>
+    <button class="flipcard" type="button" style="min-height:8em"><div class="in"><div class="a">القضائية<small>المحاكم</small></div><div class="b" style="background:#3a3a3a">تفصل في المنازعات وتطبّق القانون</div></div></button>
+  </div>
+  <figure style="margin-top:.7em"><img class="photo" src="assets/justice.jpg" alt="قصر العدل في الكويت كما يظهر على غلاف الكتاب" style="width:100%;height:7em;object-fit:cover"><figcaption>قصر العدل (من غلاف الكتاب)</figcaption></figure>
+</div><div class="foot"><span class="num">٥</span></div></div></template>
+
+<template data-title="مفهوم السلطة التنفيذية"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="concept" data-vt="مفهوم السلطة التنفيذية">▶ المعلّمة تشرح</button><span class="chap">أولاً: السلطة التنفيذية</span></div><div class="body">
+  <h2 class="t">مفهوم السلطة التنفيذية وأعمالها</h2>
+  <div class="quote">السلطة التنفيذية هي الجهة التي تقوم بتنفيذ ما يصدر عن السلطة التشريعية من قوانين.</div>
+  <h3>أعمالها في المادة (١٢٣)</h3>
+  <div class="quote">«يهيمن مجلس الوزراء على مصالح الدولة، ويرسم السياسة العامة للحكومة، ويتابع تنفيذها، ويشرف على سير العمل في الإدارات الحكومية»<small>المادة ١٢٣ من الدستور الكويتي</small></div>
+  <p class="hint">اضغط «التالي» لكشف الأعمال واحداً تلو الآخر</p>
+  <ol class="steps" id="works">
+    <li><b class="n">١</b><span>تسيير أمور الحياة وشؤون الدولة.</span></li>
+    <li><b class="n">٢</b><span>دراسة حاجات المجتمع والخطط المستقبلية.</span></li>
+    <li><b class="n">٣</b><span>رسم السياسات العامة للدولة ومتابعة تنفيذها.</span></li>
+    <li><b class="n">٤</b><span>تقديم المقترحات التي تكون على شكل قوانين للسلطة التشريعية.</span></li>
+    <li><b class="n">٥</b><span>تنفيذ القوانين والإشراف على سير العمل في قطاعات الدولة.</span></li>
+  </ol>
+  <button class="chipbtn" id="worksBtn" type="button">التالي</button>
+</div><div class="foot"><span class="num">٦</span></div></div></template>
+
+<template data-title="عناصر تكوين السلطة التنفيذية"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="elements" data-vt="عناصر تكوين السلطة التنفيذية">▶ المعلّمة تشرح</button><span class="chap">عناصر التكوين</span></div><div class="body">
+  <h2 class="t">عناصر تكوين السلطة التنفيذية</h2>
+  <div class="quote">«السلطة التنفيذية يتولاها الأمير ومجلس الوزراء والوزراء على النحو المبين بالدستور»<small>المادة ٥٢</small></div>
+  <p>تتكون من جهازين: <b>الأمير</b> رئيس الدولة ورئيس السلطة التنفيذية، و<b>الوزارة (الحكومة)</b> وتتكون من رئيس الوزراء والوزراء ومجلس الوزراء.</p>
+  <p class="hint">اضغط على أي عنصر في الشجرة</p>
+  <div class="org" id="org">
+    <div class="row"><button class="emir" type="button" data-k="emir">الأمير</button></div>
+    <div class="ln"></div>
+    <div class="row"><button type="button" data-k="pm">رئيس مجلس الوزراء</button></div>
+    <div class="ln"></div>
+    <div class="row"><button type="button" data-k="min">الوزراء</button><button type="button" data-k="cab">مجلس الوزراء</button></div>
+  </div>
+  <div class="panel" id="orgText" style="margin-top:.6em">اختر عنصراً لتعرف دوره.</div>
+</div><div class="foot"><span class="num">٧</span></div></div></template>
+
+<template data-title="الأمير وولاية العهد"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="emir" data-vt="الأمير وولاية العهد">▶ المعلّمة تشرح</button><span class="chap">أولاً: الأمير</span></div><div class="body">
+  <h2 class="t">الأمير وشروط ولاية العهد</h2>
+  <div class="quote">«الكويت إمارة وراثية في ذرية المغفور له مبارك الصباح»<small>المادة ٤</small></div>
+  <div class="quote">«الأمير رئيس الدولة، وذاته مصونة لا تمس»<small>المادة ٥٤ · لقبه الرسمي: حضرة صاحب السمو أمير الكويت</small></div>
+  <h3>شروط تولي ولاية العهد (اقلب البطاقات)</h3>
+  <div class="grid3">
+    <button class="flipcard" type="button"><div class="in"><div class="a">النسب</div><div class="b">ابن شرعي من ذرية الشيخ مبارك الصباح، ولا يمكن تعديل هذا الشرط</div></div></button>
+    <button class="flipcard" type="button"><div class="in"><div class="a">الذكورة</div><div class="b">نص عليه الدستور بكلمة «ابن»، ويؤكده العرف</div></div></button>
+    <button class="flipcard" type="button"><div class="in"><div class="a">سن الثلاثين</div><div class="b">يوم مبايعته من مجلس الأمة</div></div></button>
+    <button class="flipcard" type="button"><div class="in"><div class="a">الرشد والعقل</div><div class="b">لأن منصب الأمير هو الأهم والأعلى في الدولة</div></div></button>
+    <button class="flipcard" type="button"><div class="in"><div class="a">الإسلام</div><div class="b">مسلم وابن شرعي لأبوين مسلمين</div></div></button>
+    <button class="flipcard" type="button"><div class="in"><div class="a">القدرة الصحية</div><div class="b">شرط مستمر لولي العهد والأمير ما داما في منصبيهما</div></div></button>
+  </div>
+</div><div class="foot"><span class="num">٨</span></div></div></template>
+
+<template data-title="إجراءات تولي مسند الإمارة"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="procedures" data-vt="إجراءات تولي مسند الإمارة">▶ المعلّمة تشرح</button><span class="chap">مسند الإمارة</span></div><div class="body">
+  <h2 class="t">إجراءات تولي مسند الإمارة</h2>
+  <p>يخلو منصب الأمير بالوفاة، أو التنحية لعدم القدرة الصحية، أو الاستقالة الاختيارية.</p>
+  <div class="tabs" id="emirTabs">
+    <button class="chipbtn" type="button" data-t="0" aria-pressed="true">الأسلوب العادي</button>
+    <button class="chipbtn" type="button" data-t="1" aria-pressed="false">الأسلوب غير العادي</button>
+    <button class="chipbtn" type="button" data-t="2" aria-pressed="false">اختيار ولي العهد</button>
+  </div>
+  <ol class="steps" id="emirSteps"></ol>
+  <button class="chipbtn" id="emirPlay" type="button">شغّل الخطوات</button>
+</div><div class="foot"><span class="num">٩</span></div></div></template>
+
+<template data-title="مجلس الأمة والوزراء"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="majlis" data-vt="مجلس الأمة والوزراء">▶ المعلّمة تشرح</button><span class="chap">مجلس الأمة</span></div><div class="body">
+  <h2 class="t">مبنى مجلس الأمة الكويتي</h2>
+  <div class="three" id="majlis3d" style="height:10.5em"><span class="lbl">نموذج ثلاثي الأبعاد · اسحب للتدوير</span></div>
+  <button class="primary" type="button" data-hall="1" style="width:100%;margin:.45em 0 .2em;font-size:1em">ادخل قاعة عبدالله السالم بتقنية 3D</button>
+  <p style="font-size:.85em">صمّم المبنى المعماري الدنماركي يورن أوتزون، وتشبه مظلته الكبيرة الخيمة العربية. وفيه يجلس الوزراء أعضاءً في مجلس الأمة.</p>
+  <div class="seats" id="seats"></div>
+  <div style="display:flex;gap:.5em;align-items:center;flex-wrap:wrap"><button class="chipbtn" id="seatBtn" type="button">أضف الوزراء</button><span id="seatTxt" style="font-size:.8em;font-weight:700">٥٠ عضواً منتخباً</span></div>
+</div><div class="foot"><span class="num">١٠</span></div></div></template>
+
+<template data-title="رئيس مجلس الوزراء"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="pm" data-vt="رئيس مجلس الوزراء">▶ المعلّمة تشرح</button><span class="chap">ثانياً: الوزارة</span></div><div class="body">
+  <h2 class="t">رئيس مجلس الوزراء</h2>
+  <p>المقصود بالوزارة المعنى الواسع الذي يشمل رئيس الوزراء والوزراء ومجلس الوزراء. ويرأس رئيس الوزراء الجهاز التنفيذي بعد الأمير.</p>
+  <h3>أهمية منصبه (اقلب البطاقات)</h3>
+  <div class="grid2">
+    <button class="flipcard" type="button"><div class="in"><div class="a">بقاء الوزراء</div><div class="b">بقاء الوزراء مرهون ببقائه، وإعفاؤه إعفاء لهم جميعاً</div></div></button>
+    <button class="flipcard" type="button"><div class="in"><div class="a">ترشيح الوزراء</div><div class="b">يرشح الوزراء ويرفع أسماءهم للأمير</div></div></button>
+    <button class="flipcard" type="button"><div class="in"><div class="a">التنسيق</div><div class="b">يحقق الانسجام بين الوزارات في عملها</div></div></button>
+    <button class="flipcard" type="button"><div class="in"><div class="a">رئاسة الجلسات</div><div class="b">يرأس جلسات مجلس الوزراء ويدير مناقشاتها، وهو المتحدث باسم الحكومة</div></div></button>
+  </div>
+  <h3>اختياره</h3>
+  <p>يختاره الأمير منفرداً بعد <b>المشاورات التقليدية</b> مع: رئيس مجلس الأمة، ورؤساء الجماعات السياسية، ورؤساء الوزارة السابقين. ونتائجها غير ملزمة للأمير.</p>
+</div><div class="foot"><span class="num">١١</span></div></div></template>
+
+<template data-title="وزارات دولة الكويت"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="ministries" data-vt="وزارات دولة الكويت">▶ المعلّمة تشرح</button><span class="chap">الوزراء</span></div><div class="body">
+  <h2 class="t">وزارات دولة الكويت</h2>
+  <p>الوزراء هم العنصر الثاني من عناصر السلطة التنفيذية، ويترأسون وزارات الدولة ويصدرون القرارات اللازمة لتنظيم العمل بها، وهم مسؤولون أمام الأمير ومجلس الأمة.</p>
+  <div class="ring-wrap" id="ringWrap"><div class="ring" id="ring"></div></div>
+  <p class="hint">اسحب الحلقة لتدويرها واستكشف الوزارات</p>
+  <p style="font-size:.85em">ويوجد أيضاً <b>وزراء دولة بلا وزارة</b>، مثل وزير الدولة لشؤون مجلس الوزراء ووزير الدولة لشؤون مجلس الأمة، ولهم ما لبقية الوزراء من حقوق وواجبات.</p>
+</div><div class="foot"><span class="num">١٢</span></div></div></template>
+
+<template data-title="اختيار الوزراء وشروطهم"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="ministers" data-vt="اختيار الوزراء وشروطهم">▶ المعلّمة تشرح</button><span class="chap">الوزراء</span></div><div class="body">
+  <h2 class="t">اختيار الوزراء وشروطهم</h2>
+  <ol class="steps"><li class="show"><b class="n">١</b><span>يرشحهم رئيس مجلس الوزراء ممن يرى فيهم الثقة والكفاءة.</span></li><li class="show"><b class="n">٢</b><span>تُرفع أسماؤهم للأمير للموافقة عليهم، ويصدر بذلك مرسوم أميري.</span></li></ol>
+  <h3>من يصلح وزيراً؟ اختبر المرشحين</h3>
+  <div id="cands" style="display:grid;gap:.4em"></div>
+  <h3>ضوابط خاصة</h3>
+  <p style="font-size:.88em">لا يجوز الجمع بين المنصب الوزاري وأي وظيفة حكومية أخرى أو عضوية مجالس الشركات أو ممارسة عمل حر كالتجارة والطب والمحاماة، ولا يبرم الوزير عقداً مع الجهات الحكومية. ويؤدي الوزراء القسم مرتين: أمام الأمير، ثم أمام مجلس الأمة.</p>
+</div><div class="foot"><span class="num">١٣</span></div></div></template>
+
+<template data-title="مجلس الوزراء"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="cabinet" data-vt="مجلس الوزراء">▶ المعلّمة تشرح</button><span class="chap">مجلس الوزراء</span></div><div class="body">
+  <h2 class="t">مجلس الوزراء: محاكي الجلسة</h2>
+  <p style="font-size:.88em">هو اجتماع رئيس مجلس الوزراء والوزراء جميعاً، ويرأس رئيس الوزراء اجتماعاته، ويمكن للأمير أن يترأسها متى ظهرت الحاجة.</p>
+  <p class="hint">اضغط على المقاعد لتحدد من حضر، ثم اطرح القرار للتصويت</p>
+  <div id="cabinet" style="display:grid;grid-template-columns:repeat(8,1fr);gap:.3em;margin:.4em 0"></div>
+  <div class="panel" id="cabTxt" style="font-size:.85em"></div>
+  <div style="display:flex;gap:.4em;margin:.4em 0;flex-wrap:wrap"><button class="chipbtn" id="voteBtn" type="button">صوّت على القرار</button><button class="chipbtn" id="allBtn" type="button">حضور الجميع</button></div>
+  <ol class="steps" style="font-size:.9em"><li class="show"><b class="n">١</b><span>الجلسات <b>سرية</b> بخلاف جلسات مجلس الأمة.</span></li><li class="show"><b class="n">٢</b><span>تصح بحضور <b>أكثر من نصف</b> الوزراء.</span></li><li class="show"><b class="n">٣</b><span>تصدر القرارات <b>بأغلبية الحاضرين</b>.</span></li><li class="show"><b class="n">٤</b><span><b>التضامن الوزاري</b>: «وتلتزم الأقلية برأي الأغلبية ما لم تستقل» (المادة ١٢٨).</span></li></ol>
+</div><div class="foot"><span class="num">١٤</span></div></div></template>
+
+<template data-title="الاختصاصات في الظروف العادية"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="normal" data-vt="الاختصاصات في الظروف العادية">▶ المعلّمة تشرح</button><span class="chap">الاختصاصات</span></div><div class="body">
+  <h2 class="t">الاختصاصات في الظروف العادية</h2>
+  <p style="font-size:.88em">أي حين تسير الأمور بوجود مجلس الأمة ولا توجد ظروف تمنع عمل السلطة التنفيذية. لعبة التصنيف: اختر بطاقة ثم اضغط على الصندوق المناسب.</p>
+  <div class="items" id="sortItems"></div>
+  <div class="bins" id="bins">
+    <button class="bin" type="button" data-b="adm"><h4>إدارية</h4></button>
+    <button class="bin" type="button" data-b="pol"><h4>سياسية</h4></button>
+    <button class="bin" type="button" data-b="jud"><h4>قضائية</h4></button>
+  </div>
+  <div class="toast" id="sortToast" aria-live="polite"></div>
+  <p style="font-size:.82em">تُسمى القرارات الإدارية <b>اللوائح</b>، ويجب ألا تخالف القوانين والدستور، وإلا ألغاها القضاء.</p>
+</div><div class="foot"><span class="num">١٥</span></div></div></template>
+
+<template data-title="الاختصاصات في الظروف غير العادية"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="exceptional" data-vt="الاختصاصات في الظروف غير العادية">▶ المعلّمة تشرح</button><span class="chap">الاختصاصات</span></div><div class="body">
+  <h2 class="t">الاختصاصات في الظروف غير العادية</h2>
+  <div class="tabs" id="exTabs">
+    <button class="chipbtn" type="button" data-t="0" aria-pressed="true">المراسيم بقوانين</button>
+    <button class="chipbtn" type="button" data-t="1" aria-pressed="false">الحرب الدفاعية</button>
+    <button class="chipbtn" type="button" data-t="2" aria-pressed="false">الأحكام العرفية</button>
+  </div>
+  <div class="panel" id="exPanel"></div>
+</div><div class="foot"><span class="num">١٦</span></div></div></template>
+
+<template data-title="السلطة التشريعية ومجلس الأمة"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="legis" data-vt="السلطة التشريعية ومجلس الأمة">▶ المعلّمة تشرح</button><span class="chap">الفصل الثالث</span></div><div class="body">
+  <h2 class="t">السلطة التشريعية</h2>
+  <p>هي الجهة التي تصدر التشريعات المنظمة للحياة العامة، وتعبّر عن المشاركة الشعبية في الحكم.</p>
+  <div class="quote">«السلطة التشريعية يتولاها الأمير ومجلس الأمة وفقاً للدستور»<small>المادة ٥١ · الأمير عنصر مشترك بين السلطتين التنفيذية والتشريعية</small></div>
+  <h3>مجلس الأمة يتكوّن من</h3>
+  <div class="tabs w-tabs"><script type="application/json">[["الوزراء","أعضاء بحكم مناصبهم، ولا يزيدون عن <b>١٦ وزيراً</b> (ثلث الأعضاء المنتخبين). لهم حضور الجلسات والمناقشة والتصويت، لكن <b>لا يحق لهم</b>: التصويت على طرح الثقة بأحد الوزراء، ولا عضوية اللجان الداخلية للمجلس."],["الأعضاء المنتخبون","<b>٥٠ عضواً</b> يختارهم الشعب مباشرة بالانتخابات الحرة، وهم ممثلو الشعب. والنائب لا يمثل دائرته فقط، بل يمثل الشعب الكويتي بأكمله."]]</script></div>
+  <div class="w-mcq"><script type="application/json">{"q":"أيّ مما يلي لا يحق للوزير داخل مجلس الأمة؟","o":["حضور الجلسات","التصويت على مشروعات القوانين","التصويت على طرح الثقة بأحد الوزراء"],"a":2,"why":"لا يحق للوزير التصويت على طرح الثقة ولا عضوية اللجان الداخلية."}</script></div>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+<template data-title="الانتخابات: الناخب والمرشح"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="elections" data-vt="الانتخابات: الناخب والمرشح">▶ المعلّمة تشرح</button><span class="chap">الفصل الثالث</span></div><div class="body">
+  <h2 class="t">من يحق له أن ينتخب؟ ومن يترشّح؟</h2>
+  <div class="grid2">
+    <div class="panel"><b>شروط الناخب</b><p style="font-size:.82em;margin:.2em 0">كويتي الجنسية · ٢١ سنة ميلادية كاملة · مقيد في الجداول الانتخابية (التسجيل في فبراير) · لم يُحكم عليه في جناية أو جريمة مخلة بالشرف ما لم يُرد اعتباره · ليس عسكرياً في الجيش أو الشرطة · ليس تاجراً مُفلساً</p></div>
+    <div class="panel"><b>شروط المرشح</b><p style="font-size:.82em;margin:.2em 0">كويتي بصفة أصلية (المتجنس ينتخب ولا يترشح) · ٣٠ سنة ميلادية يوم الانتخاب · تتوافر فيه شروط الناخب · يجيد القراءة والكتابة بالعربية</p></div>
+  </div>
+  <h3>تحدّي اللجنة الانتخابية</h3>
+  <div class="w-classify"><script type="application/json">{"bins":[["both","ينتخب ويترشح"],["vote","ينتخب فقط"],["none","لا ينتخب"]],"items":[["مواطنة كويتية أصلية، ٣٥ سنة، مقيدة في الجداول","both"],["مواطن متجنس، ٤٠ سنة، مقيد في الجداول","vote"],["طالب كويتي عمره ١٩ سنة","none"],["ضابط في الشرطة على رأس عمله","none"],["كويتي أصلي، ٢٥ سنة، مقيد في الجداول","vote"]]}</script></div>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+<template data-title="الدوائر الانتخابية"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="districts" data-vt="الدوائر الانتخابية">▶ المعلّمة تشرح</button><span class="chap">الفصل الثالث</span></div><div class="body">
+  <h2 class="t">الدوائر الانتخابية</h2>
+  <p>يحددها مجلس الأمة بقانون، مع مراعاة <b>العدالة والمساواة</b> في توزيع الناخبين، و<b>التقارب الجغرافي</b> للمناطق.</p>
+  <p class="hint">اضغط على كل مرحلة لترى شكل الدوائر</p>
+  <div class="w-districts"><script type="application/json">[["١٩٦٣م",10,5,"عشر دوائر، لكل دائرة ٥ نواب."],["١٩٨١م",25,2,"خمس وعشرون دائرة، لكل دائرة نائبان."],["٢٠٠٦م",5,10,"خمس دوائر، لكل دائرة ١٠ نواب، وللناخب ٤ أصوات (طُبّق منذ انتخابات ٢٠٠٨م)."],["٢٠١٢م",5,10,"خمس دوائر، و<b>صوت واحد</b> لكل ناخب بعد مرسوم ضرورة عدّل قانون الانتخابات."]]</script></div>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+<template data-title="رحلة القانون"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="lawmaking" data-vt="رحلة القانون">▶ المعلّمة تشرح</button><span class="chap">الاختصاص التشريعي</span></div><div class="body">
+  <h2 class="t">رحلة القانون: من فكرة إلى «الكويت اليوم»</h2>
+  <div class="quote">«لا يصدر قانون إلا إذا أقره مجلس الأمة وصدّق عليه الأمير»<small>المادة ٧٩</small></div>
+  <div class="w-steps"><script type="application/json">["<b>الاقتراح</b>: «مشروع قانون» إذا قدمته الحكومة، أو «اقتراح بقانون» إذا قدمه أحد النواب.","<b>المناقشة والتصويت</b>: يناقش الأعضاء ويعدّلون، ثم يُقر بأغلبية الحاضرين (والوزراء يصوّتون). الجلسات علنية، ويجوز أن تكون سرية (المادة ٩٤).","<b>التصديق والاعتراض</b>: يُرفع للأمير، وله حق الاعتراض وإعادته للمجلس. فإن أقره المجلس بأغلبية <b>الثلثين</b> رُفع للأمير ولا يُعاد مرة أخرى.","<b>النشر</b>: في الجريدة الرسمية «الكويت اليوم»، ويُعمل به بعد شهر من نشره ما لم يحدد القانون مدة أخرى."]</script></div>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+<template data-title="الاختصاص المالي"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="finance" data-vt="الاختصاص المالي">▶ المعلّمة تشرح</button><span class="chap">الاختصاص المالي</span></div><div class="body">
+  <h2 class="t">الميزانية والضرائب</h2>
+  <div class="grid2">
+    <button class="flipcard" type="button"><div class="in"><div class="a">الميزانية العامة<small>تقدير</small></div><div class="b">تقدير إيرادات الدولة ومصروفاتها المقبلة لسنة، تقدّمها الحكومة لمجلس الأمة قبل نهاية السنة المالية بشهرين على الأقل</div></div></button>
+    <button class="flipcard" type="button"><div class="in"><div class="a">الحساب الختامي<small>فعلي</small></div><div class="b">الإيرادات والنفقات الفعلية خلال السنة، وليس الاحتمالات</div></div></button>
+  </div>
+  <p style="font-size:.86em"><b>مصادر التمويل</b>: بيع النفط وصندوق الاحتياطي العام، الضرائب، رسوم السلع والخدمات، أملاك الدولة، الاقتراض.</p>
+  <p style="font-size:.86em"><b>الضريبة</b>: فريضة مالية يؤديها الممول بلا مقابل. وهي <b>مباشرة</b> كضريبة الدخل، أو <b>غير مباشرة</b> كالضريبة الجمركية والقيمة المضافة.</p>
+  <div class="w-classify"><script type="application/json">{"bins":[["d","ضريبة مباشرة"],["i","ضريبة غير مباشرة"]],"items":[["ضريبة الدخل","d"],["الضريبة الجمركية","i"],["القيمة المضافة","i"],["اقتطاع من صافي الربح","d"]]}</script></div>
+  <p style="font-size:.78em;color:var(--muted)">مواد الضرائب في الدستور: ٢٤ (العدالة الاجتماعية أساس الضرائب) · ٤٨ (أداء الضرائب واجب) · ١٣٤ (لا ضريبة إلا بقانون)</p>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+<template data-title="السلطة القضائية"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="judiciary" data-vt="السلطة القضائية">▶ المعلّمة تشرح</button><span class="chap">السلطة القضائية</span></div><div class="body">
+  <h2 class="t">السلطة القضائية</h2>
+  <div class="quote">«شرف القضاء ونزاهة القضاة وعدلهم أساس الملك وضمان للحقوق والحريات»<small>المادة ١٦٢</small></div>
+  <div class="tabs w-tabs"><script type="application/json">[["استقلال القضاء","«لا سلطان لأي جهة على القاضي في قضائه» (المادة ١٦٣). يتابع <b>المجلس الأعلى للقضاء</b> شؤون القضاة وتعيينهم وترقيتهم، وللقضاة حصانة من التحقيق والقبض إلا في حالة الجرم المشهود."],["علنية الجلسات","«جلسات المحاكم علنية إلا في الأحوال الاستثنائية التي يبينها القانون» (المادة ١٦٥)، لتحقيق العدالة وإشاعة الطمأنينة. وتكون سرية في الموضوعات الأخلاقية أو أسرار الدولة."],["النيابة العامة","تشرف على الضبط القضائي، وتلاحق المتهمين وتنفذ الأحكام الجزائية. والإدارة العامة للتحقيقات تحرّك الدعوى في الجنح التي لا تزيد عقوبتها عن الحبس ثلاث سنوات."],["الفتوى والتشريع","تصوغ مشروعات القوانين واللوائح، وتبدي الرأي القانوني للحكومة، وتدافع عن مصالحها أمام المحاكم (المادة ١٧٠)."]]</script></div>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+<template data-title="درجات المحاكم"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="courts" data-vt="درجات المحاكم">▶ المعلّمة تشرح</button><span class="chap">السلطة القضائية</span></div><div class="body">
+  <h2 class="t">درجات المحاكم في الكويت</h2>
+  <p class="hint">اصعد السلّم: اضغط على كل درجة</p>
+  <div class="w-ladder"><script type="application/json">[["محكمة التمييز","أعلى محكمة في القضاء العادي، دوائر من ٥ مستشارين. تنظر الطعون على أحكام الاستئناف وتتأكد من تطبيق القانون، وتُسمى «حارس القانون الأول»."],["محكمة الاستئناف العليا","دوائر من ٣ مستشارين، تنظر الطعون على أحكام المحاكم الكلية."],["المحاكم الكلية","الدرجة الأولى: تنظر باقي القضايا، وتتكون عادة من ٣ قضاة."],["المحاكم الجزئية","الدرجة الأولى: تنظر القضايا البسيطة، وتتكون من قاضٍ واحد."]]</script></div>
+  <h3>المحاكم الخاصة</h3>
+  <p style="font-size:.84em">محكمة الوزراء (المادة ١٣٢) · المحكمة الدستورية · المحاكم العسكرية · المحاكم العرفية (عند إعلان الأحكام العرفية).</p>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+<template data-title="أدوات الرقابة البرلمانية"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="oversight" data-vt="أدوات الرقابة البرلمانية">▶ المعلّمة تشرح</button><span class="chap">العلاقة بين السلطات</span></div><div class="body">
+  <h2 class="t">الرقابة السياسية: أدوات مجلس الأمة</h2>
+  <div class="quote">«يقوم نظام الحكم على أساس فصل السلطات مع تعاونها»<small>المادة ٥٠</small></div>
+  <p class="hint">هذه الأدوات مرتبة من الأخف إلى الأقوى. اضغط على كل درجة</p>
+  <div class="w-ladder"><script type="application/json">[["طرح الثقة","حق لأعضاء المجلس المنتخبين فقط: طلب من ١٠ أعضاء بعد الاستجواب، والتصويت بعد أسبوعين، وإذا وافقت الأغلبية يُعد الوزير مستقيلاً. ولا يجوز طرح الثقة برئيس الوزراء."],["الاستجواب","المادة ١٠٠: مواجهة الوزير بأوجه الخلل في وزارته، يناقش بعد ٨ أيام من تقديمه، وللوزير طلب التأجيل أسبوعين."],["لجان التحقيق ولجنة العرائض","المادة ١١٤: لجان تحقيق من الأعضاء المنتخبين بطلب ٥ أعضاء. والمادة ١١٥: لجنة لبحث شكاوى المواطنين."],["طرح موضوع عام للمناقشة","المادة ١١٢: بطلب موقّع من ٥ أعضاء لاستيضاح سياسة الحكومة في قضية ما، مثل قضية التعليم."],["السؤال البرلماني","المادة ٩٩: سؤال مكتوب موقّع يوجّه لوزير واحد أو لرئيس الوزراء، بلا تجريح، وللسائل حق التعقيب مرة واحدة."]]</script></div>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+<template data-title="الرقابة القضائية"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="judreview" data-vt="الرقابة القضائية">▶ المعلّمة تشرح</button><span class="chap">العلاقة بين السلطات</span></div><div class="body">
+  <h2 class="t">الرقابة القضائية والمحكمة الدستورية</h2>
+  <p>تراقب السلطة القضائية أعمال السلطتين التشريعية والتنفيذية لضمان التزامهما بمبدأ المشروعية.</p>
+  <ol class="steps"><li class="show"><b class="n">١</b><span>يجب ألا تتعارض القوانين مع نصوص الدستور.</span></li><li class="show"><b class="n">٢</b><span>القانون المخالف يبقى سارياً حتى تحكم المحكمة الدستورية بعدم دستوريته.</span></li><li class="show"><b class="n">٣</b><span>اللوائح المخالفة للقانون أو الدستور يلغيها القضاء.</span></li></ol>
+  <div class="panel"><b>المحكمة الدستورية</b> أُنشئت عام <b>١٩٧٣م</b> من خمسة مستشارين كويتيين يختارهم المجلس الأعلى للقضاء، وحكمها ملزم للجميع. يرفع الدعوى أمامها مجلس الأمة أو مجلس الوزراء، أما الأفراد فعن طريق المحاكم العادية التي تحيل الدعوى إليها.</div>
+  <div class="w-mcq"><script type="application/json">{"q":"كيف يصل الفرد بطعنه إلى المحكمة الدستورية؟","o":["مباشرة بطلب منه","عن طريق المحاكم العادية التي تحيل الدعوى","عن طريق مجلس الوزراء فقط"],"a":1,"why":"الأفراد ليس لهم التقدم مباشرة، بل عن طريق المحاكم العادية."}</script></div>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+
+<template data-title="خريطة: السلطة التنفيذية"><div class="pg"><div class="band"><span class="chap">خرائط ذهنية</span></div><div class="body">
+  <h2 class="t">خريطة ذهنية: السلطة التنفيذية</h2>
+  <div style="display:flex;gap:.4em;align-items:center;flex-wrap:wrap"><p class="hint" style="margin:0">اضغط على أي فرع لتفتحه</p><button class="chipbtn mm-all" type="button">افتح الكل</button></div>
+  <div class="mm"><svg class="mm-svg" aria-hidden="true"></svg><div class="mm-root">السلطة التنفيذية</div><div class="mm-grid"><div class="mm-br" style="--c:#0b7a43"><button type="button" class="mm-h" aria-expanded="false">المفهوم</button><ul class="mm-leaves"><li>تنفيذ ما يصدر عن السلطة التشريعية من قوانين</li></ul></div><div class="mm-br" style="--c:#c8102e"><button type="button" class="mm-h" aria-expanded="false">أعمالها (م ١٢٣)</button><ul class="mm-leaves"><li>تسيير شؤون الدولة</li><li>دراسة حاجات المجتمع</li><li>رسم السياسات العامة</li><li>اقتراح القوانين</li><li>تنفيذ القوانين والإشراف</li></ul></div><div class="mm-br" style="--c:#1d3b72"><button type="button" class="mm-h" aria-expanded="false">عناصرها (م ٥٢)</button><ul class="mm-leaves"><li>الأمير</li><li>رئيس مجلس الوزراء</li><li>الوزراء</li><li>مجلس الوزراء</li></ul></div><div class="mm-br" style="--c:#b5790f"><button type="button" class="mm-h" aria-expanded="false">اختصاصاتها</button><ul class="mm-leaves"><li>عادية: إدارية · سياسية · قضائية</li><li>غير عادية: مراسيم بقوانين · حرب دفاعية · أحكام عرفية</li></ul></div></div></div>
+</div><div class="foot"><span class="num"></span></div></div></template>
+<template data-title="خريطة: الأمير"><div class="pg"><div class="band"><span class="chap">خرائط ذهنية</span></div><div class="body">
+  <h2 class="t">خريطة ذهنية: الأمير</h2>
+  <div style="display:flex;gap:.4em;align-items:center;flex-wrap:wrap"><p class="hint" style="margin:0">اضغط على أي فرع لتفتحه</p><button class="chipbtn mm-all" type="button">افتح الكل</button></div>
+  <div class="mm"><svg class="mm-svg" aria-hidden="true"></svg><div class="mm-root">الأمير</div><div class="mm-grid"><div class="mm-br" style="--c:#0b7a43"><button type="button" class="mm-h" aria-expanded="false">مكانته</button><ul class="mm-leaves"><li>رئيس الدولة ورئيس السلطة التنفيذية</li><li>ذاته مصونة لا تمس (م ٥٤)</li><li>إمارة وراثية في ذرية مبارك الصباح (م ٤)</li></ul></div><div class="mm-br" style="--c:#c8102e"><button type="button" class="mm-h" aria-expanded="false">شروط ولي العهد</button><ul class="mm-leaves"><li>النسب</li><li>الذكورة</li><li>سن الثلاثين</li><li>الرشد والعقل</li><li>الإسلام</li><li>القدرة الصحية</li></ul></div><div class="mm-br" style="--c:#1d3b72"><button type="button" class="mm-h" aria-expanded="false">الأسلوب العادي</button><ul class="mm-leaves"><li>ولي العهد يصبح أميراً تلقائياً</li><li>تعيين ولي العهد خلال سنة</li><li>مبايعة مجلس الأمة بالأغلبية</li></ul></div><div class="mm-br" style="--c:#b5790f"><button type="button" class="mm-h" aria-expanded="false">الأسلوب غير العادي</button><ul class="mm-leaves"><li>مجلس الوزراء يمارس اختصاصات الأمير</li><li>يرشح أحد أفراد الأسرة الحاكمة</li><li>موافقة أغلبية مجلس الأمة</li><li>خلال ثمانية أيام</li></ul></div></div></div>
+</div><div class="foot"><span class="num"></span></div></div></template>
+<template data-title="خريطة: الوزارة"><div class="pg"><div class="band"><span class="chap">خرائط ذهنية</span></div><div class="body">
+  <h2 class="t">خريطة ذهنية: الوزارة</h2>
+  <div style="display:flex;gap:.4em;align-items:center;flex-wrap:wrap"><p class="hint" style="margin:0">اضغط على أي فرع لتفتحه</p><button class="chipbtn mm-all" type="button">افتح الكل</button></div>
+  <div class="mm"><svg class="mm-svg" aria-hidden="true"></svg><div class="mm-root">الوزارة (الحكومة)</div><div class="mm-grid"><div class="mm-br" style="--c:#0b7a43"><button type="button" class="mm-h" aria-expanded="false">رئيس مجلس الوزراء</button><ul class="mm-leaves"><li>بقاء الوزراء ببقائه</li><li>يرشح الوزراء</li><li>ينسق بين الوزارات</li><li>يرأس الجلسات</li><li>المتحدث باسم الحكومة</li></ul></div><div class="mm-br" style="--c:#c8102e"><button type="button" class="mm-h" aria-expanded="false">الوزراء</button><ul class="mm-leaves"><li>يرشحهم رئيس الوزراء</li><li>يُعيَّنون بمرسوم أميري</li><li>لا يتجاوزون ثلث المنتخبين (١٦)</li><li>يؤدون القسم مرتين</li></ul></div><div class="mm-br" style="--c:#1d3b72"><button type="button" class="mm-h" aria-expanded="false">شروط الوزير</button><ul class="mm-leaves"><li>كويتي بصفة أصلية</li><li>٣٠ سنة فأكثر</li><li>يجيد القراءة والكتابة بالعربية</li></ul></div><div class="mm-br" style="--c:#b5790f"><button type="button" class="mm-h" aria-expanded="false">مجلس الوزراء</button><ul class="mm-leaves"><li>جلسات سرية</li><li>حضور أكثر من النصف</li><li>القرار بأغلبية الحاضرين</li><li>التضامن الوزاري (م ١٢٨)</li></ul></div></div></div>
+</div><div class="foot"><span class="num"></span></div></div></template>
+<template data-title="خريطة: الاختصاصات"><div class="pg"><div class="band"><span class="chap">خرائط ذهنية</span></div><div class="body">
+  <h2 class="t">خريطة ذهنية: الاختصاصات</h2>
+  <div style="display:flex;gap:.4em;align-items:center;flex-wrap:wrap"><p class="hint" style="margin:0">اضغط على أي فرع لتفتحه</p><button class="chipbtn mm-all" type="button">افتح الكل</button></div>
+  <div class="mm"><svg class="mm-svg" aria-hidden="true"></svg><div class="mm-root">اختصاصات السلطة التنفيذية</div><div class="mm-grid"><div class="mm-br" style="--c:#0b7a43"><button type="button" class="mm-h" aria-expanded="false">إدارية</button><ul class="mm-leaves"><li>اللوائح</li><li>تفصيلات تنفيذ القوانين</li><li>إنشاء القطاعات الحكومية</li><li>لوائح الأمن والصحة والبيئة</li></ul></div><div class="mm-br" style="--c:#c8102e"><button type="button" class="mm-h" aria-expanded="false">سياسية</button><ul class="mm-leaves"><li>محلي: حل مجلس الأمة وتأجيل جلساته</li><li>دولي: المعاهدات والاتفاقيات</li><li>دولي: السفارات والعلاقات</li></ul></div><div class="mm-br" style="--c:#1d3b72"><button type="button" class="mm-h" aria-expanded="false">قضائية</button><ul class="mm-leaves"><li>العفو عن العقوبة</li><li>تخفيض العقوبة بمرسوم أميري</li></ul></div><div class="mm-br" style="--c:#b5790f"><button type="button" class="mm-h" aria-expanded="false">غير عادية</button><ul class="mm-leaves"><li>مراسيم بقوانين</li><li>الحرب الدفاعية (م ٦٨)</li><li>الأحكام العرفية (١٩٦٧ · ١٩٩١)</li></ul></div></div></div>
+</div><div class="foot"><span class="num"></span></div></div></template>
+<template data-title="خريطة: السلطة التشريعية"><div class="pg"><div class="band"><span class="chap">خرائط ذهنية</span></div><div class="body">
+  <h2 class="t">خريطة ذهنية: السلطة التشريعية</h2>
+  <div style="display:flex;gap:.4em;align-items:center;flex-wrap:wrap"><p class="hint" style="margin:0">اضغط على أي فرع لتفتحه</p><button class="chipbtn mm-all" type="button">افتح الكل</button></div>
+  <div class="mm"><svg class="mm-svg" aria-hidden="true"></svg><div class="mm-root">السلطة التشريعية</div><div class="mm-grid"><div class="mm-br" style="--c:#0b7a43"><button type="button" class="mm-h" aria-expanded="false">عناصرها (م ٥١)</button><ul class="mm-leaves"><li>الأمير</li><li>مجلس الأمة: ٥٠ منتخباً</li><li>الوزراء أعضاء بحكم مناصبهم</li></ul></div><div class="mm-br" style="--c:#c8102e"><button type="button" class="mm-h" aria-expanded="false">الانتخابات</button><ul class="mm-leaves"><li>الناخب: ٢١ سنة، كويتي، مقيد</li><li>المرشح: ٣٠ سنة، كويتي أصلي</li><li>الدوائر: ١٠ ← ٢٥ ← ٥</li><li>صوت واحد منذ ٢٠١٢م</li></ul></div><div class="mm-br" style="--c:#1d3b72"><button type="button" class="mm-h" aria-expanded="false">رحلة القانون (م ٧٩)</button><ul class="mm-leaves"><li>الاقتراح</li><li>المناقشة والتصويت</li><li>التصديق والاعتراض (الثلثان)</li><li>النشر في «الكويت اليوم»</li></ul></div><div class="mm-br" style="--c:#b5790f"><button type="button" class="mm-h" aria-expanded="false">اختصاصات أخرى</button><ul class="mm-leaves"><li>رقابي: مراقبة الحكومة</li><li>مالي: الميزانية والحساب الختامي</li><li>لا ضريبة إلا بقانون (م ١٣٤)</li></ul></div></div></div>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+<template data-title="خريطة: القضاء والرقابة"><div class="pg"><div class="band"><span class="chap">خرائط ذهنية</span></div><div class="body">
+  <h2 class="t">خريطة ذهنية: القضاء والرقابة</h2>
+  <div style="display:flex;gap:.4em;align-items:center;flex-wrap:wrap"><p class="hint" style="margin:0">اضغط على أي فرع لتفتحه</p><button class="chipbtn mm-all" type="button">افتح الكل</button></div>
+  <div class="mm"><svg class="mm-svg" aria-hidden="true"></svg><div class="mm-root">القضاء والعلاقة بين السلطات</div><div class="mm-grid"><div class="mm-br" style="--c:#0b7a43"><button type="button" class="mm-h" aria-expanded="false">مبادئ القضاء</button><ul class="mm-leaves"><li>الاستقلال (م ١٦٣)</li><li>علنية الجلسات (م ١٦٥)</li><li>المجلس الأعلى للقضاء</li></ul></div><div class="mm-br" style="--c:#c8102e"><button type="button" class="mm-h" aria-expanded="false">المحاكم</button><ul class="mm-leaves"><li>الجزئية والكلية</li><li>الاستئناف العليا</li><li>التمييز (أعلى محكمة)</li><li>خاصة: الوزراء، الدستورية، العسكرية، العرفية</li></ul></div><div class="mm-br" style="--c:#1d3b72"><button type="button" class="mm-h" aria-expanded="false">الرقابة السياسية</button><ul class="mm-leaves"><li>السؤال البرلماني (م ٩٩)</li><li>موضوع عام (م ١١٢)</li><li>لجان التحقيق والعرائض</li><li>الاستجواب (م ١٠٠)</li><li>طرح الثقة</li></ul></div><div class="mm-br" style="--c:#b5790f"><button type="button" class="mm-h" aria-expanded="false">الرقابة القضائية</button><ul class="mm-leaves"><li>المحكمة الدستورية ١٩٧٣م</li><li>٥ مستشارين</li><li>حكمها ملزم للجميع</li></ul></div></div></div>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+<template data-title="اختبر نفسك"><div class="pg"><div class="band"><span class="chap">الأنشطة والتقويم</span></div><div class="body">
+  <h2 class="t">اختبر نفسك</h2>
+  <div class="qcard" id="quiz"></div>
+</div><div class="foot"><span class="num">١٧</span></div></div></template>
+
+<template data-title="الخلاصة"><div class="pg"><div class="band"><span class="chap">الخلاصة</span></div><div class="body">
+  <h2 class="t">خلاصة الفصل الدراسي</h2>
+  <div id="result"></div>
+  <ol class="steps" style="font-size:.9em">
+    <li class="show"><b class="n">١</b><span>الشورى والديمقراطية أساس المشاركة في الحكم، والديمقراطية: مباشرة وغير مباشرة ونيابية.</span></li>
+    <li class="show"><b class="n">٢</b><span>الدستور القانون الأعلى، وعرفت الكويت أربعة دساتير: ١٩٢١ و١٩٣٨ و١٩٦١ و١٩٦٢م.</span></li>
+    <li class="show"><b class="n">٣</b><span>السلطة التنفيذية: الأمير ومجلس الوزراء والوزراء (م ٥٢).</span></li>
+    <li class="show"><b class="n">٤</b><span>السلطة التشريعية: الأمير ومجلس الأمة (م ٥١)، وتسنّ القوانين وتراقب الحكومة.</span></li>
+    <li class="show"><b class="n">٥</b><span>السلطة القضائية مستقلة، ومحكمة التمييز أعلى محاكم القضاء العادي.</span></li>
+    <li class="show"><b class="n">٦</b><span>العلاقة بين السلطات: فصل مع تعاون (م ٥٠) ورقابة سياسية وقضائية.</span></li>
+  </ol>
+  <button class="primary" data-go="toc" type="button">ارجع إلى المحتوى</button>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+<template data-title="الغلاف الخلفي"><div class="pg cover"><img src="assets/back.jpg" alt="الغلاف الخلفي للكتاب"></div></template>
+</div>
+
+<script>
+/* Load fonts and the 3D library after the book has opened, so nothing external blocks the first view. */
+window.loadThree=function(cb){ if(window.THREE){ cb&&cb(); return; } (window.__threeCbs=window.__threeCbs||[]).push(cb);
+  if(window.__threeLoading) return; window.__threeLoading=true; const s=document.createElement('script');
+  s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'; s.async=true;
+  s.onload=()=>{ (window.__threeCbs||[]).forEach(f=>f&&f()); window.__threeCbs=[]; }; document.head.appendChild(s); };
+window.addEventListener('load',()=>{ setTimeout(()=>{ const l=document.createElement('link'); l.rel='stylesheet';
+  l.href='https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap'; document.head.appendChild(l);
+  window.loadThree(()=>window.__on3D&&window.__on3D()); },300); });
+</script>
+<script>
+(()=>{
+const AR=(n)=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const tpls=[...document.querySelectorAll('#pages template')];
+const N=tpls.length;
+const book=document.getElementById('book'), scene=document.getElementById('scene');
+let mode=null, leaves=[], k=0, pw=0, ph=0, busy=false, soundOn=true, actx=null;
+const ctrls={}; // page index -> {start,stop}
+
+/* ---------- sound ---------- */
+function flipSound(){ if(!soundOn) return; try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+  const len=actx.sampleRate*.35, b=actx.createBuffer(1,len,actx.sampleRate), d=b.getChannelData(0);
+  for(let i=0;i<len;i++){const t=i/len; d[i]=(Math.random()*2-1)*Math.pow(1-t,2)*(t<.08?t/.08:1)*.5;}
+  const s=actx.createBufferSource(); s.buffer=b; const f=actx.createBiquadFilter(); f.type='bandpass'; f.frequency.value=2200; f.Q.value=.6;
+  s.connect(f); f.connect(actx.destination); s.start(); }catch(e){} }
+
+/* ---------- build ---------- */
+function makePage(i){ const w=document.createElement('div'); w.style.position='absolute'; w.style.inset='0'; w.appendChild(tpls[i].content.cloneNode(true)); w.dataset.page=i; const nm=w.querySelector('.num'); if(nm) nm.textContent=AR(i); return w; }
+function corner(dir){ const c=document.createElement('button'); c.className='corner'; c.type='button'; c.setAttribute('aria-label',dir==='next'?'الصفحة التالية':'الصفحة السابقة'); c.dataset.go=dir; return c; }
+function build(){
+  Object.values(ctrls).forEach(c=>c.stop&&c.stop());
+  const newMode = innerWidth>=860 ? 'spread' : 'single';
+  const pageIdx = currentPages()[0] ?? 0;
+  mode=newMode; book.innerHTML=''; leaves=[];
+  const count = mode==='spread' ? Math.ceil(N/2) : N;
+  for(let i=0;i<count;i++){
+    const leaf=document.createElement('div'); leaf.className='leaf'+(mode==='single'?' single':'');
+    const f=document.createElement('div'); f.className='face front';
+    const b=document.createElement('div'); b.className='face back';
+    if(mode==='spread'){ f.appendChild(makePage(2*i)); if(2*i+1<N) b.appendChild(makePage(2*i+1)); else b.classList.add('paperback'); }
+    else { f.appendChild(makePage(i)); b.classList.add('paperback'); }
+    if(!(mode==='spread'&&i===0) && !(mode==='single'&&i===0)) f.appendChild(corner('next'));
+    if(mode==='spread' && 2*i+1<N-1) b.appendChild(corner('prev'));
+    const sh=document.createElement('div'); sh.className='shade';
+    leaf.append(f,b,sh); book.appendChild(leaf); leaves.push(leaf);
+  }
+  initPages();
+  layout(); setK(mode==='spread'? (pageIdx%2? (pageIdx+1)/2 : pageIdx/2) : pageIdx, true);
+}
+function layout(){
+  const hdr=document.querySelector('header').offsetHeight, nav=document.querySelector('nav').offsetHeight;
+  const availH=innerHeight-hdr-nav-30, availW=Math.min(innerWidth-32,1300);
+  const r=595/765;
+  if(mode==='spread'){ pw=Math.min(availW/2, availH*r); ph=pw/r; } else { pw=Math.min(availW, availH*r); ph=Math.min(availH, pw/r*1.3); }
+  book.style.width=(mode==='spread'?2*pw:pw)+'px'; book.style.height=ph+'px';
+  book.style.fontSize=(pw/480*15)+'px';
+  leaves.forEach(l=>{l.style.width=pw+'px'; l.style.height=ph+'px';});
+}
+function zorder(){ leaves.forEach((l,i)=>{ l.style.zIndex = i<k ? (i+1) : (leaves.length*2 - i); }); }
+function bookShift(){
+  let x=0; if(mode==='spread'){ if(k===0) x=pw/2; else if(k===leaves.length) x=-pw/2; }
+  book.style.transform=`translateX(${x}px) rotateX(${mode==='spread'?6:3}deg)`;
+}
+function currentPages(){ if(!leaves.length) return [0];
+  if(mode==='spread'){ const r=[]; if(k>0) r.push(2*k-1); if(k<leaves.length) r.push(2*k); return r.filter(p=>p<N); }
+  return [Math.min(k,N-1)]; }
+function setK(nk, instant){
+  nk=Math.max(0,Math.min(leaves.length - (mode==='single'?1:0), nk));
+  const old=k; k=nk;
+  leaves.forEach((l,i)=>{ if(instant) l.style.transition='none'; l.classList.toggle('flipped', i<k); });
+  if(instant){ zorder(); void book.offsetWidth; leaves.forEach(l=>l.style.transition=''); }
+  else {
+    const dir=k>old?1:-1, turning=[]; for(let i=Math.min(old,k);i<Math.max(old,k);i++) turning.push(i);
+    turning.forEach((i,j)=>{ const l=leaves[i]; l.style.zIndex=1000+(dir>0?j:turning.length-j); l.classList.add('turning');
+      l.classList.toggle('flipped', !(dir>0)); l.style.transitionDelay='0s'; void l.offsetWidth;
+      setTimeout(()=>{ l.classList.toggle('flipped', dir>0); },j*140); });
+    busy=true; flipSound();
+    setTimeout(()=>{ turning.forEach(i=>leaves[i].classList.remove('turning')); zorder(); busy=false; },1000+turning.length*140);
+  }
+  bookShift(); updateUI();
+}
+function updateUI(){
+  const ps=currentPages();
+  const lbl=ps.map(p=>tpls[p].dataset.title).join(' · ');
+  document.getElementById('pageInfo').textContent = `${lbl}  (${AR(ps.map(p=>p+1).join('–'))} / ${AR(N)})`;
+  document.getElementById('prev').disabled = k===0;
+  document.getElementById('next').disabled = k>=leaves.length-(mode==='single'?1:0);
+  // run 3D only on visible pages
+  Object.entries(ctrls).forEach(([p,c])=>{ if(ps.includes(+p)) c.start&&c.start(); else c.stop&&c.stop(); });
+  book.querySelectorAll('video').forEach(v=>{ const p=+v.closest('[data-page]').dataset.page; if(!ps.includes(p)) v.pause(); });
+}
+function go(d){ if(busy) return; setK(k+d); }
+function goPage(p){ if(busy) return; setK(mode==='spread' ? (p%2? (p+1)/2 : p/2) : p); }
+
+/* ---------- controls ---------- */
+document.getElementById('prev').onclick=()=>go(-1);
+document.getElementById('next').onclick=()=>go(1);
+document.getElementById('sound').onclick=e=>{ soundOn=!soundOn; e.target.setAttribute('aria-pressed',soundOn); e.target.textContent='صوت: '+(soundOn?'تشغيل':'إيقاف'); };
+addEventListener('keydown',e=>{ if(window.__hallOpen||e.target.closest('input,textarea')) return; if(e.key==='ArrowLeft') go(1); if(e.key==='ArrowRight') go(-1); });
+book.addEventListener('click',e=>{ const vb=e.target.closest('[data-vid]'); if(vb){ openVid(vb.dataset.vid,vb.dataset.vt); return; } if(e.target.closest('[data-hall]')){ window.openHall&&window.openHall(); return; } const g=e.target.closest('[data-go]'); if(!g) return;
+  const v=g.dataset.go; if(v==='next') go(1); else if(v==='prev') go(-1); else if(v==='toc') goPage(1); });
+let sx=null, sy=0;
+scene.addEventListener('pointerdown',e=>{ if(e.target.closest('button,video,.three,.ring-wrap,a,input')) {sx=null;return;} sx=e.clientX; sy=e.clientY; });
+scene.addEventListener('pointerup',e=>{ if(sx===null) return; const dx=e.clientX-sx, dy=e.clientY-sy; sx=null;
+  if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)) go(dx>0?1:-1); });
+let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(()=>{ const m=innerWidth>=860?'spread':'single'; if(m!==mode) build(); else { layout(); bookShift(); } },150); });
+
+/* ---------- page logic ---------- */
+function Q(id){ return book.querySelector('#'+id); }
+function pageOf(el){ return +el.closest('[data-page]').dataset.page; }
+function initPages(){
+  for(const key in ctrls) delete ctrls[key];
+  // TOC
+  const toc=Q('toc'); if(toc){ tpls.forEach((t,i)=>{ if(i<2||i===N-1) return; const li=document.createElement('li'); li.innerHTML=`<button type="button"><b>${t.dataset.title}</b><span>${AR(i)}</span></button>`; li.firstChild.onclick=()=>goPage(i); toc.appendChild(li); }); }
+  // reveal
+  book.querySelectorAll('[data-reveal]').forEach(b=>b.onclick=()=>{ Q(b.dataset.reveal).hidden=false; b.hidden=true; });
+  // flipcards
+  book.querySelectorAll('.flipcard').forEach(c=>c.onclick=()=>c.classList.toggle('on'));
+  widgets(); storyPages(); mindmaps(); flagPage(); timeline(); works(); org(); emirSteps(); majlis(); seats(); ringPage(); candidates(); cabinet(); sorter(); exceptional(); quiz();
+}
+
+/* lesson video modal */
+const vm=document.getElementById('vmodal'), vp=document.getElementById('vplayer');
+function openVid(k,t){ document.querySelectorAll('#book video').forEach(v=>v.pause()); document.getElementById('vtitle').textContent='المعلّمة نورة تشرح: '+t; vp.src='assets/teach/'+k+'.mp4'; vp.dataset.k=k; vm.hidden=false; window.__hallOpen=true; vp.play().catch(()=>{}); }
+function closeVid(){ vp.pause(); vm.hidden=true; window.__hallOpen=false; }
+document.getElementById('vclose').onclick=closeVid; vm.addEventListener('click',e=>{ if(e.target===vm) closeVid(); }); addEventListener('keydown',e=>{ if(e.key==='Escape'&&!vm.hidden) closeVid(); });
+/* mind maps */
+function mindmaps(){ book.querySelectorAll('.mm').forEach(mm=>{ const svg=mm.querySelector('.mm-svg'), root=mm.querySelector('.mm-root'), brs=[...mm.querySelectorAll('.mm-br')];
+  const draw=()=>{ const W=mm.offsetWidth, H=mm.offsetHeight; svg.setAttribute('viewBox',`0 0 ${W} ${H}`); const grid=mm.querySelector('.mm-grid');
+    const rx=root.offsetLeft+root.offsetWidth/2, ry=root.offsetTop+root.offsetHeight;
+    svg.innerHTML=brs.map(b=>{ const bx=grid.offsetLeft+b.offsetLeft+b.offsetWidth/2, by=grid.offsetTop+b.offsetTop; const c=getComputedStyle(b).getPropertyValue('--c');
+      return `<path d="M${rx} ${ry} C ${rx} ${(ry+by)/2}, ${bx} ${(ry+by)/2-10}, ${bx} ${by}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" opacity=".7"/>`; }).join(''); };
+  brs.forEach(b=>{ const h=b.querySelector('.mm-h'); h.onclick=()=>{ b.classList.toggle('open'); h.setAttribute('aria-expanded',b.classList.contains('open')); requestAnimationFrame(draw); }; });
+  const all=mm.parentNode.querySelector('.mm-all'); all.onclick=()=>{ const open=!brs.every(b=>b.classList.contains('open')); brs.forEach(b=>{ b.classList.toggle('open',open); b.querySelector('.mm-h').setAttribute('aria-expanded',open); }); all.textContent=open?'أغلق الكل':'افتح الكل'; if(open) award('mm'+pageOf(mm),1,'استكشفت الخريطة الذهنية'); requestAnimationFrame(draw); };
+  ctrls[pageOf(mm)]={start(){ requestAnimationFrame(draw); },stop(){}};
+  setTimeout(draw,50); }); }
+
+/* ===== stars & rewards (per viewer, remembered in this browser) ===== */
+const LV=[[0,'مستكشف'],[8,'باحث'],[18,'خبير دستوري'],[30,'سفير الدستور']];
+let got={}; try{ got=JSON.parse(localStorage.getItem('stars_v1')||'{}'); }catch(e){}
+function starTotal(){ return Object.values(got).reduce((a,b)=>a+b,0); }
+function paintStars(){ const n=starTotal(); document.getElementById('starN').textContent=AR(n); document.getElementById('starLvl').textContent=LV.filter(l=>n>=l[0]).pop()[1]; }
+function award(id,n,msg){ if(got[id]) return; const before=LV.filter(l=>starTotal()>=l[0]).length; got[id]=n; try{ localStorage.setItem('stars_v1',JSON.stringify(got)); }catch(e){}
+  paintStars(); const after=LV.filter(l=>starTotal()>=l[0]).length; const t=document.getElementById('toastStar');
+  t.textContent=(after>before?'🎉 مستوى جديد: '+LV[after-1][1]+' · ':'')+'+'+AR(n)+' ★ '+(msg||''); t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),2600);
+  confetti(after>before?160:50); }
+window.award=award;
+function confetti(n){ const c=document.getElementById('confetti'), g=c.getContext('2d'); c.width=innerWidth; c.height=innerHeight;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const P=Array.from({length:n},()=>({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*12-4,r:Math.random()*6+3,c:['#0b7a43','#c8102e','#f2c14e','#ffffff','#111'][Math.floor(Math.random()*5)],a:Math.random()*6}));
+  let f=0; (function step(){ g.clearRect(0,0,c.width,c.height); P.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; p.vy+=.35; p.a+=.2; g.save(); g.translate(p.x,p.y); g.rotate(p.a); g.fillStyle=p.c; g.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6); g.restore(); }); if(++f<110) requestAnimationFrame(step); else g.clearRect(0,0,c.width,c.height); })(); }
+paintStars();
+document.getElementById('vplayer').addEventListener('ended',e=>{ const k=e.target.dataset.k; award('vid_'+k,k==='story'?3:1,'أكملت شرح المعلّمة'); });
+/* ===== story chapter ===== */
+const TT=[['١٧٥٢م','art_1752','اختيار الشيخ صباح الأول حاكماً للكويت بالمشاورة الجماعية والمبايعة، وكانت هذه النواة الأولى للنظام الديمقراطي.'],
+ ['١٩٢١م','art_1921','في بداية عهد الشيخ أحمد الجابر الصباح طلب وجهاء البلد المشاركة في إدارة شؤون الدولة، فظهر أول مجلس للشورى وأعضاؤه بالاختيار، ثم حُلّ بسبب الخلافات بين الأعضاء.'],
+ ['١٩٣٢م','art_1932','صدور قانون إنشاء البلدية، ويُختار أعضاء مجلسها بالانتخاب، فكانت انتخابات البلدية أول انتخابات في تاريخ الكويت.'],
+ ['١٩٣٨م','art_1938','إنشاء أول مجلس تشريعي بالانتخاب بعد موافقة الشيخ أحمد الجابر الصباح، ونجح فيه ١٤ عضواً.'],
+ ['١٩٥٩–١٩٦٠م',null,'أمر أميري ينظم إدارات الدولة (الشرطة، الصحة، المالية، الجمارك…)، وقانون القضاء ١٩٥٩م، ثم مجلس الإنشاء وديوان الموظفين ١٩٦٠م.'],
+ ['١٩٦١م',null,'أمر أميري من الشيخ عبدالله السالم بانتخاب مجلس تأسيسي من عشرين عضواً لوضع الدستور الدائم، وجرت الانتخابات في ديسمبر ١٩٦١م.'],
+ ['١٩٦٢م','art_1962','وضع المجلس التأسيسي الدستور وقدّمه للشيخ عبدالله السالم، فصدر الدستور الكويتي.'],
+ ['١٩٦٣م',null,'أول انتخابات نيابية وفق الدستور الجديد.']];
+function storyPages(){
+  const tt=Q('tt'); if(tt){ const seen=new Set();
+    tt.innerHTML=TT.map((x,i)=>`<button type="button" data-i="${i}">${x[0]}</button>`).join('');
+    const sel=i=>{ tt.querySelectorAll('button').forEach((b,j)=>{ b.setAttribute('aria-pressed',i===j); if(i===j) b.classList.add('seen'); });
+      const [y,img,txt]=TT[i]; let im=img; if(!im){ for(let j=i;j>=0;j--) if(TT[j][1]){ im=TT[j][1]; break; } }
+      if(i===5) im=null;
+      const el=Q('ttImg'); if(i===5){ el.src='assets/abdullah.jpg'; el.style.objectPosition='50% 20%'; Q('ttCap').textContent='الشيخ عبدالله السالم الصباح'; }
+      else { el.src='assets/story/'+im+'.jpg'; el.style.objectPosition=''; Q('ttCap').textContent='رسم توضيحي'; }
+      el.style.animation='none'; void el.offsetWidth; el.style.animation='';
+      Q('ttText').innerHTML=`<b>${y}</b>: ${txt}`; seen.add(i); if(seen.size===TT.length) award('timeline',2,'زرت كل محطات الرحلة'); };
+    tt.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>sel(i)); sel(0); }
+  const ord=Q('order'); if(ord){ const EV=[['اختيار الشيخ صباح الأول حاكماً','١٧٥٢'],['أول مجلس للشورى','١٩٢١'],['إنشاء البلدية وأول انتخابات','١٩٣٢'],['أول مجلس تشريعي','١٩٣٨'],['قانون القضاء','١٩٥٩'],['انتخاب المجلس التأسيسي','١٩٦١'],['صدور الدستور','١٩٦٢'],['أول انتخابات نيابية وفق الدستور','١٩٦٣']];
+    let next=0; const start=()=>{ next=0; Q('orderDone').innerHTML=''; Q('orderToast').textContent=''; const sh=EV.map((e,i)=>i).sort(()=>Math.random()-.5);
+      ord.innerHTML=sh.map(i=>`<button type="button" data-i="${i}">${EV[i][0]}</button>`).join('');
+      ord.querySelectorAll('button').forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; if(i===next){ b.remove(); const li=document.createElement('li'); li.textContent=EV[i][1]+'م · '+EV[i][0]; Q('orderDone').appendChild(li); next++;
+          if(next===EV.length){ Q('orderToast').style.color='#075a31'; Q('orderToast').textContent='رائع! رتّبت مسيرة الديمقراطية الكويتية كاملة.'; award('order',3,'رتّبت الأحداث'); } }
+        else { b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); Q('orderToast').style.color='#c8102e'; Q('orderToast').textContent='ليس هذا الحدث التالي… حاول مرة أخرى من البداية.'; setTimeout(start,900); } }); };
+    Q('orderReset').onclick=start; start(); }
+  // flip-all reward per page
+  book.querySelectorAll('[data-page]').forEach(pg=>{ const cards=[...pg.querySelectorAll('.flipcard')]; if(cards.length<3) return; const p=pg.dataset.page;
+    cards.forEach(c=>c.addEventListener('click',()=>{ if(cards.every(x=>x.classList.contains('on'))) award('flip'+p,1,'قلبت كل البطاقات'); })); });
+}
+
+/* ===== generic page widgets (data in <script type="application/json"> inside each widget) ===== */
+function wdata(el){ try{ return JSON.parse(el.querySelector('script[type="application/json"]').textContent); }catch(e){ return null; } }
+function widgets(){
+  book.querySelectorAll('.w-mcq').forEach((el,ix)=>{ const d=wdata(el); if(!d) return; const p=pageOf(el);
+    el.className='mcq'; el.innerHTML=`<b>سؤال سريع: ${d.q}</b><div class="opts">${d.o.map((o,j)=>`<button type="button" data-j="${j}">${o}</button>`).join('')}</div><div class="why" hidden></div>`;
+    el.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{ const j=+b.dataset.j; el.querySelectorAll('.opts button').forEach((x,xi)=>{ x.disabled=true; if(xi===d.a) x.classList.add('right'); });
+      if(j!==d.a) b.classList.add('wrong'); else award('mcq'+p,1,'إجابة صحيحة'); const w=el.querySelector('.why'); w.hidden=false; w.textContent=d.why; }); });
+  book.querySelectorAll('.w-tabs').forEach(el=>{ const d=wdata(el); if(!d) return; const panel=document.createElement('div'); panel.className='panel wtabs-panel';
+    el.classList.add('tabs'); el.innerHTML=d.map((t,i)=>`<button class="chipbtn" type="button" aria-pressed="${i===0}">${t[0]}</button>`).join(''); el.after(panel);
+    const bs=[...el.children]; const sel=i=>{ bs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j)); panel.innerHTML=d[i][1]; panel.style.animation='none'; void panel.offsetWidth; panel.style.animation=''; };
+    bs.forEach((b,i)=>b.onclick=()=>sel(i)); sel(0); });
+  book.querySelectorAll('.w-classify').forEach(el=>{ const d=wdata(el); if(!d) return; const p=pageOf(el); let sel=null, done=0;
+    const order=d.items.map((x,i)=>i).sort(()=>Math.random()-.5);
+    el.innerHTML=`<div class="items">${order.map(i=>`<button type="button" data-i="${i}">${d.items[i][0]}</button>`).join('')}</div><div class="bins" style="grid-template-columns:repeat(${Math.min(d.bins.length,4)},1fr)">${d.bins.map(b=>`<button class="bin" type="button" data-b="${b[0]}" style="min-height:4.5em"><h4>${b[1]}</h4></button>`).join('')}</div><div class="toast" aria-live="polite"></div>`;
+    const toast=el.querySelector('.toast');
+    el.querySelectorAll('.items button').forEach(b=>b.onclick=()=>{ el.querySelectorAll('.items button').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); sel=b; });
+    el.querySelectorAll('.bin').forEach(bin=>bin.onclick=()=>{ if(!sel){ toast.textContent='اختر بطاقة أولاً.'; return; } const it=d.items[sel.dataset.i];
+      if(it[1]===bin.dataset.b){ const g=document.createElement('div'); g.className='got'; g.textContent=it[0]; bin.appendChild(g); sel.classList.add('ok'); sel=null; done++;
+        toast.style.color='#075a31'; toast.textContent= done===d.items.length?'ممتاز! صنّفت الكل بشكل صحيح.':'صحيح!'; if(done===d.items.length) award('cls'+p,2,'أنهيت التصنيف'); }
+      else { bin.classList.remove('bad'); void bin.offsetWidth; bin.classList.add('bad'); toast.style.color='#c8102e'; toast.textContent='حاول مرة أخرى.'; } }); });
+  book.querySelectorAll('.w-pyramid').forEach(el=>{ const d=wdata(el); if(!d) return; el.innerHTML=`<div class="pyr">${d.map((x,i)=>`<button type="button">${x[0]}</button>`).join('')}</div><div class="panel">اضغط على طبقة لتعرف معناها.</div>`;
+    const bs=[...el.querySelectorAll('.pyr button')], panel=el.querySelector('.panel'); bs.forEach((b,i)=>b.onclick=()=>{ bs.forEach(x=>x.setAttribute('aria-pressed',x===b)); panel.innerHTML=`<b>${d[i][0]}</b>: ${d[i][1]}`; }); });
+  book.querySelectorAll('.w-districts').forEach(el=>{ const d=wdata(el); if(!d) return; const cols=['#0b7a43','#c8102e','#1d3b72','#b5790f','#6b4a1a'];
+    el.innerHTML=`<div class="tabs">${d.map((x,i)=>`<button class="chipbtn" type="button">${x[0]}</button>`).join('')}</div><div class="dist"></div><div class="panel"></div>`;
+    const bs=[...el.querySelectorAll('.tabs button')], g=el.querySelector('.dist'), panel=el.querySelector('.panel');
+    const sel=i=>{ const [y,n,seats,txt]=d[i]; bs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j)); const c=Math.ceil(Math.sqrt(n*2)); g.style.gridTemplateColumns=`repeat(${c},1fr)`;
+      g.innerHTML=Array.from({length:n},(_,k)=>`<i style="background:${cols[k%5]};animation-delay:${k*25}ms">${AR(seats)}</i>`).join(''); panel.innerHTML=`<b>${y}</b>: ${txt}<br><small>كل مربع دائرة، والرقم داخله عدد نوابها · المجموع ٥٠ نائباً</small>`; };
+    bs.forEach((b,i)=>b.onclick=()=>sel(i)); sel(0); });
+  book.querySelectorAll('.w-steps').forEach(el=>{ const d=wdata(el); if(!d) return; const p=pageOf(el);
+    el.innerHTML=`<ol class="steps">${d.map((x,i)=>`<li><b class="n">${AR(i+1)}</b><span>${x}</span></li>`).join('')}</ol><button class="chipbtn" type="button">الخطوة التالية</button>`;
+    const lis=[...el.querySelectorAll('li')], b=el.querySelector('button'); let i=0;
+    b.onclick=()=>{ if(i<lis.length){ lis[i++].classList.add('show'); if(i===lis.length){ b.textContent='أعد الرحلة'; award('steps'+p,1,'أكملت الخطوات'); } } else { lis.forEach(l=>l.classList.remove('show')); i=0; b.textContent='الخطوة التالية'; } }; });
+  book.querySelectorAll('.w-ladder').forEach(el=>{ const d=wdata(el); if(!d) return; const cols=['#c8102e','#b5790f','#1d3b72','#0b7a43','#3a6b4f'];
+    el.innerHTML=`<div class="ladder">${d.map((x,i)=>`<button type="button" style="background:${cols[i%5]};margin-inline:${i*4}%"><b>${x[0]}</b><span>${d.length-i}</span></button>`).join('')}</div><div class="panel">اضغط على أي درجة.</div>`;
+    const bs=[...el.querySelectorAll('.ladder button')], panel=el.querySelector('.panel'); bs.forEach((b,i)=>b.onclick=()=>{ bs.forEach(x=>x.setAttribute('aria-pressed',x===b)); panel.innerHTML=`<b>${d[i][0]}</b>: ${d[i][1]}`; }); });
+}
+/* flag */
+const FLAG={g:'<b>الأخضر</b>: «خضرٌ مرابعنا» — يرمز إلى الأرض الخضراء والخير والنماء.',w:'<b>الأبيض</b>: «بيضٌ صنائعنا» — يرمز إلى نقاء الأعمال وصفاء النفوس.',r:'<b>الأحمر</b>: «حمرٌ مواضينا» — يرمز إلى السيوف ودماء التضحية من أجل الوطن.',b:'<b>الأسود</b>: «سودٌ وقائعنا» — يرمز إلى المعارك والقوة في الدفاع عن الوطن.'};
+function flagTexture(){ const c=document.createElement('canvas'); c.width=512;c.height=256; const g=c.getContext('2d');
+  g.fillStyle='#0b7a43';g.fillRect(0,0,512,86); g.fillStyle='#ffffff';g.fillRect(0,85,512,86); g.fillStyle='#c8102e';g.fillRect(0,170,512,86);
+  g.fillStyle='#111';g.beginPath();g.moveTo(0,0);g.lineTo(128,85.3);g.lineTo(128,170.7);g.lineTo(0,256);g.closePath();g.fill(); return new THREE.CanvasTexture(c); }
+function makeThree(host, setup){
+  if(!window.THREE||!host) return null;
+  const R=new THREE.WebGLRenderer({antialias:true,alpha:true}); R.setPixelRatio(Math.min(2,devicePixelRatio));
+  host.prepend(R.domElement);
+  const S=new THREE.Scene(), C=new THREE.PerspectiveCamera(40,1,.1,100);
+  S.add(new THREE.HemisphereLight(0xffffff,0xc9a36a,.9)); const dl=new THREE.DirectionalLight(0xffffff,.8); dl.position.set(3,5,4); S.add(dl);
+  const root=new THREE.Group(); S.add(root);
+  const tick=setup(S,C,root);
+  let raf=null, rotY=0, auto=true, drag=null;
+  host.addEventListener('pointerdown',e=>{drag=e.clientX; auto=false; host.setPointerCapture(e.pointerId); e.stopPropagation();});
+  host.addEventListener('pointermove',e=>{ if(drag===null) return; rotY+=(e.clientX-drag)*.01; drag=e.clientX; });
+  host.addEventListener('pointerup',()=>{drag=null; setTimeout(()=>auto=true,2500);});
+  const t0=performance.now();
+  function frame(){ raf=requestAnimationFrame(frame); const w=host.clientWidth,h=host.clientHeight; if(!w||!h) return;
+    if(R.domElement.width!==Math.round(w*R.getPixelRatio())){ R.setSize(w,h,false); C.aspect=w/h; C.updateProjectionMatrix(); }
+    const t=(performance.now()-t0)/1000; if(auto) rotY+=.004; root.rotation.y=rotY; tick(t); R.render(S,C); }
+  return { start(){ if(!raf) frame(); }, stop(){ if(raf){cancelAnimationFrame(raf); raf=null;} } };
+}
+function flagPage(){ const host=Q('flag3d'); if(!host) return;
+  const c=makeThree(host,(S,C,root)=>{
+    C.position.set(0,0.1,4.6);
+    const geo=new THREE.PlaneGeometry(3,1.5,48,24); const base=geo.attributes.position.array.slice();
+    const mat=new THREE.MeshPhongMaterial({map:flagTexture(),side:THREE.DoubleSide,shininess:30});
+    const m=new THREE.Mesh(geo,mat); m.position.x=.1; root.add(m);
+    const pole=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,3.2,16),new THREE.MeshPhongMaterial({color:0x8a6a2a})); pole.position.set(-1.42,-.7,0); root.add(pole);
+    const knob=new THREE.Mesh(new THREE.SphereGeometry(.08,16,12),new THREE.MeshPhongMaterial({color:0xd8b04a,shininess:80})); knob.position.set(-1.42,.92,0); root.add(knob);
+    return t=>{ const p=geo.attributes.position.array; for(let i=0;i<p.length;i+=3){ const x=base[i], u=(x+1.5)/3; p[i+2]=Math.sin(x*2.6-t*3.2)*.18*u + Math.sin(base[i+1]*3+t*2)*.03*u; }
+      geo.attributes.position.needsUpdate=true; geo.computeVertexNormals(); };
+  });
+  if(c) ctrls[pageOf(host)]=c;
+  book.querySelectorAll('#flagTabs button').forEach(b=>b.onclick=()=>{ book.querySelectorAll('#flagTabs button').forEach(x=>x.setAttribute('aria-pressed',x===b)); Q('flagText').innerHTML=FLAG[b.dataset.c]; });
+}
+/* timeline */
+const TL=[['١٩٥٠م','تولّى الشيخ عبدالله السالم الصباح حكم الكويت.'],['١٩ يونيو ١٩٦١م','استقلال دولة الكويت.'],['ديسمبر ١٩٦١م','انتخاب المجلس التأسيسي ليضع دستور البلاد.'],['١١ نوفمبر ١٩٦٢م','صدّق الأمير على الدستور الكويتي وأصدره.'],['يناير ١٩٦٣م','انتخاب أول مجلس أمة وفق الدستور الجديد.']];
+function timeline(){ const tl=Q('tl'); if(!tl) return; const bs=[...tl.children];
+  const sel=i=>{ bs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j)); Q('tlText').innerHTML=`<b>${TL[i][0]}</b>: ${TL[i][1]}`; };
+  bs.forEach((b,i)=>b.onclick=()=>sel(i)); sel(3); }
+/* works */
+function works(){ const ol=Q('works'); if(!ol) return; let i=0; const lis=[...ol.children]; const b=Q('worksBtn');
+  b.onclick=()=>{ if(i<lis.length){ lis[i++].classList.add('show'); if(i===lis.length) b.textContent='أعد من البداية'; } else { lis.forEach(l=>l.classList.remove('show')); i=0; b.textContent='التالي'; } }; }
+/* org */
+const ORG={emir:'<b>الأمير</b>: رئيس الدولة ورئيس السلطة التنفيذية، يختار رئيس الوزراء ويصدر مرسوم تعيين الوزراء.',pm:'<b>رئيس مجلس الوزراء</b>: يرأس الجهاز التنفيذي بعد الأمير، ويرشح الوزراء وينسق بين الوزارات.',min:'<b>الوزراء</b>: يترأسون وزارات الدولة كالتربية والصحة، ويُسألون عن أعمال وزاراتهم أمام الأمير ومجلس الأمة.',cab:'<b>مجلس الوزراء</b>: اجتماع رئيس الوزراء والوزراء جميعاً، يهيمن على مصالح الدولة ويرسم السياسة العامة للحكومة.'};
+function org(){ const o=Q('org'); if(!o) return; o.querySelectorAll('button').forEach(b=>b.onclick=()=>{ o.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); Q('orgText').innerHTML=ORG[b.dataset.k]; }); }
+/* emir steps */
+const EM=[
+ ['عند خلو منصب الأمير يُنادى بولي العهد أميراً للبلاد تلقائياً دون الحاجة لأي إجراء آخر.','وهذا يتطلب وجود ولي للعهد قبل خلو مسند الإمارة.'],
+ ['يمارس مجلس الوزراء اختصاصات رئيس الدولة حتى لا تعيش الدولة في فراغ دستوري.','يرشح مجلس الوزراء أحد أفراد الأسرة الحاكمة ممن تتوافر فيه الشروط.','يُعرض المرشح على مجلس الأمة؛ فإن نال موافقة أغلبية الأعضاء نودي به أميراً للبلاد.','إن لم يحصل على الأغلبية رشح مجلس الوزراء ثلاثة أسماء ليختار مجلس الأمة أحدهم.','يجب أن يتم الاختيار خلال ثمانية أيام من خلو منصب الأمير.'],
+ ['يعين الأمير الجديد ولي العهد خلال سنة على الأكثر من توليه.','يزكي الأمير أحد أفراد الأسرة الحاكمة، ويعرض التزكية على مجلس الأمة في جلسة خاصة لمبايعته.','إذا وافقت الأغلبية صدر أمر أميري بتعيينه ولياً للعهد.','وإلا رشح الأمير ثلاثة يبايع مجلس الأمة أحدهم.']];
+function emirSteps(){ const ol=Q('emirSteps'); if(!ol) return; let cur=0, timers=[];
+  const render=()=>{ ol.innerHTML=EM[cur].map((s,i)=>`<li><b class="n">${AR(i+1)}</b><span>${s}</span></li>`).join(''); };
+  const play=()=>{ timers.forEach(clearTimeout); [...ol.children].forEach((li,i)=>{ li.classList.remove('show'); timers.push(setTimeout(()=>li.classList.add('show'),250+i*550)); }); };
+  book.querySelectorAll('#emirTabs button').forEach(b=>b.onclick=()=>{ cur=+b.dataset.t; book.querySelectorAll('#emirTabs button').forEach(x=>x.setAttribute('aria-pressed',x===b)); render(); play(); });
+  Q('emirPlay').onclick=play; render(); [...ol.children].forEach(li=>li.classList.add('show')); }
+/* majlis 3D */
+function majlis(){ const host=Q('majlis3d'); if(!host) return;
+  const c=makeThree(host,(S,C,root)=>{
+    C.position.set(0,2.6,7.2); C.lookAt(0,.6,0);
+    const white=new THREE.MeshPhongMaterial({color:0xf7f3ea}), cream=new THREE.MeshPhongMaterial({color:0xeee3cc}), glass=new THREE.MeshPhongMaterial({color:0x6a8fa8,shininess:90});
+    const ground=new THREE.Mesh(new THREE.BoxGeometry(9,.1,5),new THREE.MeshPhongMaterial({color:0xe8d3a0})); ground.position.y=-.05; root.add(ground);
+    const sea=new THREE.Mesh(new THREE.BoxGeometry(9,.08,2),new THREE.MeshPhongMaterial({color:0x3f8fc0,shininess:100})); sea.position.set(0,-.06,-3.4); root.add(sea);
+    const body=new THREE.Mesh(new THREE.BoxGeometry(6,1.1,2.2),cream); body.position.set(0,.55,-.6); root.add(body);
+    const band=new THREE.Mesh(new THREE.BoxGeometry(5.6,.35,.05),glass); band.position.set(0,.55,.52); root.add(band);
+    // sweeping canopy (the "tent")
+    const cg=new THREE.PlaneGeometry(6.6,2.2,40,12); const p=cg.attributes.position.array;
+    for(let i=0;i<p.length;i+=3){ const x=p[i], y=p[i+1]; const u=(y+1.1)/2.2; const edge=Math.pow(Math.abs(x)/3.3,4);
+      p[i+1]=2.0 - .9*Math.pow(u,1.8) - .35*edge*u; p[i+2]=-1+u*2.6; }
+    cg.computeVertexNormals(); const can=new THREE.Mesh(cg,new THREE.MeshPhongMaterial({color:0xffffff,side:THREE.DoubleSide,shininess:20})); root.add(can);
+    // leaning columns
+    for(let i=0;i<14;i++){ const x=-3+i*(6/13); const col=new THREE.Mesh(new THREE.BoxGeometry(.12,1.35,.22),white);
+      col.position.set(x,.68,1.45); col.rotation.x=-.18; root.add(col); }
+    // palms
+    for(const x of [-3.7,3.7,-1.2,1.6]){ const tr=new THREE.Mesh(new THREE.CylinderGeometry(.04,.06,1,8),new THREE.MeshPhongMaterial({color:0x8a6a3a})); tr.position.set(x,.5,2); root.add(tr);
+      for(let a=0;a<6;a++){ const lf=new THREE.Mesh(new THREE.ConeGeometry(.08,.6,6),new THREE.MeshPhongMaterial({color:0x2f7d3a})); lf.position.set(x,1.02,2); lf.rotation.z=Math.PI/2.4; lf.rotation.y=a*Math.PI/3; lf.translateY(.25); root.add(lf);} }
+    // flag
+    const fp=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,1.6,8),new THREE.MeshPhongMaterial({color:0xbbbbbb})); fp.position.set(3.6,.8,.6); root.add(fp);
+    const fl=new THREE.Mesh(new THREE.PlaneGeometry(.6,.3,10,4),new THREE.MeshPhongMaterial({map:flagTexture(),side:THREE.DoubleSide})); fl.position.set(3.91,1.45,.6); root.add(fl);
+    const fb=fl.geometry.attributes.position.array.slice();
+    return t=>{ const q=fl.geometry.attributes.position.array; for(let i=0;i<q.length;i+=3){ q[i+2]=Math.sin(fb[i]*8-t*5)*.04*(fb[i]+.3); } fl.geometry.attributes.position.needsUpdate=true; };
+  });
+  if(c) ctrls[pageOf(host)]=c;
+}
+/* seats hemicycle */
+function seats(){ const box=Q('seats'); if(!box) return; const rows=[{r:44,n:11},{r:58,n:15},{r:72,n:18},{r:86,n:22}];
+  const pts=[]; rows.forEach(({r,n})=>{ for(let i=0;i<n;i++){ const a=Math.PI*(i/(n-1)); pts.push({x:100+Math.cos(a)*r,y:96-Math.sin(a)*r,a}); } });
+  pts.sort((p,q)=>q.a-p.a); // 66 seats
+  box.innerHTML=`<svg viewBox="0 0 200 104" role="img" aria-label="مقاعد قاعة مجلس الأمة">${pts.map((p,i)=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.6" fill="${i<50?'#0b7a43':'#e9dcc0'}" data-i="${i}"/>`).join('')}<text x="100" y="98" text-anchor="middle" font-size="7" fill="#6b5531" font-family="Tajawal">المنصة</text></svg>`;
+  let on=false; Q('seatBtn').onclick=()=>{ on=!on; box.querySelectorAll('circle').forEach((c,i)=>{ if(i>=50) setTimeout(()=>c.setAttribute('fill',on?'#c8102e':'#e9dcc0'),(i-50)*60); });
+    Q('seatTxt').innerHTML=on?'٥٠ منتخباً + <span style="color:#c8102e">١٦ وزيراً كحد أقصى</span> (لا يتجاوزون ثلث المنتخبين)':'٥٠ عضواً منتخباً'; Q('seatBtn').textContent=on?'أخفِ الوزراء':'أضف الوزراء'; }; }
+/* ministries ring */
+const ICON={book:'<path d="M4 6c4-2 8-2 12 0v16c-4-2-8-2-12 0zM16 6c4-2 8-2 12 0v16c-4-2-8-2-12 0z" fill="none" stroke="#0b7a43" stroke-width="2"/>',cross:'<path d="M13 5h6v8h8v6h-8v8h-6v-8H5v-6h8z" fill="#c8102e"/>',shield:'<path d="M16 4l11 4v7c0 7-5 11-11 13C10 26 5 22 5 15V8z" fill="#1d3b72"/>',globe:'<circle cx="16" cy="16" r="11" fill="none" stroke="#1d3b72" stroke-width="2"/><path d="M5 16h22M16 5c-5 6-5 16 0 22M16 5c5 6 5 16 0 22" fill="none" stroke="#1d3b72" stroke-width="2"/>',star:'<path d="M16 4l3.5 8 8.5.8-6.5 5.7 2 8.5L16 22.5 8.5 27l2-8.5L4 12.8l8.5-.8z" fill="#7a4c06"/>',coin:'<circle cx="16" cy="16" r="11" fill="#f2c14e" stroke="#a87313" stroke-width="2"/><path d="M16 9v14M12 12h6a3 3 0 010 6h-4a3 3 0 000 6h6" fill="none" stroke="#7a4c06" stroke-width="2"/>',scale:'<path d="M16 5v22M8 27h16M6 10h20M6 10l-4 8h8zM26 10l-4 8h8z" fill="none" stroke="#3a3a3a" stroke-width="2"/>',moon:'<path d="M20 5a11 11 0 100 22A9 9 0 0120 5z" fill="#0b7a43"/>',mic:'<rect x="12" y="4" width="8" height="14" rx="4" fill="#c8102e"/><path d="M8 15a8 8 0 0016 0M16 23v5" fill="none" stroke="#c8102e" stroke-width="2"/>',bolt:'<path d="M18 3L7 18h8l-2 11 12-16h-8z" fill="#e2a72d"/>',drop:'<path d="M16 4c5 8 8 12 8 16a8 8 0 01-16 0c0-4 3-8 8-16z" fill="#3f8fc0"/>',road:'<path d="M12 4L6 28M20 4l6 24M16 6v4M16 14v4M16 22v4" fill="none" stroke="#3a3a3a" stroke-width="2"/>',hand:'<circle cx="11" cy="10" r="4" fill="#0b7a43"/><circle cx="21" cy="10" r="4" fill="#0b7a43"/><path d="M4 26c0-6 4-9 7-9s7 3 7 9M14 26c0-6 4-9 7-9s7 3 7 9" fill="#0b7a43"/>'};
+const MIN=[['وزارة التربية','book','التعليم العام والمدارس'],['وزارة الصحة','cross','المستشفيات والرعاية الصحية'],['وزارة الداخلية','shield','الأمن والنظام العام'],['وزارة الخارجية','globe','العلاقات مع الدول والسفارات'],['وزارة الدفاع','star','حماية حدود الوطن'],['وزارة المالية','coin','ميزانية الدولة وأموالها'],['وزارة العدل','scale','شؤون العدالة والتوثيق'],['وزارة الأوقاف والشؤون الإسلامية','moon','المساجد والشؤون الدينية'],['وزارة الإعلام','mic','الإذاعة والتلفزيون والإعلام'],['وزارة الكهرباء والماء','bolt','توفير الكهرباء والماء'],['وزارة النفط','drop','الثروة النفطية'],['وزارة الأشغال العامة','road','الطرق والمباني العامة'],['وزارة الشؤون الاجتماعية','hand','رعاية الأسرة والمجتمع']];
+function ringPage(){ const ring=Q('ring'), wrap=Q('ringWrap'); if(!ring) return; const n=MIN.length;
+  ring.innerHTML=MIN.map(([t,ic,d],i)=>`<div class="mcard" style="transform:rotateY(${i*360/n}deg) translateZ(var(--rz))"><svg viewBox="0 0 32 32" aria-hidden="true">${ICON[ic]}</svg><b>${t}</b><span>${d}</span></div>`).join('');
+  let a=0, drag=null, auto=true, raf=null;
+  function frame(){ raf=requestAnimationFrame(frame); const em=parseFloat(getComputedStyle(wrap).fontSize); ring.style.setProperty('--rz',(em*6.2*n/(2*Math.PI)*1.04)+'px'); if(auto) a-=.15; ring.style.transform=`translateZ(${-(em*6.2*n/(2*Math.PI))}px) rotateX(-6deg) rotateY(${a}deg)`; }
+  wrap.addEventListener('pointerdown',e=>{drag=e.clientX;auto=false;wrap.setPointerCapture(e.pointerId);e.stopPropagation();});
+  wrap.addEventListener('pointermove',e=>{ if(drag===null) return; a+=(e.clientX-drag)*.4; drag=e.clientX; });
+  wrap.addEventListener('pointerup',()=>{drag=null;setTimeout(()=>auto=true,2500);});
+  ctrls[pageOf(ring)]={start(){ if(!raf) frame(); },stop(){ if(raf){cancelAnimationFrame(raf);raf=null;} }}; }
+/* candidates */
+const CANDS=[{n:'خالد، ٣٤ سنة، كويتي بصفة أصلية، يجيد القراءة والكتابة بالعربية',ok:true,why:'تتوافر فيه كل الشروط.'},{n:'سارة، ٢٧ سنة، كويتية بصفة أصلية، تجيد العربية',ok:false,why:'عمرها أقل من ثلاثين سنة ميلادية.'},{n:'فهد، ٤٥ سنة، حصل على الجنسية حديثاً (ليست أصلية)',ok:false,why:'يشترط أن يكون كويتياً بصفة أصلية.'}];
+function candidates(){ const box=Q('cands'); if(!box) return;
+  box.innerHTML=CANDS.map((c,i)=>`<div class="panel" style="padding:.45em .6em"><div style="font-size:.85em;font-weight:700">${c.n}</div><div style="display:flex;gap:.3em;margin-top:.3em"><button class="chipbtn" type="button" data-i="${i}" data-v="1">يصلح</button><button class="chipbtn" type="button" data-i="${i}" data-v="0">لا يصلح</button><span class="toast" style="font-size:.75em"></span></div></div>`).join('');
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{ const c=CANDS[b.dataset.i], right=(b.dataset.v==='1')===c.ok; const t=b.parentNode.querySelector('.toast'); t.style.color=right?'#075a31':'#c8102e'; t.textContent=(right?'صحيح! ':'راجع الشروط: ')+c.why; }); }
+/* cabinet */
+function cabinet(){ const box=Q('cabinet'); if(!box) return; const n=16; const att=new Array(n).fill(false); [0,1,2,3,4,5,6].forEach(i=>att[i]=true);
+  box.innerHTML=Array.from({length:n},(_,i)=>`<button type="button" aria-label="مقعد ${i===0?'رئيس الوزراء':'وزير '+(i)}" data-i="${i}" style="aspect-ratio:1;border:0;border-radius:.5em;cursor:pointer;font-size:.6em;font-weight:800"></button>`).join('');
+  const bs=[...box.children];
+  const paint=()=>{ bs.forEach((b,i)=>{ b.style.background=att[i]?(i===0?'#7a4c06':'#0b7a43'):'#eadfc6'; b.style.color=att[i]?'#fff':'#9a8763'; b.textContent=i===0?'رئيس':AR(i); });
+    const c=att.filter(Boolean).length, ok=c>n/2; Q('cabTxt').innerHTML=`الحضور: <b>${AR(c)}</b> من ${AR(n)} — ${ok?'<span style="color:#075a31">الجلسة صحيحة (أكثر من النصف)</span>':'<span style="color:#c8102e">الجلسة غير صحيحة، لم يحضر أكثر من النصف</span>'}`; };
+  bs.forEach((b,i)=>b.onclick=()=>{ att[i]=!att[i]; paint(); });
+  Q('allBtn').onclick=()=>{ att.fill(true); paint(); };
+  Q('voteBtn').onclick=()=>{ const c=att.filter(Boolean).length; if(c<=n/2){ Q('cabTxt').innerHTML='<span style="color:#c8102e">لا يمكن التصويت: الجلسة غير صحيحة.</span>'; return; }
+    const yes=Math.floor(c/2)+1+Math.floor(Math.random()*(c-Math.floor(c/2)-1)); const no=c-yes;
+    Q('cabTxt').innerHTML=`نتيجة التصويت: موافق <b>${AR(yes)}</b> · معارض <b>${AR(no)}</b> ← صدر القرار بأغلبية الحاضرين. ${no?`وعلى الوزراء المعارضين (${AR(no)}) الالتزام به تطبيقاً لمبدأ التضامن الوزاري، أو الاستقالة.`:''}`; };
+  paint(); }
+/* sorter */
+const SORT=[['رسم التفصيلات اللازمة لتنفيذ القوانين','adm'],['إنشاء القطاعات الحكومية وتنظيمها','adm'],['لوائح لحماية أمن المواطن وصحته وبيئته','adm'],['حل مجلس الأمة وتأجيل جلساته','pol'],['إبرام المعاهدات والاتفاقيات الدولية','pol'],['افتتاح سفارات الكويت في الخارج','pol'],['العفو عن العقوبة أو تخفيضها','jud']];
+function sorter(){ const box=Q('sortItems'); if(!box) return; let sel=null, done=0;
+  const order=SORT.map((s,i)=>i).sort(()=>Math.random()-.5);
+  box.innerHTML=order.map(i=>`<button type="button" data-i="${i}">${SORT[i][0]}</button>`).join('');
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{ box.querySelectorAll('button').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); sel=b; });
+  book.querySelectorAll('#bins .bin').forEach(bin=>bin.onclick=()=>{ if(!sel){ Q('sortToast').textContent='اختر بطاقة أولاً.'; return; }
+    const it=SORT[sel.dataset.i]; if(it[1]===bin.dataset.b){ const g=document.createElement('div'); g.className='got'; g.textContent=it[0]; bin.appendChild(g); sel.classList.add('ok'); sel=null; done++;
+      Q('sortToast').style.color='#075a31'; Q('sortToast').textContent= done===SORT.length?'ممتاز! صنّفت جميع الاختصاصات بشكل صحيح.':'إجابة صحيحة!'; if(done===SORT.length) award('sort',3,'صنّفت الاختصاصات'); }
+    else { bin.classList.remove('bad'); void bin.offsetWidth; bin.classList.add('bad'); Q('sortToast').style.color='#c8102e'; Q('sortToast').textContent='حاول مرة أخرى.'; } }); }
+/* exceptional */
+const EX=[
+ `<p>عهد الدستور إلى السلطة التشريعية بإصدار القوانين، لكنه أجاز للسلطة التنفيذية إصدار <b>مراسيم لها قوة القانون</b> في حالتين:</p>
+  <p><b>١) غياب مجلس الأمة</b>: بسبب حلّه قبل انتخاب مجلس جديد، أو في إجازته (عطلة المجلس)، إذا استجد أمر طارئ لا يحتمل التأخير.</p>
+  <p><b>٢) تفويض مجلس الأمة</b>: تفويض مؤقت ومحدد في موضوع معين.</p>
+  <p><b>ضوابطها</b>: تصدر بشكل استثنائي ومؤقت · لحالة ضرورة لا تحتمل التأخير · وتُعرض لاحقاً على مجلس الأمة فتبقى تحت رقابته.</p>`,
+ `<div class="quote">«يعلن الأمير الحرب الدفاعية بمرسوم، أما الحرب الهجومية فمحرمة»<small>المادة ٦٨</small></div>
+  <div class="quote">«السلام هدف الدولة، وسلامة الوطن أمانة في عنق كل مواطن، وهي جزء من سلامة الوطن العربي الكبير»<small>المادة ١٥٧</small></div>
+  <p>الكويت دولة محبة للسلام. وطبّقت الدفاع عن الأشقاء العرب فعلياً في حربي <b>١٩٦٧م</b> و<b>١٩٧٣م</b>.</p>`,
+ `<p>الأحكام العرفية نظم توضع لمواجهة خطر يتعرض له الدولة، طبيعي كالزلازل، أو سياسي واجتماعي كالاضطرابات والحروب. صدر قانونها عام <b>١٩٦٧م</b>، وتُعلن بمرسوم في الحالات الآتية:</p>
+  <p>تعرّض الأمن والنظام العام للخطر · وقوع عدوان مسلح · إذا أوشك عدوان على الوقوع · حدوث اضطرابات داخلية · حاجة القوات المسلحة لتأمين سلامتها وطرق مواصلاتها.</p>
+  <p><b>أُعلنت مرتين</b>: عام ١٩٦٧م، وعام ١٩٩١م بعد تحرير الكويت من الغزو العراقي لمدة ثلاثة أشهر.</p>`];
+function exceptional(){ const p=Q('exPanel'); if(!p) return; const set=i=>{ p.innerHTML=EX[i]; p.style.animation='none'; void p.offsetWidth; p.style.animation=''; };
+  book.querySelectorAll('#exTabs button').forEach(b=>b.onclick=()=>{ book.querySelectorAll('#exTabs button').forEach(x=>x.setAttribute('aria-pressed',x===b)); set(+b.dataset.t); }); set(0); }
+/* quiz */
+const QZ=[
+ ['كلمة «ديمقراطية» يونانية، ومعنى «ديموس»:',['السيادة','الشعب','القانون','الحكم'],1,'ديموس تعني الشعب، وكراتوس تعني السيادة.'],
+ ['في أعلى الهرم التشريعي يأتي:',['القانون','اللائحة','الدستور','المرسوم'],2,'الدستور القانون الأعلى، ثم القانون، ثم اللائحة.'],
+ ['الدستور البريطاني مثال على الدساتير:',['المكتوبة','العرفية','المؤقتة','المطوّلة'],1,'لا توجد له وثيقة مكتوبة، بل عادات وتقاليد متفق عليها.'],
+ ['دستور الكويت عام ١٩٦١م كان دستوراً:',['دائماً','مؤقتاً لمدة عام','عرفياً','مطوّلاً'],1,'أصدره الشيخ عبدالله السالم لمدة عام حتى إعداد الدستور الدائم.'],
+ ['يُشترط في الناخب الكويتي ألا يقل عمره عن:',['١٨ سنة','٢١ سنة','٢٥ سنة','٣٠ سنة'],1,'٢١ سنة ميلادية كاملة، أما المرشح فـ٣٠ سنة.'],
+ ['منذ عام ٢٠١٢م أصبح لكل ناخب:',['أربعة أصوات','صوتان','صوت واحد','عشرة أصوات'],2,'بعد مرسوم ضرورة عدّل قانون الانتخابات.'],
+ ['إذا اعترض الأمير على قانون، يُرفع مرة ثانية إذا أقره المجلس بأغلبية:',['النصف','الثلثين','الثلث','الإجماع'],1,'أغلبية ثلثي الأعضاء، ولا يُعاد للمجلس مرة أخرى.'],
+ ['أعلى محكمة في القضاء العادي في الكويت:',['محكمة الاستئناف العليا','المحكمة الكلية','محكمة التمييز','المحكمة الجزئية'],2,'محكمة التمييز «حارس القانون الأول».'],
+ ['من أدوات الرقابة السياسية التي يوجهها عضو مجلس الأمة للوزير وقد تنتهي بطرح الثقة:',['السؤال البرلماني','الاستجواب','اللائحة','العفو'],1,'الاستجواب درجة أعلى من السؤال وقد ينتهي بطلب طرح الثقة.'],
+ ['أُنشئت المحكمة الدستورية في الكويت عام:',['١٩٦٢م','١٩٧٣م','١٩٨١م','١٩٩١م'],1,'عام ١٩٧٣م من خمسة مستشارين كويتيين.'],
+ ['السلطة التنفيذية هي الجهة التي:',['تصدر القوانين','تنفّذ ما يصدر عن السلطة التشريعية من قوانين','تفصل في المنازعات بين الأفراد','تنتخب أعضاء مجلس الأمة'],1,'هذا هو تعريف السلطة التنفيذية في الكتاب.'],
+ ['وفق المادة (٥٢) يتولى السلطة التنفيذية:',['الأمير ومجلس الأمة','مجلس الأمة والمحاكم','الأمير ومجلس الوزراء والوزراء','رئيس الوزراء وحده'],2,'«السلطة التنفيذية يتولاها الأمير ومجلس الوزراء والوزراء».'],
+ ['المادة التي تنص على أن «الأمير رئيس الدولة، وذاته مصونة لا تمس» هي:',['المادة ٤','المادة ٥٤','المادة ١٢٣','المادة ٦٨'],1,'المادة ٥٤، ويعني ذلك عدم جواز مساءلته عن أعماله.'],
+ ['يجب على الأمير الجديد تعيين ولي العهد خلال:',['ثمانية أيام','ثلاثة أشهر','سنة على الأكثر','خمس سنوات'],2,'يستلزم الدستور تعيين ولي العهد خلال سنة على الأكثر من تاريخ تولي الأمير منصبه.'],
+ ['في الأسلوب غير العادي يجب أن يتم اختيار الأمير خلال:',['ثمانية أيام','شهر','سنة','ثلاثين يوماً'],0,'حتى لا تطول فترة بقاء مسند الإمارة خالياً.'],
+ ['إذا كان عدد أعضاء مجلس الأمة المنتخبين ٥٠ عضواً فإن الحد الأقصى لعدد الوزراء:',['١٠ وزراء','١٦ وزيراً','٢٥ وزيراً','٥٠ وزيراً'],1,'لا يتجاوز عدد الوزراء ثلث الأعضاء المنتخبين، أي ١٦ وزيراً بمن فيهم رئيس الوزراء.'],
+ ['من شروط تولي المنصب الوزاري ألا يقل العمر يوم التعيين عن:',['٢١ سنة','٢٥ سنة','٣٠ سنة','٤٠ سنة'],2,'إضافة إلى أن يكون كويتياً بصفة أصلية ويجيد القراءة والكتابة بالعربية.'],
+ ['يُشترط لصحة اجتماع مجلس الوزراء حضور:',['ثلث الوزراء','نصف الوزراء','أكثر من نصف الوزراء','جميع الوزراء'],2,'وتصدر القرارات بأغلبية أصوات الحاضرين.'],
+ ['العفو عن العقوبة أو تخفيضها من الاختصاصات:',['الإدارية','السياسية','القضائية','التشريعية'],2,'يصدر الأمير مرسوماً أميرياً بالعفو أو التخفيض.'],
+ ['من الاختصاصات السياسية في جانبها الدولي:',['إصدار اللوائح','إبرام المعاهدات والاتفاقيات الدولية','العفو عن العقوبة','إنشاء القطاعات الحكومية'],1,'ومنها أيضاً إقامة العلاقات الدولية وافتتاح السفارات.'],
+ ['أُعلنت الأحكام العرفية في تاريخ الكويت الحديث عامي:',['١٩٦١ و١٩٦٢','١٩٦٧ و١٩٩١','١٩٧٣ و١٩٩٠','١٩٨٢ و٢٠٠٣'],1,'عام ١٩٦٧م، وعام ١٩٩١م بعد التحرير لمدة ثلاثة أشهر.'],
+ ['حسب المادة (٦٨) من الدستور فإن الحرب الهجومية:',['تُعلن بمرسوم','تُعلن بقانون','محرّمة','يقررها مجلس الوزراء'],2,'يعلن الأمير الحرب الدفاعية بمرسوم، أما الحرب الهجومية فمحرمة.']];
+function quiz(){ const box=Q('quiz'); if(!box) return; let i=0, score=0;
+  const show=()=>{ if(i>=QZ.length) return finish(); const [q,opts,ans,why]=QZ[i];
+    box.innerHTML=`<div class="qmeta"><span>السؤال ${AR(i+1)} من ${AR(QZ.length)}</span><span>النقاط: ${AR(score)}</span></div><div class="qbar"><i style="width:${i/QZ.length*100}%"></i></div><div class="qq">${q}</div><div class="opts">${opts.map((o,j)=>`<button type="button" data-j="${j}">${o}</button>`).join('')}</div><div id="qwhy"></div>`;
+    box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{ const j=+b.dataset.j; box.querySelectorAll('.opts button').forEach((x,xi)=>{ x.disabled=true; if(xi===ans) x.classList.add('right'); });
+      if(j===ans){ score++; award('quiz'+i,1,'إجابة صحيحة'); } else b.classList.add('wrong');
+      box.querySelector('#qwhy').innerHTML=`<div class="why"><b>${j===ans?'أحسنت!':'الإجابة الصحيحة موضحة باللون الأخضر.'}</b> ${why}</div><button class="primary" type="button" style="margin-top:.5em">${i===QZ.length-1?'عرض النتيجة':'السؤال التالي'}</button>`;
+      box.querySelector('#qwhy .primary').onclick=()=>{ i++; show(); }; }); };
+  const finish=()=>{ const pct=Math.round(score/QZ.length*100); const msg=pct>=90?'ممتاز! أنت متمكن من الوحدة':pct>=70?'جيد جداً، راجع الأسئلة التي أخطأت فيها':'راجع صفحات الكتاب ثم أعد المحاولة';
+    box.innerHTML=`<div class="medal">${AR(score)} / ${AR(QZ.length)}</div><div class="big" style="font-size:1.6em">${msg}</div><div style="display:flex;gap:.5em;justify-content:center;flex-wrap:wrap"><button class="primary" type="button" id="qAgain">أعد الاختبار</button><button class="chipbtn" type="button" data-go="next">الخلاصة</button></div>`;
+    box.querySelector('#qAgain').onclick=()=>{ i=0; score=0; show(); };
+    const r=Q('result'); if(r) r.innerHTML=`<div class="panel" style="text-align:center;margin-bottom:.5em">نتيجتك في الاختبار: <b>${AR(score)} من ${AR(QZ.length)}</b></div>`; };
+  show(); }
+
+build();
+window.__on3D=()=>{ flagPage(); majlis(); updateUI(); };
+window.__goPage=p=>setK(mode==="spread" ? (p%2? (p+1)/2 : p/2) : p, true);
+})();
+</script>
+<script>
+/* ===== Walk-in National Assembly & Abdullah Al-Salem Hall ===== */
+(()=>{
+const $=id=>document.getElementById(id);
+const hall=$('hall'), cv=$('hallCanvas');
+let R=null, cam=null, ext=null, inn=null, cur=null, raf=null, mode='ext', labels=[], flyTo=null, keys={}, yaw=0, pitch=0, t0=0, extFlag=null;
+const INFO={
+  door:['البوابة الرئيسية','مدخل مبنى مجلس الأمة الذي صممه المعماري الدنماركي يورن أوتزون، وتشبه مظلته الكبيرة الخيمة العربية.'],
+  speaker:['منصة الرئاسة','يجلس عليها رئيس مجلس الأمة ويدير الجلسات، ويجلس معه أعضاء مكتب المجلس.'],
+  gov:['مقاعد الحكومة','الصف الأمامي يجلس فيه رئيس مجلس الوزراء والوزراء؛ فالوزراء أعضاء في مجلس الأمة بحكم وظائفهم، ولا يتجاوز عددهم ١٦ وزيراً (ثلث الأعضاء المنتخبين).'],
+  mp:['مقاعد النواب','يجلس فيها ٥٠ عضواً منتخباً من الشعب، يشرّعون القوانين ويراقبون أعمال الحكومة.'],
+  gallery:['شرفة الجمهور','جلسات مجلس الأمة علنية يحضرها الجمهور والإعلام، بخلاف جلسات مجلس الوزراء التي تكون سرية.'],
+  emblem:['شعار دولة الكويت','يعلو منصة الرئاسة، وعلى جانبيه علم الكويت.'],
+  hallname:['قاعة عبدالله السالم','القاعة الرئيسية لجلسات مجلس الأمة، سُمّيت باسم الشيخ عبدالله السالم الصباح «أبو الدستور» الذي صدر الدستور في عهده عام ١٩٦٢م.']};
+const TOUR=[['المدخل',[0,3.4,7.4],0,-.2,'hallname'],['منصة الرئاسة',[0,2.6,-5],Math.PI,-.12,'speaker'],['مقاعد الحكومة',[-5.5,1.7,-2.2],-0.9,-.2,'gov'],['مقاعد النواب',[10,3.2,5],0.95,-.24,'mp'],['شرفة الجمهور',[0,5.4,8.2],0,-.3,'gallery'],['الشعار',[0,3.4,-4],0,.08,'emblem']];
+
+function mat(c,o={}){ return new THREE.MeshLambertMaterial(Object.assign({color:c},o)); }
+function box(w,h,d,m,x,y,z,p){ const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m); b.position.set(x,y,z); (p||null)&&p.add(b); return b; }
+function flagTex(){ const c=document.createElement('canvas'); c.width=256;c.height=128; const g=c.getContext('2d');
+  g.fillStyle='#0b7a43';g.fillRect(0,0,256,43);g.fillStyle='#fff';g.fillRect(0,42,256,44);g.fillStyle='#c8102e';g.fillRect(0,85,256,43);
+  g.fillStyle='#111';g.beginPath();g.moveTo(0,0);g.lineTo(64,42.7);g.lineTo(64,85.3);g.lineTo(0,128);g.fill(); return new THREE.CanvasTexture(c); }
+function label(text,key,x,y,z,s=1){ const c=document.createElement('canvas'); c.width=640;c.height=150; const g=c.getContext('2d');
+  g.fillStyle='rgba(20,12,0,.78)'; const r=40; g.beginPath(); g.moveTo(r,8); g.arcTo(632,8,632,142,r); g.arcTo(632,142,8,142,r); g.arcTo(8,142,8,8,r); g.arcTo(8,8,632,8,r); g.fill();
+  g.strokeStyle='#f2c14e'; g.lineWidth=6; g.stroke(); g.fillStyle='#f6d77e'; g.font='800 64px Tajawal, sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.direction='rtl'; g.fillText(text,320,80);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,transparent:true})); sp.scale.set(2.6*s,.61*s,1); sp.position.set(x,y,z); sp.renderOrder=10; sp.userData.key=key; labels.push(sp); return sp; }
+function emblemTex(){ const c=document.createElement('canvas'); c.width=c.height=512; const g=c.getContext('2d');
+  const grd=g.createRadialGradient(256,230,40,256,256,250); grd.addColorStop(0,'#fff1b0'); grd.addColorStop(1,'#c88a1c'); g.fillStyle=grd; g.beginPath(); g.arc(256,256,240,0,7); g.fill();
+  g.fillStyle='#f7f1e0'; g.beginPath(); g.arc(256,256,175,0,7); g.fill();
+  g.fillStyle='#3f8fc0'; g.fillRect(100,300,312,60); // sea
+  g.fillStyle='#8a5a1a'; g.beginPath(); g.moveTo(150,300); g.lineTo(362,300); g.lineTo(330,340); g.lineTo(180,340); g.fill(); // dhow hull
+  g.fillStyle='#fff'; g.strokeStyle='#8a5a1a'; g.lineWidth=5; g.beginPath(); g.moveTo(256,140); g.lineTo(256,295); g.lineTo(170,295); g.closePath(); g.fill(); g.stroke();
+  g.beginPath(); g.moveTo(262,170); g.lineTo(262,295); g.lineTo(330,295); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle='#0b7a43'; g.fillRect(205,380,102,22); g.fillStyle='#fff'; g.fillRect(205,402,102,22); g.fillStyle='#c8102e'; g.fillRect(205,424,102,22);
+  g.fillStyle='#111'; g.beginPath(); g.moveTo(205,380); g.lineTo(230,402); g.lineTo(230,424); g.lineTo(205,446); g.fill();
+  g.strokeStyle='#b07818'; g.lineWidth=10; g.beginPath(); g.arc(256,256,232,0,7); g.stroke(); return new THREE.CanvasTexture(c); }
+
+/* ---------- exterior ---------- */
+function buildExterior(){
+  const S=new THREE.Scene(); S.background=new THREE.Color(0x9fd3ef); S.fog=new THREE.Fog(0x9fd3ef,60,140);
+  S.add(new THREE.HemisphereLight(0xffffff,0xd8b878,.85)); const sun=new THREE.DirectionalLight(0xfff2d6,.75); sun.position.set(20,30,25); S.add(sun);
+  box(200,.2,200,mat(0xe6cf98),0,-.1,0,S);
+  const sea=box(200,.1,80,new THREE.MeshPhongMaterial({color:0x2f86bd,shininess:120}),0,-.02,-75,S);
+  box(60,.05,14,mat(0xcfc6b6),0,0,16,S); // plaza
+  const cream=mat(0xefe4cc), white=mat(0xfbf8f1);
+  box(46,9,20,cream,0,4.5,-12,S);                      // main body
+  for(let i=0;i<10;i++) box(3.4,2.2,.3,mat(0x4d6f86),-18+i*4,4.6,-1.85,S); // window band
+  box(8,6,.4,mat(0x1d2a33),0,3,-1.8,S);                 // door
+  // canopy
+  const cg=new THREE.PlaneGeometry(52,18,60,16), p=cg.attributes.position.array;
+  for(let i=0;i<p.length;i+=3){ const x=p[i], y=p[i+1], u=(y+9)/18, edge=Math.pow(Math.abs(x)/26,4); p[i+1]=14.5-6*Math.pow(u,1.7)-3*edge*u; p[i+2]=-6+u*18; }
+  cg.computeVertexNormals(); S.add(new THREE.Mesh(cg,new THREE.MeshLambertMaterial({color:0xffffff,side:THREE.DoubleSide})));
+  for(let i=0;i<16;i++){ const x=-24+i*3.2; if(Math.abs(x)<4.5) continue; const c=box(.8,10,1.6,white,x,5,9.6,S); c.rotation.x=-.2; }
+  // palms
+  const trunk=mat(0x8a6a3a), leaf=mat(0x2f7d3a);
+  for(const [x,z] of [[-28,14],[28,14],[-12,20],[12,20],[-20,24],[20,24],[-34,4],[34,4]]){ box(.5,7,.5,trunk,x,3.5,z,S); for(let a=0;a<7;a++){ const l=new THREE.Mesh(new THREE.ConeGeometry(.5,4,5),leaf); l.position.set(x,7,z); l.rotation.set(Math.PI/2.3,a*Math.PI*2/7,0,'YXZ'); l.translateY(1.8); S.add(l);} }
+  // flags on poles
+  const ft=flagTex(); extFlag=[];
+  for(const x of [-9,9]){ const pole=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,12,8),mat(0xcccccc)); pole.position.set(x,6,15); S.add(pole);
+    const fl=new THREE.Mesh(new THREE.PlaneGeometry(4,2,16,6),new THREE.MeshLambertMaterial({map:ft,side:THREE.DoubleSide})); fl.position.set(x+2.05,10.8,15); S.add(fl); extFlag.push({g:fl.geometry,b:fl.geometry.attributes.position.array.slice()}); }
+  S.add(label('مجلس الأمة','hallname',0,17.5,4,2.2)); S.add(label('البوابة الرئيسية','door',0,7.6,0,1.1));
+  return S;
+}
+/* ---------- interior: Abdullah Al-Salem Hall ---------- */
+function buildInterior(){
+  const S=new THREE.Scene(); S.background=new THREE.Color(0x2a1d10);
+  S.add(new THREE.HemisphereLight(0xfff4dc,0x5a4020,.75)); S.add(new THREE.AmbientLight(0xffffff,.25));
+  const L1=new THREE.PointLight(0xfff0cc,.7,40); L1.position.set(0,8,-2); S.add(L1);
+  const L2=new THREE.PointLight(0xfff0cc,.45,35); L2.position.set(0,7,8); S.add(L2);
+  const W=34, D=26, H=10;
+  box(W,.2,D,mat(0x1f5e45),0,-.1,0,S);                         // green carpet
+  box(W,.2,D,mat(0xe9dfc8),0,H,0,S);                           // ceiling
+  const wood=mat(0x8b5a2b), woodL=mat(0xb07a42), cream=mat(0xefe4cc);
+  box(W,H,.3,cream,0,H/2,-D/2,S); box(W,H,.3,cream,0,H/2,D/2,S); box(.3,H,D,cream,-W/2,H/2,0,S); box(.3,H,D,cream,W/2,H/2,0,S);
+  // wood slats on walls
+  const slat=new THREE.BoxGeometry(.25,6.5,.18); const nS=40; const im=new THREE.InstancedMesh(slat,woodL,nS*3); const m4=new THREE.Matrix4(); let k=0;
+  for(let i=0;i<nS;i++){ const z=-D/2+.6+i*(D-1.2)/(nS-1); m4.makeTranslation(-W/2+.25,3.6,z); im.setMatrixAt(k++,m4); m4.makeTranslation(W/2-.25,3.6,z); im.setMatrixAt(k++,m4); }
+  for(let i=0;i<nS;i++){ const x=-W/2+.6+i*(W-1.2)/(nS-1); m4.makeRotationY(Math.PI/2); m4.setPosition(x,3.6,-D/2+.25); im.setMatrixAt(k++,m4); }
+  S.add(im);
+  // ceiling beams + light panels
+  for(let i=0;i<9;i++) box(W,.6,.4,wood,0,H-.4,-D/2+1.5+i*3,S);
+  const lp=new THREE.InstancedMesh(new THREE.BoxGeometry(2,.08,1.2),new THREE.MeshBasicMaterial({color:0xfff6dc}),8*6); k=0;
+  for(let i=0;i<8;i++) for(let j=0;j<6;j++){ m4.makeTranslation(-14+i*4,H-.2,-10.5+j*3+.75); lp.setMatrixAt(k++,m4); } S.add(lp);
+  // speaker platform at front (z=-D/2)
+  const pz=-D/2+3;
+  box(16,.6,5,wood,0,.3,pz,S); box(10,.6,3,wood,0,.9,pz-.8,S);
+  box(9,1.3,.9,woodL,0,1.85,pz+.3,S);                         // speaker desk
+  for(let i=-3;i<=3;i++){ const ch=box(.9,1.6,.9,mat(0x5a1f1f),i*1.25,2.0,pz-1,S); }
+  box(14,.9,1,woodL,0,.75,pz+2.6,S);                          // clerks desk
+  // emblem & flags on front wall
+  const em=new THREE.Mesh(new THREE.CircleGeometry(1.9,48),new THREE.MeshBasicMaterial({map:emblemTex()})); em.position.set(0,6.4,-D/2+.32); S.add(em);
+  box(12,7.2,.1,mat(0x6e4420),0,4.8,-D/2+.22,S);
+  const ft=flagTex();
+  for(const x of [-4.2,4.2]){ const pole=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,5.5,8),mat(0xd8b04a)); pole.position.set(x,4.5,-D/2+.9); S.add(pole);
+    const fl=new THREE.Mesh(new THREE.PlaneGeometry(1.8,.9,8,4),new THREE.MeshLambertMaterial({map:ft,side:THREE.DoubleSide})); fl.position.set(x+(x<0?-.92:.92),6.6,-D/2+.9); if(x<0) fl.rotation.y=Math.PI; S.add(fl); }
+  // seats: arcs centered on the platform, facing it
+  const cx=0, cz=pz+1;
+  const seatG=new THREE.BoxGeometry(.75,.5,.7), backG=new THREE.BoxGeometry(.75,.9,.15), deskG=new THREE.BoxGeometry(1.05,.85,.5);
+  const rows=[{r:6.4,n:16,gov:true},{r:9,n:14},{r:11.4,n:17},{r:13.8,n:19}];
+  const total=rows.reduce((a,b)=>a+b.n,0);
+  const seatsGov=new THREE.InstancedMesh(seatG,mat(0x9c2a2a),16), backsGov=new THREE.InstancedMesh(backG,mat(0x7d1f1f),16);
+  const seatsMp=new THREE.InstancedMesh(seatG,mat(0x2e6b8a),total-16), backsMp=new THREE.InstancedMesh(backG,mat(0x24566f),total-16);
+  const desks=new THREE.InstancedMesh(deskG,woodL,total);
+  let gi=0, mi=0, di=0; const q=new THREE.Object3D();
+  rows.forEach((row,ri)=>{ const step=ri*.35; for(let i=0;i<row.n;i++){ const a=-1.05+2.1*(i/(row.n-1)); const x=cx+Math.sin(a)*row.r, z=cz+Math.cos(a)*row.r, y=step;
+      const face=a+Math.PI; // face platform
+      const put=(mesh,idx,ox,oy,oz)=>{ q.position.set(x+Math.sin(a)*oz,y+oy,z+Math.cos(a)*oz); q.rotation.set(0,face,0); q.updateMatrix(); mesh.setMatrixAt(idx,q.matrix); };
+      if(row.gov){ put(seatsGov,gi,0,.45,0); put(backsGov,gi,0,.95,.36); gi++; } else { put(seatsMp,mi,0,.45,0); put(backsMp,mi,0,.95,.36); mi++; }
+      put(desks,di++,0,.45,-.75);
+    }
+    if(ri>0){ const tier=new THREE.Mesh(new THREE.RingGeometry(row.r-1.3,row.r+1.05,48,1,-Math.PI/2-1.2,2.4),mat(0x245f47)); tier.rotation.x=-Math.PI/2; tier.position.set(cx,step+.01,cz); S.add(tier); }
+  });
+  [seatsGov,backsGov,seatsMp,backsMp,desks].forEach(m=>S.add(m));
+  // public gallery at the back
+  const gz=D/2-2.6; box(W-2,.4,5,wood,0,3.6,gz,S); box(W-2,1,.15,woodL,0,4.3,gz-2.45,S);
+  const gS=new THREE.InstancedMesh(seatG,mat(0x6b5a3a),2*22); k=0;
+  for(let r=0;r<2;r++) for(let i=0;i<22;i++){ q.position.set(-14.7+i*1.4,4.1+r*.4,gz-1.2+r*1.6); q.rotation.set(0,Math.PI,0); q.updateMatrix(); gS.setMatrixAt(k++,q.matrix); }
+  S.add(gS); for(const x of [-12,-4,4,12]) box(.6,3.6,.6,wood,x,1.8,gz-2.3,S);
+  // labels
+  S.add(label('قاعة عبدالله السالم','hallname',0,8.9,-D/2+.6,1.8));
+  S.add(label('منصة الرئاسة','speaker',0,3.6,pz,1));
+  S.add(label('مقاعد الحكومة','gov',-4.6,2.3,cz+4.4,.9));
+  S.add(label('مقاعد النواب','mp',5.5,3.2,cz+11.5,.95));
+  S.add(label('شرفة الجمهور','gallery',-9,6.2,gz,.95));
+  S.add(label('شعار الدولة','emblem',0,4.3,-D/2+.6,.8));
+  return S;
+}
+/* ---------- loop & controls ---------- */
+function resize(){ const w=hall.clientWidth,h=hall.clientHeight; R.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix(); }
+function setView(pos,y,p){ cam.position.set(...pos); yaw=y; pitch=p; }
+function loop(){ raf=requestAnimationFrame(loop); const t=(performance.now()-t0)/1000;
+  if(flyTo){ const f=flyTo; f.k=Math.min(1,f.k+f.speed); const e=f.k<.5?2*f.k*f.k:1-Math.pow(-2*f.k+2,2)/2;
+    cam.position.lerpVectors(f.from,f.to,e); yaw=f.y0+(f.y1-f.y0)*e; pitch=f.p0+(f.p1-f.p0)*e; if(f.k>=1){ flyTo=null; f.done&&f.done(); } }
+  else if(mode==='int'){ const sp=.09, fw=(keys.f?1:0)-(keys.b?1:0), st=(keys.l?1:0)-(keys.r?1:0);
+    if(fw||st){ cam.position.x+= -Math.sin(yaw)*fw*sp - Math.cos(yaw)*st*sp; cam.position.z+= -Math.cos(yaw)*fw*sp + Math.sin(yaw)*st*sp;
+      cam.position.x=Math.max(-16,Math.min(16,cam.position.x)); cam.position.z=Math.max(-12,Math.min(12,cam.position.z)); } }
+  else if(mode==='ext' && !flyTo){ yaw=Math.sin(t*.15)*.25; }
+  cam.rotation.set(pitch,yaw,0,'YXZ');
+  if(mode==='ext'&&extFlag) extFlag.forEach(f=>{ const p=f.g.attributes.position.array; for(let i=0;i<p.length;i+=3) p[i+2]=Math.sin(f.b[i]*2-t*4)*.25*(f.b[i]+2)/4; f.g.attributes.position.needsUpdate=true; });
+  R.render(cur,cam); }
+function fly(pos,y,p,done,speed=.012){ let y0=yaw; while(y-y0>Math.PI) y0+=2*Math.PI; while(y0-y>Math.PI) y0-=2*Math.PI;
+  flyTo={from:cam.position.clone(),to:new THREE.Vector3(...pos),y0,y1:y,p0:pitch,p1:p,k:0,speed,done}; }
+function showInfo(key){ const [t,d]=INFO[key]; const el=$('hallInfo'); el.innerHTML=`<b>${t}</b>${d}`; el.hidden=false; }
+function enterHall(){ $('hallEnter').hidden=true; $('hallInfo').hidden=true;
+  fly([0,3,2],0,0,()=>{ $('hallFade').style.opacity=1; setTimeout(()=>{ cur=inn; mode='int'; setView([0,3.4,9],0,-.2); $('hallTitle').textContent='قاعة عبدالله السالم';
+    fly([0,3.4,7.4],0,-.2,null,.02); $('hallFade').style.opacity=0; $('hallPad').hidden=false; $('hallTour').hidden=false; showInfo('hallname'); },650); },.008); }
+function init(){
+  R=new THREE.WebGLRenderer({canvas:cv,antialias:true}); R.setPixelRatio(Math.min(2,devicePixelRatio));
+  cam=new THREE.PerspectiveCamera(62,1,.1,400);
+  ext=buildExterior(); inn=buildInterior();
+  const tour=$('hallTour'); tour.innerHTML=TOUR.map((s,i)=>`<button type="button" data-i="${i}">${s[0]}</button>`).join('');
+  tour.querySelectorAll('button').forEach(b=>b.onclick=()=>{ const s=TOUR[+b.dataset.i]; tour.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); fly(s[1],s[2],s[3],null,.015); showInfo(s[4]); });
+  // look by dragging, click labels
+  let drag=null, moved=0; const ray=new THREE.Raycaster(), v2=new THREE.Vector2();
+  cv.addEventListener('pointerdown',e=>{ drag={x:e.clientX,y:e.clientY}; moved=0; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove',e=>{ if(!drag) return; const dx=e.clientX-drag.x, dy=e.clientY-drag.y; moved+=Math.abs(dx)+Math.abs(dy); drag={x:e.clientX,y:e.clientY};
+    if(mode==='int'&&!flyTo){ yaw+=dx*.005; pitch=Math.max(-1.2,Math.min(1.1,pitch+dy*.004)); } });
+  cv.addEventListener('pointerup',e=>{ drag=null; if(moved>6) return; const r=cv.getBoundingClientRect(); v2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
+    ray.setFromCamera(v2,cam); const hit=ray.intersectObjects(labels.filter(l=>l.parent===cur)); if(hit.length){ const k=hit[0].object.userData.key; if(k==='door'&&mode==='ext') enterHall(); else showInfo(k); } });
+  const map={ArrowUp:'f',KeyW:'f',ArrowDown:'b',KeyS:'b',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r'};
+  addEventListener('keydown',e=>{ if(!window.__hallOpen) return; if(e.key==='Escape') close(); const m=map[e.code]; if(m){ keys[m]=true; e.preventDefault(); } });
+  addEventListener('keyup',e=>{ const m=map[e.code]; if(m) keys[m]=false; });
+  $('hallPad').querySelectorAll('button').forEach(b=>{ const m=b.dataset.m; b.addEventListener('pointerdown',e=>{ keys[m]=true; e.preventDefault(); }); ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[m]=false)); });
+  $('hallEnter').onclick=enterHall; $('hallClose').onclick=close;
+  addEventListener('resize',()=>{ if(window.__hallOpen) resize(); });
+}
+function open(){ if(!window.THREE){ window.loadThree(open); return; } hall.hidden=false; window.__hallOpen=true; if(!R) init();
+  cur=ext; mode='ext'; flyTo=null; labels.length&&0; $('hallTitle').textContent='مبنى مجلس الأمة'; $('hallEnter').hidden=false; $('hallPad').hidden=true; $('hallTour').hidden=true; $('hallInfo').hidden=true;
+  setView([0,8,70],0,-.06); resize(); t0=performance.now(); fly([0,6,38],0,-.04,null,.01); if(!raf) loop(); }
+function close(){ hall.hidden=true; window.__hallOpen=false; if(raf){ cancelAnimationFrame(raf); raf=null; } keys={}; }
+window.openHall=()=>{ window.award&&window.award('hall',2,'زرت قاعة عبدالله السالم'); (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(open); };
+})();
+</script>
+</body></html>
