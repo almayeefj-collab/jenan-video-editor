@@ -1,0 +1,108 @@
+// ريل تغطية فعالية — نفس أسلوب ريل "مؤتمر كون لصناع المحتوى"
+// البناء: لقطة افتتاحية (مشي) ← قصات سريعة على نص البيت ← لقطة طويلة (لحظة مؤثرة)
+//        ← قصات على البيت ← قصات بومضة سودا ← قصات سريعة ← خاتمة: لقطة غامقة + عنوان أبيض فوق
+// كل القصات حادة (بدون انتقالات) ومضبوطة على إيقاع الموسيقى.
+// اللقطات في public/footage/recap/ (ما ترفع للمستودع)
+import {Fragment} from 'react';
+import {AbsoluteFill, Audio, Easing, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {fontFamily} from '../reel/font';
+import {BPM, MUSIC, MUSIC_OFFSET, SHOTS, TITLE_LINES, TITLE_FLAG} from './config';
+
+export const FPS = 30;
+export const WIDTH = 1080;
+export const HEIGHT = 1920;
+const DIR = 'footage/recap/';
+const BEAT = (60 / BPM) * FPS; // فريمات البيت الواحد
+const FLASH = 2; // فريمات الومضة السودا
+const TAIL = 18; // تلاشي للأسود في النهاية
+
+export const timeline = () => {
+  let t = 0;
+  return SHOTS.map((shot) => {
+    const start = Math.round(t);
+    t += shot.beats * BEAT;
+    return {shot, start, frames: Math.round(t) - start};
+  });
+};
+export const totalFrames = () => {
+  const tl = timeline();
+  const last = tl[tl.length - 1];
+  return last.start + last.frames + TAIL;
+};
+
+const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+const ease = Easing.bezier(0.33, 0, 0.2, 1);
+
+// تصحيح لون خفيف قريب من الريل الأصلي: تباين وتشبع طبيعي
+const LOOK = 'contrast(1.06) saturate(1.08)';
+
+const Clip: React.FC<{src: string; from: number; frames: number; flash?: boolean; dim?: number}> = ({src, from, frames, flash, dim = 0}) => {
+  const frame = useCurrentFrame();
+  // دفعة زوم بسيطة جداً تعطي حياة للقطة الثابتة
+  const scale = interpolate(frame, [0, frames], [1.0, 1.035]);
+  return (
+    <AbsoluteFill style={{background: 'black'}}>
+      <OffthreadVideo
+        src={staticFile(DIR + src)}
+        trimBefore={Math.round(from * FPS)}
+        muted
+        style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${scale})`, filter: LOOK}}
+      />
+      {dim > 0 && <AbsoluteFill style={{background: `rgba(0,0,0,${dim})`}} />}
+      {flash && frame < FLASH && <AbsoluteFill style={{background: 'black'}} />}
+    </AbsoluteFill>
+  );
+};
+
+// العنوان: سطرين أبيض فوق في النص + علم صغير، يطلع بتلاشي ناعم
+const Title: React.FC = () => {
+  const frame = useCurrentFrame();
+  const p = interpolate(frame, [4, 26], [0, 1], {...clamp, easing: ease});
+  return (
+    <AbsoluteFill style={{justifyContent: 'flex-start', alignItems: 'center', paddingTop: 300}}>
+      <div
+        style={{
+          direction: 'rtl',
+          fontFamily,
+          fontWeight: 600,
+          fontSize: 66,
+          lineHeight: 1.35,
+          color: 'white',
+          textAlign: 'center',
+          textShadow: '0 2px 18px rgba(0,0,0,0.85)',
+          opacity: p,
+          filter: `blur(${(1 - p) * 6}px)`,
+        }}
+      >
+        {TITLE_LINES.map((l, i) => (
+          <div key={i}>{l}</div>
+        ))}
+        {TITLE_FLAG && <div style={{fontSize: 40, marginTop: 14}}>{TITLE_FLAG}</div>}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+export const EventRecap: React.FC = () => {
+  const frame = useCurrentFrame();
+  const total = totalFrames();
+  const black = interpolate(frame, [total - TAIL - 10, total], [0, 1], clamp);
+  return (
+    <AbsoluteFill style={{background: 'black'}}>
+      {timeline().map(({shot, start, frames}, i) => (
+        <Fragment key={i}>
+          <Sequence from={start} durationInFrames={shot.outro ? frames + TAIL : frames}>
+            <Clip src={shot.src} from={shot.from ?? 0} frames={frames} flash={shot.flash} dim={shot.outro ? 0.35 : 0} />
+            {shot.outro && <Title />}
+          </Sequence>
+        </Fragment>
+      ))}
+      <AbsoluteFill style={{background: 'black', opacity: black}} />
+      <Audio
+        src={staticFile(MUSIC)}
+        trimBefore={Math.round(MUSIC_OFFSET * FPS)}
+        volume={(f) => interpolate(f, [0, 6, total - 24, total], [0, 1, 1, 0], clamp)}
+      />
+    </AbsoluteFill>
+  );
+};

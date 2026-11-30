@@ -11,3 +11,4 @@ opencv-python-headless
 faster-whisper
 # تعديل الصور والصور المصغّرة
 pillow
+librosa
