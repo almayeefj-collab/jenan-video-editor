@@ -54,10 +54,8 @@ const SHOTS: Shot[] = [
   {kind: 'video', src: 'IMG_3847.mp4', from: 8.9, dur: 2.55, vol: 0.5},
   // ٦) الوداع: المذيعة "عساكم على القوة..." ثم صوتها على الأحضان
   {kind: 'video', src: 'IMG_2238.mp4', from: 0, dur: 4.6, vol: 1},
-  {kind: 'video', src: 'IMG_2225.mp4', dur: 2.98, vo: VO2},
-  {kind: 'video', src: 'IMG_2243.mp4', dur: 3.22},
+  {kind: 'video', src: 'IMG_2243.mp4', dur: 3.22, vo: VO2},
   {kind: 'video', src: 'IMG_2245.mp4', dur: 1.6},
-  {kind: 'video', src: 'IMG_2226.mp4', dur: 2.16},
   {kind: 'video', src: 'IMG_2229.mp4', dur: 2.58},
   {kind: 'video', src: 'IMG_2249.mp4', dur: 2.86},
   {kind: 'video', src: 'IMG_2251.mp4', dur: 3.34, vol: 0.3},
