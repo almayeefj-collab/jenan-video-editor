@@ -1,4 +1,4 @@
-<title>كتاب السلطة التنفيذية</title>
+<title>كتاب الدستور وحقوق الإنسان</title>
 <link rel="artifact-thumbnail" href="assets/thumb.jpg">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -195,6 +195,23 @@ nav #sound{background:#24543f;color:#f6ecd2;box-shadow:0 3px 0 #0b2a1d;padding:9
 #toastStar.on{opacity:1;transform:translateX(-50%) translateY(0)}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:69}
 .cover:hover img{filter:brightness(1.04)}
+
+.mcq{background:#fff;border-radius:.7em;padding:.5em .7em;margin:.6em 0;box-shadow:0 1px 6px rgba(120,80,0,.15)}
+.mcq b{display:block;font-size:.88em;margin-bottom:.3em}
+.mcq .opts button{font-size:.82em;padding:.35em .6em}
+.wtabs-panel{margin-bottom:.4em}
+.pyr{display:grid;gap:.3em;justify-items:center;margin:.4em 0}
+.pyr button{border:0;cursor:pointer;font-family:var(--display);font-weight:700;color:#fff;padding:.5em 0;clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);font-size:.95em}
+.pyr button:nth-child(1){width:40%;background:var(--red);clip-path:polygon(30% 0,70% 0,100% 100%,0 100%)}
+.pyr button:nth-child(2){width:70%;background:var(--navy)}
+.pyr button:nth-child(3){width:100%;background:var(--green)}
+.pyr button[aria-pressed="true"]{filter:brightness(1.2);outline:3px solid var(--gold)}
+.dist{display:grid;gap:3px;margin:.4em 0;aspect-ratio:2/1;max-width:100%}
+.dist i{display:grid;place-items:center;border-radius:4px;color:#fff;font-style:normal;font-weight:800;font-size:.7em;animation:fadeup .4s backwards}
+.ladder{display:grid;gap:.35em;margin:.4em 0}
+.ladder button{display:flex;justify-content:space-between;align-items:center;border:0;border-radius:.6em;padding:.45em .7em;font-weight:800;cursor:pointer;font-size:.88em;color:#fff;text-align:start}
+.ladder button span{font-size:.75em;opacity:.85;font-weight:600}
+.ladder button[aria-pressed="true"]{outline:3px solid var(--gold);transform:scale(1.02)}
 /* ===== walk-in hall overlay ===== */
 #hall [hidden],#hall[hidden]{display:none!important}
 #hall{position:fixed;inset:0;z-index:50;background:#0b1712;color:#fff;font-family:var(--body)}
@@ -220,7 +237,7 @@ nav #sound{background:#24543f;color:#f6ecd2;box-shadow:0 3px 0 #0b2a1d;padding:9
 
 <div id="app">
   <header>
-    <div><h1>الدستور وحقوق الإنسان · السلطة التنفيذية</h1><div class="sub">كتاب تفاعلي · الصف الثاني عشر</div></div>
+    <div><h1>الدستور وحقوق الإنسان</h1><div class="sub">كتاب تفاعلي · الصف الثاني عشر · الفصل الدراسي الأول</div></div>
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><div id="stars" title="نجومك"><span>★</span><b id="starN">٠</b><span class="lvl" id="starLvl">مستكشف</span></div><div id="pageInfo" aria-live="polite"></div></div>
   </header>
   <div id="scene"><div id="book" aria-label="الكتاب"></div></div>
@@ -258,6 +275,57 @@ nav #sound{background:#24543f;color:#f6ecd2;box-shadow:0 3px 0 #0b2a1d;padding:9
   <p class="hint">اضغط على أي موضوع لتنتقل إليه، أو قلّب الصفحات بالأزرار أو بالسحب.</p>
   <ul class="toc" id="toc"></ul>
 </div><div class="foot"><span class="num">١</span></div></div></template>
+
+<template data-title="الشورى"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="shura" data-vt="الشورى">▶ المعلّمة تشرح</button><span class="chap">الفصل الأول</span></div><div class="body">
+  <h2 class="t">الشورى: نظرة تاريخية</h2>
+  <div class="quote">الشورى تعني «التشاور» و«الاستماع إلى الرأي الآخر»، وتتم عادة بين الحاكم والمحكومين في أمورهم العامة.</div>
+  <p>يختار الحاكم مجموعة من <b>أهل الحلّ والعقد</b> ممن تتوافر فيهم رجاحة العقل والإلمام بأمور الدين والدنيا ليشيروا عليه.</p>
+  <h3>محطات الشورى (اقلب البطاقات)</h3>
+  <div class="grid2">
+    <button class="flipcard" type="button"><div class="in"><div class="a">قبل الإسلام<small>دار الندوة</small></div><div class="b">أنشأها قصي بن كلاب في مكة للتشاور في الحروب والتحالفات والتجارة</div></div></button>
+    <button class="flipcard" type="button"><div class="in"><div class="a">في القرآن الكريم<small>سورة آل عمران ١٥٩</small></div><div class="b">﴿وَشَاوِرْهُمْ فِي الْأَمْرِ﴾، ونزلت سورة كاملة باسم «الشورى»</div></div></button>
+    <button class="flipcard" type="button"><div class="in"><div class="a">في السيرة النبوية<small>بدر · الأحزاب · الحديبية</small></div><div class="b">أخذ ﷺ برأي الصحابة في بدر، وبمشورة حفر الخندق، وبرأي أم سلمة يوم الحديبية</div></div></button>
+    <button class="flipcard" type="button"><div class="in"><div class="a">الخلفاء الراشدون<small>منهج حياة</small></div><div class="b">تمسّكوا بالشورى طريقاً لاتخاذ القرار السليم فيما ليس فيه نص</div></div></button>
+  </div>
+  <div class="w-mcq"><script type="application/json">{"q":"الدار التي أنشأها قصي بن كلاب في مكة للتشاور تسمى:","o":["دار الأرقم","دار الندوة","دار الحكمة"],"a":1,"why":"دار الندوة أول دار أُنشئت للتشاور والتباحث."}</script></div>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+<template data-title="الديمقراطية"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="democracy" data-vt="الديمقراطية">▶ المعلّمة تشرح</button><span class="chap">الفصل الأول</span></div><div class="body">
+  <h2 class="t">الديمقراطية</h2>
+  <p>كلمة يونانية من لفظين: <b>ديموس</b> وتعني الشعب، و<b>كراتوس</b> وتعني السيادة؛ أي أن الحكم بيد الشعب. وهي منهج في الحكم وأسلوب في التعامل والسلوك، ووسيلة لتحقيق العدالة والمساواة.</p>
+  <div class="tabs w-tabs"><script type="application/json">[["المعنى القانوني","السيادة لمجموع أفراد الشعب: وضع القوانين وتنفيذها والإشراف عليها. ولها ثلاثة أشكال:<br>• <b>مباشرة</b>: يجتمع كل الشعب ويتخذون القرار (المدن اليونانية القديمة).<br>• <b>غير مباشرة</b>: ينتخب الشعب من ينوب عنه، ويُستفتى في الأمور المهمة كتعديل الدستور.<br>• <b>نيابية</b>: ينتخب الشعب نواباً يمارسون السيادة باسمه."],["المعنى السياسي الاجتماعي","مشاركة المواطن في تسيير الشؤون العامة بالانضمام التطوعي إلى <b>جمعيات النفع العام</b>، مثل: جمعيات المعلمين، المحامين، الصحفيين، والهلال الأحمر."]]</script></div>
+  <h3>لعبة: صنّف الموقف</h3>
+  <div class="w-classify"><script type="application/json">{"bins":[["direct","مباشرة"],["indirect","غير مباشرة"],["rep","نيابية"]],"items":[["كل أهل المدينة يجتمعون ويقررون بأنفسهم","direct"],["استفتاء الشعب على تعديل الدستور","indirect"],["انتخاب أعضاء مجلس الأمة","rep"],["مدينة يونانية قديمة يصوّت فيها كل المواطنين","direct"],["النواب يمارسون السيادة باسم الشعب","rep"]]}</script></div>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+<template data-title="الدستور: تعريفه ووظيفته"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="constitution" data-vt="الدستور: تعريفه ووظيفته">▶ المعلّمة تشرح</button><span class="chap">الدستور</span></div><div class="body">
+  <h2 class="t">ما الدستور؟</h2>
+  <p>كلمة «دستور» معرّبة تعني <b>القاعدة</b>. وهو في الاصطلاح المعاصر: <b>مجموعة القواعد الأساسية التي تبيّن شكل الدولة ونظام الحكم فيها وحقوق وحريات الأفراد ومدى سلطتها إزاءهم.</b></p>
+  <p>ومن يضعه يسمى <b>المشرّع الدستوري</b> أو <b>السلطة التأسيسية الأصلية</b>، لأنها تضع الدستور لأول مرة.</p>
+  <h3>الهرم التشريعي (اضغط على كل طبقة)</h3>
+  <div class="w-pyramid"><script type="application/json">[["الدستور","القانون الأعلى للدولة، تستمد منه بقية القواعد القانونية وجودها وشرعيتها."],["القانون","قواعد عامة لتنظيم موضوع معين تصدر عن السلطة التشريعية، مثل قانون الانتخابات."],["اللائحة","قرارات ذات قواعد عامة تصدر عن السلطة التنفيذية، مثل لوائح صيد الأسماك."]]</script></div>
+  <h3>وظائف الدستور</h3>
+  <ol class="steps"><li class="show"><b class="n">١</b><span>تحديد كيان الدولة ووجودها القانوني.</span></li><li class="show"><b class="n">٢</b><span>تحديد نوع الحكم وتكوين السلطات.</span></li><li class="show"><b class="n">٣</b><span>بيان اختصاصات السلطات العامة.</span></li><li class="show"><b class="n">٤</b><span>تحديد منهج الدولة الاقتصادي.</span></li><li class="show"><b class="n">٥</b><span>تنظيم الحقوق والحريات العامة.</span></li></ol>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+<template data-title="أنواع الدساتير"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="types" data-vt="أنواع الدساتير">▶ المعلّمة تشرح</button><span class="chap">الدستور</span></div><div class="body">
+  <h2 class="t">أنواع الدساتير</h2>
+  <div class="grid2">
+    <button class="flipcard" type="button"><div class="in"><div class="a">مكتوبة / عرفية<small>من حيث التدوين</small></div><div class="b">المكتوبة مدوّنة في وثيقة (الكويت)، والعرفية عادات وتقاليد متفق عليها (بريطانيا)</div></div></button>
+    <button class="flipcard" type="button"><div class="in"><div class="a">مرنة / جامدة<small>من حيث التعديل</small></div><div class="b">المرنة تُعدّل بسهولة (قطر ١٩٧٢م)، والجامدة بإجراءات مشددة (الكويت، مصر، أمريكا)</div></div></button>
+    <button class="flipcard" type="button"><div class="in"><div class="a">مطوّلة / مختصرة<small>من حيث المحتوى</small></div><div class="b">المطوّلة تفصيلية (الهند ١٩٥٠م)، والمختصرة تكتفي بالمبادئ المهمة (الكويت)</div></div></button>
+    <button class="flipcard" type="button"><div class="in"><div class="a">مؤقتة / دائمة<small>من حيث المدة</small></div><div class="b">المؤقتة لفترة محددة (الكويت ١٩٦١م لمدة عام)، والدائمة بلا مدة محددة</div></div></button>
+  </div>
+  <h3>تحدّي: ما نوع هذا الدستور؟</h3>
+  <div class="w-classify"><script type="application/json">{"bins":[["w","مكتوب"],["c","عرفي"],["f","مرن"],["t","مؤقت"]],"items":[["الدستور البريطاني","c"],["دستور الكويت ١٩٦١م (لمدة عام)","t"],["الدستور القطري السابق ١٩٧٢م","f"],["دستور مدوّن في وثيقة واحدة","w"]]}</script></div>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+<template data-title="الدساتير الكويتية الأربعة"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="kwconst" data-vt="الدساتير الكويتية الأربعة">▶ المعلّمة تشرح</button><span class="chap">الدستور الكويتي</span></div><div class="body">
+  <h2 class="t">الدساتير الكويتية الأربعة</h2>
+  <p class="hint">اضغط على كل دستور لتعرف قصته</p>
+  <div class="tabs w-tabs"><script type="application/json">[["١٩٢١م","<b>الدستور الأول</b>: أول دستور مكتوب، احتوى على <b>خمس مواد</b> فقط، ويُعدّ نقلة نوعية رغم قصوره. وأُنشئ تطبيقاً له مجلس استشاري من <b>١٢ عضواً بالتعيين</b>."],["١٩٣٨م","<b>الدستور الثاني</b>: صاغه المجلس التشريعي المنتخب (١٤ عضواً) في العام نفسه، وصادق عليه الشيخ أحمد الجابر الصباح، وكان أكثر تطوراً رغم إيجازه."],["١٩٦١م","<b>الدستور الثالث</b>: أصدره الشيخ عبدالله السالم لينظم عمل السلطات العامة حتى الانتهاء من الدستور الدائم، وعُمل به <b>عاماً واحداً</b> (دستور مؤقت)."],["١٩٦٢م","<b>الدستور الرابع (الحالي)</b>: أعدّه المجلس التأسيسي (٣١ عضواً: ٢٠ منتخباً والباقي وزراء)، وصدّق عليه الشيخ عبدالله السالم <b>دون أي تعديل</b>. مكتوب وجامد ومختصر، ويُلحق به مذكرة تفسيرية ملزمة. وتعديله يتطلب موافقة الأمير وثلثي أعضاء مجلس الأمة."]]</script></div>
+  <div class="w-mcq"><script type="application/json">{"q":"كم عدد مواد أول دستور كويتي مكتوب عام ١٩٢١م؟","o":["خمس مواد","عشر مواد","١٨٣ مادة"],"a":0,"why":"احتوى دستور ١٩٢١م على خمس مواد فقط."}</script></div>
+</div><div class="foot"><span class="num"></span></div></div></template>
 
 <template data-title="فيديو تعريفي"><div class="pg"><div class="band"><span class="chap">مدخل</span></div><div class="body">
   <h2 class="t">فيديو تعريفي: مفهوم السلطة التنفيذية</h2>
@@ -476,6 +544,80 @@ nav #sound{background:#24543f;color:#f6ecd2;box-shadow:0 3px 0 #0b2a1d;padding:9
   <div class="panel" id="exPanel"></div>
 </div><div class="foot"><span class="num">١٦</span></div></div></template>
 
+<template data-title="السلطة التشريعية ومجلس الأمة"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="legis" data-vt="السلطة التشريعية ومجلس الأمة">▶ المعلّمة تشرح</button><span class="chap">الفصل الثالث</span></div><div class="body">
+  <h2 class="t">السلطة التشريعية</h2>
+  <p>هي الجهة التي تصدر التشريعات المنظمة للحياة العامة، وتعبّر عن المشاركة الشعبية في الحكم.</p>
+  <div class="quote">«السلطة التشريعية يتولاها الأمير ومجلس الأمة وفقاً للدستور»<small>المادة ٥١ · الأمير عنصر مشترك بين السلطتين التنفيذية والتشريعية</small></div>
+  <h3>مجلس الأمة يتكوّن من</h3>
+  <div class="tabs w-tabs"><script type="application/json">[["الوزراء","أعضاء بحكم مناصبهم، ولا يزيدون عن <b>١٦ وزيراً</b> (ثلث الأعضاء المنتخبين). لهم حضور الجلسات والمناقشة والتصويت، لكن <b>لا يحق لهم</b>: التصويت على طرح الثقة بأحد الوزراء، ولا عضوية اللجان الداخلية للمجلس."],["الأعضاء المنتخبون","<b>٥٠ عضواً</b> يختارهم الشعب مباشرة بالانتخابات الحرة، وهم ممثلو الشعب. والنائب لا يمثل دائرته فقط، بل يمثل الشعب الكويتي بأكمله."]]</script></div>
+  <div class="w-mcq"><script type="application/json">{"q":"أيّ مما يلي لا يحق للوزير داخل مجلس الأمة؟","o":["حضور الجلسات","التصويت على مشروعات القوانين","التصويت على طرح الثقة بأحد الوزراء"],"a":2,"why":"لا يحق للوزير التصويت على طرح الثقة ولا عضوية اللجان الداخلية."}</script></div>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+<template data-title="الانتخابات: الناخب والمرشح"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="elections" data-vt="الانتخابات: الناخب والمرشح">▶ المعلّمة تشرح</button><span class="chap">الفصل الثالث</span></div><div class="body">
+  <h2 class="t">من يحق له أن ينتخب؟ ومن يترشّح؟</h2>
+  <div class="grid2">
+    <div class="panel"><b>شروط الناخب</b><p style="font-size:.82em;margin:.2em 0">كويتي الجنسية · ٢١ سنة ميلادية كاملة · مقيد في الجداول الانتخابية (التسجيل في فبراير) · لم يُحكم عليه في جناية أو جريمة مخلة بالشرف ما لم يُرد اعتباره · ليس عسكرياً في الجيش أو الشرطة · ليس تاجراً مُفلساً</p></div>
+    <div class="panel"><b>شروط المرشح</b><p style="font-size:.82em;margin:.2em 0">كويتي بصفة أصلية (المتجنس ينتخب ولا يترشح) · ٣٠ سنة ميلادية يوم الانتخاب · تتوافر فيه شروط الناخب · يجيد القراءة والكتابة بالعربية</p></div>
+  </div>
+  <h3>تحدّي اللجنة الانتخابية</h3>
+  <div class="w-classify"><script type="application/json">{"bins":[["both","ينتخب ويترشح"],["vote","ينتخب فقط"],["none","لا ينتخب"]],"items":[["مواطنة كويتية أصلية، ٣٥ سنة، مقيدة في الجداول","both"],["مواطن متجنس، ٤٠ سنة، مقيد في الجداول","vote"],["طالب كويتي عمره ١٩ سنة","none"],["ضابط في الشرطة على رأس عمله","none"],["كويتي أصلي، ٢٥ سنة، مقيد في الجداول","vote"]]}</script></div>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+<template data-title="الدوائر الانتخابية"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="districts" data-vt="الدوائر الانتخابية">▶ المعلّمة تشرح</button><span class="chap">الفصل الثالث</span></div><div class="body">
+  <h2 class="t">الدوائر الانتخابية</h2>
+  <p>يحددها مجلس الأمة بقانون، مع مراعاة <b>العدالة والمساواة</b> في توزيع الناخبين، و<b>التقارب الجغرافي</b> للمناطق.</p>
+  <p class="hint">اضغط على كل مرحلة لترى شكل الدوائر</p>
+  <div class="w-districts"><script type="application/json">[["١٩٦٣م",10,5,"عشر دوائر، لكل دائرة ٥ نواب."],["١٩٨١م",25,2,"خمس وعشرون دائرة، لكل دائرة نائبان."],["٢٠٠٦م",5,10,"خمس دوائر، لكل دائرة ١٠ نواب، وللناخب ٤ أصوات (طُبّق منذ انتخابات ٢٠٠٨م)."],["٢٠١٢م",5,10,"خمس دوائر، و<b>صوت واحد</b> لكل ناخب بعد مرسوم ضرورة عدّل قانون الانتخابات."]]</script></div>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+<template data-title="رحلة القانون"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="lawmaking" data-vt="رحلة القانون">▶ المعلّمة تشرح</button><span class="chap">الاختصاص التشريعي</span></div><div class="body">
+  <h2 class="t">رحلة القانون: من فكرة إلى «الكويت اليوم»</h2>
+  <div class="quote">«لا يصدر قانون إلا إذا أقره مجلس الأمة وصدّق عليه الأمير»<small>المادة ٧٩</small></div>
+  <div class="w-steps"><script type="application/json">["<b>الاقتراح</b>: «مشروع قانون» إذا قدمته الحكومة، أو «اقتراح بقانون» إذا قدمه أحد النواب.","<b>المناقشة والتصويت</b>: يناقش الأعضاء ويعدّلون، ثم يُقر بأغلبية الحاضرين (والوزراء يصوّتون). الجلسات علنية، ويجوز أن تكون سرية (المادة ٩٤).","<b>التصديق والاعتراض</b>: يُرفع للأمير، وله حق الاعتراض وإعادته للمجلس. فإن أقره المجلس بأغلبية <b>الثلثين</b> رُفع للأمير ولا يُعاد مرة أخرى.","<b>النشر</b>: في الجريدة الرسمية «الكويت اليوم»، ويُعمل به بعد شهر من نشره ما لم يحدد القانون مدة أخرى."]</script></div>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+<template data-title="الاختصاص المالي"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="finance" data-vt="الاختصاص المالي">▶ المعلّمة تشرح</button><span class="chap">الاختصاص المالي</span></div><div class="body">
+  <h2 class="t">الميزانية والضرائب</h2>
+  <div class="grid2">
+    <button class="flipcard" type="button"><div class="in"><div class="a">الميزانية العامة<small>تقدير</small></div><div class="b">تقدير إيرادات الدولة ومصروفاتها المقبلة لسنة، تقدّمها الحكومة لمجلس الأمة قبل نهاية السنة المالية بشهرين على الأقل</div></div></button>
+    <button class="flipcard" type="button"><div class="in"><div class="a">الحساب الختامي<small>فعلي</small></div><div class="b">الإيرادات والنفقات الفعلية خلال السنة، وليس الاحتمالات</div></div></button>
+  </div>
+  <p style="font-size:.86em"><b>مصادر التمويل</b>: بيع النفط وصندوق الاحتياطي العام، الضرائب، رسوم السلع والخدمات، أملاك الدولة، الاقتراض.</p>
+  <p style="font-size:.86em"><b>الضريبة</b>: فريضة مالية يؤديها الممول بلا مقابل. وهي <b>مباشرة</b> كضريبة الدخل، أو <b>غير مباشرة</b> كالضريبة الجمركية والقيمة المضافة.</p>
+  <div class="w-classify"><script type="application/json">{"bins":[["d","ضريبة مباشرة"],["i","ضريبة غير مباشرة"]],"items":[["ضريبة الدخل","d"],["الضريبة الجمركية","i"],["القيمة المضافة","i"],["اقتطاع من صافي الربح","d"]]}</script></div>
+  <p style="font-size:.78em;color:var(--muted)">مواد الضرائب في الدستور: ٢٤ (العدالة الاجتماعية أساس الضرائب) · ٤٨ (أداء الضرائب واجب) · ١٣٤ (لا ضريبة إلا بقانون)</p>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+<template data-title="السلطة القضائية"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="judiciary" data-vt="السلطة القضائية">▶ المعلّمة تشرح</button><span class="chap">السلطة القضائية</span></div><div class="body">
+  <h2 class="t">السلطة القضائية</h2>
+  <div class="quote">«شرف القضاء ونزاهة القضاة وعدلهم أساس الملك وضمان للحقوق والحريات»<small>المادة ١٦٢</small></div>
+  <div class="tabs w-tabs"><script type="application/json">[["استقلال القضاء","«لا سلطان لأي جهة على القاضي في قضائه» (المادة ١٦٣). يتابع <b>المجلس الأعلى للقضاء</b> شؤون القضاة وتعيينهم وترقيتهم، وللقضاة حصانة من التحقيق والقبض إلا في حالة الجرم المشهود."],["علنية الجلسات","«جلسات المحاكم علنية إلا في الأحوال الاستثنائية التي يبينها القانون» (المادة ١٦٥)، لتحقيق العدالة وإشاعة الطمأنينة. وتكون سرية في الموضوعات الأخلاقية أو أسرار الدولة."],["النيابة العامة","تشرف على الضبط القضائي، وتلاحق المتهمين وتنفذ الأحكام الجزائية. والإدارة العامة للتحقيقات تحرّك الدعوى في الجنح التي لا تزيد عقوبتها عن الحبس ثلاث سنوات."],["الفتوى والتشريع","تصوغ مشروعات القوانين واللوائح، وتبدي الرأي القانوني للحكومة، وتدافع عن مصالحها أمام المحاكم (المادة ١٧٠)."]]</script></div>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+<template data-title="درجات المحاكم"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="courts" data-vt="درجات المحاكم">▶ المعلّمة تشرح</button><span class="chap">السلطة القضائية</span></div><div class="body">
+  <h2 class="t">درجات المحاكم في الكويت</h2>
+  <p class="hint">اصعد السلّم: اضغط على كل درجة</p>
+  <div class="w-ladder"><script type="application/json">[["محكمة التمييز","أعلى محكمة في القضاء العادي، دوائر من ٥ مستشارين. تنظر الطعون على أحكام الاستئناف وتتأكد من تطبيق القانون، وتُسمى «حارس القانون الأول»."],["محكمة الاستئناف العليا","دوائر من ٣ مستشارين، تنظر الطعون على أحكام المحاكم الكلية."],["المحاكم الكلية","الدرجة الأولى: تنظر باقي القضايا، وتتكون عادة من ٣ قضاة."],["المحاكم الجزئية","الدرجة الأولى: تنظر القضايا البسيطة، وتتكون من قاضٍ واحد."]]</script></div>
+  <h3>المحاكم الخاصة</h3>
+  <p style="font-size:.84em">محكمة الوزراء (المادة ١٣٢) · المحكمة الدستورية · المحاكم العسكرية · المحاكم العرفية (عند إعلان الأحكام العرفية).</p>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+<template data-title="أدوات الرقابة البرلمانية"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="oversight" data-vt="أدوات الرقابة البرلمانية">▶ المعلّمة تشرح</button><span class="chap">العلاقة بين السلطات</span></div><div class="body">
+  <h2 class="t">الرقابة السياسية: أدوات مجلس الأمة</h2>
+  <div class="quote">«يقوم نظام الحكم على أساس فصل السلطات مع تعاونها»<small>المادة ٥٠</small></div>
+  <p class="hint">هذه الأدوات مرتبة من الأخف إلى الأقوى. اضغط على كل درجة</p>
+  <div class="w-ladder"><script type="application/json">[["طرح الثقة","حق لأعضاء المجلس المنتخبين فقط: طلب من ١٠ أعضاء بعد الاستجواب، والتصويت بعد أسبوعين، وإذا وافقت الأغلبية يُعد الوزير مستقيلاً. ولا يجوز طرح الثقة برئيس الوزراء."],["الاستجواب","المادة ١٠٠: مواجهة الوزير بأوجه الخلل في وزارته، يناقش بعد ٨ أيام من تقديمه، وللوزير طلب التأجيل أسبوعين."],["لجان التحقيق ولجنة العرائض","المادة ١١٤: لجان تحقيق من الأعضاء المنتخبين بطلب ٥ أعضاء. والمادة ١١٥: لجنة لبحث شكاوى المواطنين."],["طرح موضوع عام للمناقشة","المادة ١١٢: بطلب موقّع من ٥ أعضاء لاستيضاح سياسة الحكومة في قضية ما، مثل قضية التعليم."],["السؤال البرلماني","المادة ٩٩: سؤال مكتوب موقّع يوجّه لوزير واحد أو لرئيس الوزراء، بلا تجريح، وللسائل حق التعقيب مرة واحدة."]]</script></div>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+<template data-title="الرقابة القضائية"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="judreview" data-vt="الرقابة القضائية">▶ المعلّمة تشرح</button><span class="chap">العلاقة بين السلطات</span></div><div class="body">
+  <h2 class="t">الرقابة القضائية والمحكمة الدستورية</h2>
+  <p>تراقب السلطة القضائية أعمال السلطتين التشريعية والتنفيذية لضمان التزامهما بمبدأ المشروعية.</p>
+  <ol class="steps"><li class="show"><b class="n">١</b><span>يجب ألا تتعارض القوانين مع نصوص الدستور.</span></li><li class="show"><b class="n">٢</b><span>القانون المخالف يبقى سارياً حتى تحكم المحكمة الدستورية بعدم دستوريته.</span></li><li class="show"><b class="n">٣</b><span>اللوائح المخالفة للقانون أو الدستور يلغيها القضاء.</span></li></ol>
+  <div class="panel"><b>المحكمة الدستورية</b> أُنشئت عام <b>١٩٧٣م</b> من خمسة مستشارين كويتيين يختارهم المجلس الأعلى للقضاء، وحكمها ملزم للجميع. يرفع الدعوى أمامها مجلس الأمة أو مجلس الوزراء، أما الأفراد فعن طريق المحاكم العادية التي تحيل الدعوى إليها.</div>
+  <div class="w-mcq"><script type="application/json">{"q":"كيف يصل الفرد بطعنه إلى المحكمة الدستورية؟","o":["مباشرة بطلب منه","عن طريق المحاكم العادية التي تحيل الدعوى","عن طريق مجلس الوزراء فقط"],"a":1,"why":"الأفراد ليس لهم التقدم مباشرة، بل عن طريق المحاكم العادية."}</script></div>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+
 <template data-title="خريطة: السلطة التنفيذية"><div class="pg"><div class="band"><span class="chap">خرائط ذهنية</span></div><div class="body">
   <h2 class="t">خريطة ذهنية: السلطة التنفيذية</h2>
   <div style="display:flex;gap:.4em;align-items:center;flex-wrap:wrap"><p class="hint" style="margin:0">اضغط على أي فرع لتفتحه</p><button class="chipbtn mm-all" type="button">افتح الكل</button></div>
@@ -496,23 +638,36 @@ nav #sound{background:#24543f;color:#f6ecd2;box-shadow:0 3px 0 #0b2a1d;padding:9
   <div style="display:flex;gap:.4em;align-items:center;flex-wrap:wrap"><p class="hint" style="margin:0">اضغط على أي فرع لتفتحه</p><button class="chipbtn mm-all" type="button">افتح الكل</button></div>
   <div class="mm"><svg class="mm-svg" aria-hidden="true"></svg><div class="mm-root">اختصاصات السلطة التنفيذية</div><div class="mm-grid"><div class="mm-br" style="--c:#0b7a43"><button type="button" class="mm-h" aria-expanded="false">إدارية</button><ul class="mm-leaves"><li>اللوائح</li><li>تفصيلات تنفيذ القوانين</li><li>إنشاء القطاعات الحكومية</li><li>لوائح الأمن والصحة والبيئة</li></ul></div><div class="mm-br" style="--c:#c8102e"><button type="button" class="mm-h" aria-expanded="false">سياسية</button><ul class="mm-leaves"><li>محلي: حل مجلس الأمة وتأجيل جلساته</li><li>دولي: المعاهدات والاتفاقيات</li><li>دولي: السفارات والعلاقات</li></ul></div><div class="mm-br" style="--c:#1d3b72"><button type="button" class="mm-h" aria-expanded="false">قضائية</button><ul class="mm-leaves"><li>العفو عن العقوبة</li><li>تخفيض العقوبة بمرسوم أميري</li></ul></div><div class="mm-br" style="--c:#b5790f"><button type="button" class="mm-h" aria-expanded="false">غير عادية</button><ul class="mm-leaves"><li>مراسيم بقوانين</li><li>الحرب الدفاعية (م ٦٨)</li><li>الأحكام العرفية (١٩٦٧ · ١٩٩١)</li></ul></div></div></div>
 </div><div class="foot"><span class="num"></span></div></div></template>
+<template data-title="خريطة: السلطة التشريعية"><div class="pg"><div class="band"><span class="chap">خرائط ذهنية</span></div><div class="body">
+  <h2 class="t">خريطة ذهنية: السلطة التشريعية</h2>
+  <div style="display:flex;gap:.4em;align-items:center;flex-wrap:wrap"><p class="hint" style="margin:0">اضغط على أي فرع لتفتحه</p><button class="chipbtn mm-all" type="button">افتح الكل</button></div>
+  <div class="mm"><svg class="mm-svg" aria-hidden="true"></svg><div class="mm-root">السلطة التشريعية</div><div class="mm-grid"><div class="mm-br" style="--c:#0b7a43"><button type="button" class="mm-h" aria-expanded="false">عناصرها (م ٥١)</button><ul class="mm-leaves"><li>الأمير</li><li>مجلس الأمة: ٥٠ منتخباً</li><li>الوزراء أعضاء بحكم مناصبهم</li></ul></div><div class="mm-br" style="--c:#c8102e"><button type="button" class="mm-h" aria-expanded="false">الانتخابات</button><ul class="mm-leaves"><li>الناخب: ٢١ سنة، كويتي، مقيد</li><li>المرشح: ٣٠ سنة، كويتي أصلي</li><li>الدوائر: ١٠ ← ٢٥ ← ٥</li><li>صوت واحد منذ ٢٠١٢م</li></ul></div><div class="mm-br" style="--c:#1d3b72"><button type="button" class="mm-h" aria-expanded="false">رحلة القانون (م ٧٩)</button><ul class="mm-leaves"><li>الاقتراح</li><li>المناقشة والتصويت</li><li>التصديق والاعتراض (الثلثان)</li><li>النشر في «الكويت اليوم»</li></ul></div><div class="mm-br" style="--c:#b5790f"><button type="button" class="mm-h" aria-expanded="false">اختصاصات أخرى</button><ul class="mm-leaves"><li>رقابي: مراقبة الحكومة</li><li>مالي: الميزانية والحساب الختامي</li><li>لا ضريبة إلا بقانون (م ١٣٤)</li></ul></div></div></div>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
+<template data-title="خريطة: القضاء والرقابة"><div class="pg"><div class="band"><span class="chap">خرائط ذهنية</span></div><div class="body">
+  <h2 class="t">خريطة ذهنية: القضاء والرقابة</h2>
+  <div style="display:flex;gap:.4em;align-items:center;flex-wrap:wrap"><p class="hint" style="margin:0">اضغط على أي فرع لتفتحه</p><button class="chipbtn mm-all" type="button">افتح الكل</button></div>
+  <div class="mm"><svg class="mm-svg" aria-hidden="true"></svg><div class="mm-root">القضاء والعلاقة بين السلطات</div><div class="mm-grid"><div class="mm-br" style="--c:#0b7a43"><button type="button" class="mm-h" aria-expanded="false">مبادئ القضاء</button><ul class="mm-leaves"><li>الاستقلال (م ١٦٣)</li><li>علنية الجلسات (م ١٦٥)</li><li>المجلس الأعلى للقضاء</li></ul></div><div class="mm-br" style="--c:#c8102e"><button type="button" class="mm-h" aria-expanded="false">المحاكم</button><ul class="mm-leaves"><li>الجزئية والكلية</li><li>الاستئناف العليا</li><li>التمييز (أعلى محكمة)</li><li>خاصة: الوزراء، الدستورية، العسكرية، العرفية</li></ul></div><div class="mm-br" style="--c:#1d3b72"><button type="button" class="mm-h" aria-expanded="false">الرقابة السياسية</button><ul class="mm-leaves"><li>السؤال البرلماني (م ٩٩)</li><li>موضوع عام (م ١١٢)</li><li>لجان التحقيق والعرائض</li><li>الاستجواب (م ١٠٠)</li><li>طرح الثقة</li></ul></div><div class="mm-br" style="--c:#b5790f"><button type="button" class="mm-h" aria-expanded="false">الرقابة القضائية</button><ul class="mm-leaves"><li>المحكمة الدستورية ١٩٧٣م</li><li>٥ مستشارين</li><li>حكمها ملزم للجميع</li></ul></div></div></div>
+</div><div class="foot"><span class="num"></span></div></div></template>
+
 <template data-title="اختبر نفسك"><div class="pg"><div class="band"><span class="chap">الأنشطة والتقويم</span></div><div class="body">
   <h2 class="t">اختبر نفسك</h2>
   <div class="qcard" id="quiz"></div>
 </div><div class="foot"><span class="num">١٧</span></div></div></template>
 
 <template data-title="الخلاصة"><div class="pg"><div class="band"><span class="chap">الخلاصة</span></div><div class="body">
-  <h2 class="t">خلاصة الوحدة</h2>
+  <h2 class="t">خلاصة الفصل الدراسي</h2>
   <div id="result"></div>
-  <ol class="steps" style="font-size:.92em">
-    <li class="show"><b class="n">١</b><span>السلطة التنفيذية تنفّذ القوانين وتقدّم الخدمات.</span></li>
-    <li class="show"><b class="n">٢</b><span>يتولاها الأمير ومجلس الوزراء والوزراء (م ٥٢).</span></li>
-    <li class="show"><b class="n">٣</b><span>عدد الوزراء لا يتجاوز ثلث أعضاء مجلس الأمة المنتخبين.</span></li>
-    <li class="show"><b class="n">٤</b><span>لها اختصاصات إدارية وسياسية وقضائية في الظروف العادية.</span></li>
-    <li class="show"><b class="n">٥</b><span>وفي الظروف غير العادية: مراسيم بقوانين، والحرب الدفاعية، والأحكام العرفية.</span></li>
+  <ol class="steps" style="font-size:.9em">
+    <li class="show"><b class="n">١</b><span>الشورى والديمقراطية أساس المشاركة في الحكم، والديمقراطية: مباشرة وغير مباشرة ونيابية.</span></li>
+    <li class="show"><b class="n">٢</b><span>الدستور القانون الأعلى، وعرفت الكويت أربعة دساتير: ١٩٢١ و١٩٣٨ و١٩٦١ و١٩٦٢م.</span></li>
+    <li class="show"><b class="n">٣</b><span>السلطة التنفيذية: الأمير ومجلس الوزراء والوزراء (م ٥٢).</span></li>
+    <li class="show"><b class="n">٤</b><span>السلطة التشريعية: الأمير ومجلس الأمة (م ٥١)، وتسنّ القوانين وتراقب الحكومة.</span></li>
+    <li class="show"><b class="n">٥</b><span>السلطة القضائية مستقلة، ومحكمة التمييز أعلى محاكم القضاء العادي.</span></li>
+    <li class="show"><b class="n">٦</b><span>العلاقة بين السلطات: فصل مع تعاون (م ٥٠) ورقابة سياسية وقضائية.</span></li>
   </ol>
   <button class="primary" data-go="toc" type="button">ارجع إلى المحتوى</button>
-</div><div class="foot"><span class="num">١٨</span></div></div></template>
+</div><div class="foot"><span class="num"></span></div></div></template>
 
 <template data-title="الغلاف الخلفي"><div class="pg cover"><img src="assets/back.jpg" alt="الغلاف الخلفي للكتاب"></div></template>
 </div>
@@ -635,7 +790,7 @@ function initPages(){
   book.querySelectorAll('[data-reveal]').forEach(b=>b.onclick=()=>{ Q(b.dataset.reveal).hidden=false; b.hidden=true; });
   // flipcards
   book.querySelectorAll('.flipcard').forEach(c=>c.onclick=()=>c.classList.toggle('on'));
-  storyPages(); mindmaps(); flagPage(); timeline(); works(); org(); emirSteps(); majlis(); seats(); ringPage(); candidates(); cabinet(); sorter(); exceptional(); quiz();
+  widgets(); storyPages(); mindmaps(); flagPage(); timeline(); works(); org(); emirSteps(); majlis(); seats(); ringPage(); candidates(); cabinet(); sorter(); exceptional(); quiz();
 }
 
 /* lesson video modal */
@@ -700,6 +855,43 @@ function storyPages(){
   // flip-all reward per page
   book.querySelectorAll('[data-page]').forEach(pg=>{ const cards=[...pg.querySelectorAll('.flipcard')]; if(cards.length<3) return; const p=pg.dataset.page;
     cards.forEach(c=>c.addEventListener('click',()=>{ if(cards.every(x=>x.classList.contains('on'))) award('flip'+p,1,'قلبت كل البطاقات'); })); });
+}
+
+/* ===== generic page widgets (data in <script type="application/json"> inside each widget) ===== */
+function wdata(el){ try{ return JSON.parse(el.querySelector('script[type="application/json"]').textContent); }catch(e){ return null; } }
+function widgets(){
+  book.querySelectorAll('.w-mcq').forEach((el,ix)=>{ const d=wdata(el); if(!d) return; const p=pageOf(el);
+    el.className='mcq'; el.innerHTML=`<b>سؤال سريع: ${d.q}</b><div class="opts">${d.o.map((o,j)=>`<button type="button" data-j="${j}">${o}</button>`).join('')}</div><div class="why" hidden></div>`;
+    el.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{ const j=+b.dataset.j; el.querySelectorAll('.opts button').forEach((x,xi)=>{ x.disabled=true; if(xi===d.a) x.classList.add('right'); });
+      if(j!==d.a) b.classList.add('wrong'); else award('mcq'+p,1,'إجابة صحيحة'); const w=el.querySelector('.why'); w.hidden=false; w.textContent=d.why; }); });
+  book.querySelectorAll('.w-tabs').forEach(el=>{ const d=wdata(el); if(!d) return; const panel=document.createElement('div'); panel.className='panel wtabs-panel';
+    el.classList.add('tabs'); el.innerHTML=d.map((t,i)=>`<button class="chipbtn" type="button" aria-pressed="${i===0}">${t[0]}</button>`).join(''); el.after(panel);
+    const bs=[...el.children]; const sel=i=>{ bs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j)); panel.innerHTML=d[i][1]; panel.style.animation='none'; void panel.offsetWidth; panel.style.animation=''; };
+    bs.forEach((b,i)=>b.onclick=()=>sel(i)); sel(0); });
+  book.querySelectorAll('.w-classify').forEach(el=>{ const d=wdata(el); if(!d) return; const p=pageOf(el); let sel=null, done=0;
+    const order=d.items.map((x,i)=>i).sort(()=>Math.random()-.5);
+    el.innerHTML=`<div class="items">${order.map(i=>`<button type="button" data-i="${i}">${d.items[i][0]}</button>`).join('')}</div><div class="bins" style="grid-template-columns:repeat(${Math.min(d.bins.length,4)},1fr)">${d.bins.map(b=>`<button class="bin" type="button" data-b="${b[0]}" style="min-height:4.5em"><h4>${b[1]}</h4></button>`).join('')}</div><div class="toast" aria-live="polite"></div>`;
+    const toast=el.querySelector('.toast');
+    el.querySelectorAll('.items button').forEach(b=>b.onclick=()=>{ el.querySelectorAll('.items button').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); sel=b; });
+    el.querySelectorAll('.bin').forEach(bin=>bin.onclick=()=>{ if(!sel){ toast.textContent='اختر بطاقة أولاً.'; return; } const it=d.items[sel.dataset.i];
+      if(it[1]===bin.dataset.b){ const g=document.createElement('div'); g.className='got'; g.textContent=it[0]; bin.appendChild(g); sel.classList.add('ok'); sel=null; done++;
+        toast.style.color='#075a31'; toast.textContent= done===d.items.length?'ممتاز! صنّفت الكل بشكل صحيح.':'صحيح!'; if(done===d.items.length) award('cls'+p,2,'أنهيت التصنيف'); }
+      else { bin.classList.remove('bad'); void bin.offsetWidth; bin.classList.add('bad'); toast.style.color='#c8102e'; toast.textContent='حاول مرة أخرى.'; } }); });
+  book.querySelectorAll('.w-pyramid').forEach(el=>{ const d=wdata(el); if(!d) return; el.innerHTML=`<div class="pyr">${d.map((x,i)=>`<button type="button">${x[0]}</button>`).join('')}</div><div class="panel">اضغط على طبقة لتعرف معناها.</div>`;
+    const bs=[...el.querySelectorAll('.pyr button')], panel=el.querySelector('.panel'); bs.forEach((b,i)=>b.onclick=()=>{ bs.forEach(x=>x.setAttribute('aria-pressed',x===b)); panel.innerHTML=`<b>${d[i][0]}</b>: ${d[i][1]}`; }); });
+  book.querySelectorAll('.w-districts').forEach(el=>{ const d=wdata(el); if(!d) return; const cols=['#0b7a43','#c8102e','#1d3b72','#b5790f','#6b4a1a'];
+    el.innerHTML=`<div class="tabs">${d.map((x,i)=>`<button class="chipbtn" type="button">${x[0]}</button>`).join('')}</div><div class="dist"></div><div class="panel"></div>`;
+    const bs=[...el.querySelectorAll('.tabs button')], g=el.querySelector('.dist'), panel=el.querySelector('.panel');
+    const sel=i=>{ const [y,n,seats,txt]=d[i]; bs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j)); const c=Math.ceil(Math.sqrt(n*2)); g.style.gridTemplateColumns=`repeat(${c},1fr)`;
+      g.innerHTML=Array.from({length:n},(_,k)=>`<i style="background:${cols[k%5]};animation-delay:${k*25}ms">${AR(seats)}</i>`).join(''); panel.innerHTML=`<b>${y}</b>: ${txt}<br><small>كل مربع دائرة، والرقم داخله عدد نوابها · المجموع ٥٠ نائباً</small>`; };
+    bs.forEach((b,i)=>b.onclick=()=>sel(i)); sel(0); });
+  book.querySelectorAll('.w-steps').forEach(el=>{ const d=wdata(el); if(!d) return; const p=pageOf(el);
+    el.innerHTML=`<ol class="steps">${d.map((x,i)=>`<li><b class="n">${AR(i+1)}</b><span>${x}</span></li>`).join('')}</ol><button class="chipbtn" type="button">الخطوة التالية</button>`;
+    const lis=[...el.querySelectorAll('li')], b=el.querySelector('button'); let i=0;
+    b.onclick=()=>{ if(i<lis.length){ lis[i++].classList.add('show'); if(i===lis.length){ b.textContent='أعد الرحلة'; award('steps'+p,1,'أكملت الخطوات'); } } else { lis.forEach(l=>l.classList.remove('show')); i=0; b.textContent='الخطوة التالية'; } }; });
+  book.querySelectorAll('.w-ladder').forEach(el=>{ const d=wdata(el); if(!d) return; const cols=['#c8102e','#b5790f','#1d3b72','#0b7a43','#3a6b4f'];
+    el.innerHTML=`<div class="ladder">${d.map((x,i)=>`<button type="button" style="background:${cols[i%5]};margin-inline:${i*4}%"><b>${x[0]}</b><span>${d.length-i}</span></button>`).join('')}</div><div class="panel">اضغط على أي درجة.</div>`;
+    const bs=[...el.querySelectorAll('.ladder button')], panel=el.querySelector('.panel'); bs.forEach((b,i)=>b.onclick=()=>{ bs.forEach(x=>x.setAttribute('aria-pressed',x===b)); panel.innerHTML=`<b>${d[i][0]}</b>: ${d[i][1]}`; }); });
 }
 /* flag */
 const FLAG={g:'<b>الأخضر</b>: «خضرٌ مرابعنا» — يرمز إلى الأرض الخضراء والخير والنماء.',w:'<b>الأبيض</b>: «بيضٌ صنائعنا» — يرمز إلى نقاء الأعمال وصفاء النفوس.',r:'<b>الأحمر</b>: «حمرٌ مواضينا» — يرمز إلى السيوف ودماء التضحية من أجل الوطن.',b:'<b>الأسود</b>: «سودٌ وقائعنا» — يرمز إلى المعارك والقوة في الدفاع عن الوطن.'};
@@ -848,6 +1040,16 @@ function exceptional(){ const p=Q('exPanel'); if(!p) return; const set=i=>{ p.in
   book.querySelectorAll('#exTabs button').forEach(b=>b.onclick=()=>{ book.querySelectorAll('#exTabs button').forEach(x=>x.setAttribute('aria-pressed',x===b)); set(+b.dataset.t); }); set(0); }
 /* quiz */
 const QZ=[
+ ['كلمة «ديمقراطية» يونانية، ومعنى «ديموس»:',['السيادة','الشعب','القانون','الحكم'],1,'ديموس تعني الشعب، وكراتوس تعني السيادة.'],
+ ['في أعلى الهرم التشريعي يأتي:',['القانون','اللائحة','الدستور','المرسوم'],2,'الدستور القانون الأعلى، ثم القانون، ثم اللائحة.'],
+ ['الدستور البريطاني مثال على الدساتير:',['المكتوبة','العرفية','المؤقتة','المطوّلة'],1,'لا توجد له وثيقة مكتوبة، بل عادات وتقاليد متفق عليها.'],
+ ['دستور الكويت عام ١٩٦١م كان دستوراً:',['دائماً','مؤقتاً لمدة عام','عرفياً','مطوّلاً'],1,'أصدره الشيخ عبدالله السالم لمدة عام حتى إعداد الدستور الدائم.'],
+ ['يُشترط في الناخب الكويتي ألا يقل عمره عن:',['١٨ سنة','٢١ سنة','٢٥ سنة','٣٠ سنة'],1,'٢١ سنة ميلادية كاملة، أما المرشح فـ٣٠ سنة.'],
+ ['منذ عام ٢٠١٢م أصبح لكل ناخب:',['أربعة أصوات','صوتان','صوت واحد','عشرة أصوات'],2,'بعد مرسوم ضرورة عدّل قانون الانتخابات.'],
+ ['إذا اعترض الأمير على قانون، يُرفع مرة ثانية إذا أقره المجلس بأغلبية:',['النصف','الثلثين','الثلث','الإجماع'],1,'أغلبية ثلثي الأعضاء، ولا يُعاد للمجلس مرة أخرى.'],
+ ['أعلى محكمة في القضاء العادي في الكويت:',['محكمة الاستئناف العليا','المحكمة الكلية','محكمة التمييز','المحكمة الجزئية'],2,'محكمة التمييز «حارس القانون الأول».'],
+ ['من أدوات الرقابة السياسية التي يوجهها عضو مجلس الأمة للوزير وقد تنتهي بطرح الثقة:',['السؤال البرلماني','الاستجواب','اللائحة','العفو'],1,'الاستجواب درجة أعلى من السؤال وقد ينتهي بطلب طرح الثقة.'],
+ ['أُنشئت المحكمة الدستورية في الكويت عام:',['١٩٦٢م','١٩٧٣م','١٩٨١م','١٩٩١م'],1,'عام ١٩٧٣م من خمسة مستشارين كويتيين.'],
  ['السلطة التنفيذية هي الجهة التي:',['تصدر القوانين','تنفّذ ما يصدر عن السلطة التشريعية من قوانين','تفصل في المنازعات بين الأفراد','تنتخب أعضاء مجلس الأمة'],1,'هذا هو تعريف السلطة التنفيذية في الكتاب.'],
  ['وفق المادة (٥٢) يتولى السلطة التنفيذية:',['الأمير ومجلس الأمة','مجلس الأمة والمحاكم','الأمير ومجلس الوزراء والوزراء','رئيس الوزراء وحده'],2,'«السلطة التنفيذية يتولاها الأمير ومجلس الوزراء والوزراء».'],
  ['المادة التي تنص على أن «الأمير رئيس الدولة، وذاته مصونة لا تمس» هي:',['المادة ٤','المادة ٥٤','المادة ١٢٣','المادة ٦٨'],1,'المادة ٥٤، ويعني ذلك عدم جواز مساءلته عن أعماله.'],
@@ -875,6 +1077,7 @@ function quiz(){ const box=Q('quiz'); if(!box) return; let i=0, score=0;
 
 build();
 window.__on3D=()=>{ flagPage(); majlis(); updateUI(); };
+window.__goPage=p=>setK(mode==="spread" ? (p%2? (p+1)/2 : p/2) : p, true);
 })();
 </script>
 <script>
