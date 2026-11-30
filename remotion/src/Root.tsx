@@ -10,6 +10,7 @@ import {FPS as C46_FPS, HEIGHT as C46_H, totalFrames as c46Frames, WIDTH as C46_
 import {Recommendations46} from './conference46/Recommendations';
 import {FPS as C46B_FPS, HEIGHT as C46B_H, Recommendations46V2, totalFrames as c46bFrames, WIDTH as C46B_W} from './conference46/v2/Recommendations2';
 
+import {RecapCover} from './recap/Cover';
 import {EventRecap, FPS as ER_FPS, HEIGHT as ER_H, totalFrames as erFrames, WIDTH as ER_W} from './recap/EventRecap';
 import {FPS as PR_FPS, HEIGHT as PR_H, PRTeam, totalFrames as prFrames, WIDTH as PR_W} from './pr/PRTeam';
 
@@ -17,6 +18,7 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       {/* ريل تغطية فعالية — قصات على الإيقاع + عنوان في الخاتمة */}
+      <Composition id="RecapCover" component={RecapCover} durationInFrames={1} fps={30} width={1080} height={1920} />
       <Composition id="EventRecap" component={EventRecap} durationInFrames={erFrames()} fps={ER_FPS} width={ER_W} height={ER_H} />
       {/* فريق العلاقات العامة — فاطمة الهاشمية، نسخة رسمية */}
       <Composition id="PRTeam" component={PRTeam} durationInFrames={prFrames()} fps={PR_FPS} width={PR_W} height={PR_H} />
