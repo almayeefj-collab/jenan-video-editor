@@ -33,8 +33,8 @@ const run=(cmd,args)=>new Promise((ok,bad)=>{const p=spawn(cmd,args,{stdio:['ign
     ff.stdin.end(); await new Promise(r=>ff.on('close',r)); await p.close();
     // optional lip-synced presenter overlay on the teacher panel (x=840..1240 → left 40 in RTL layout? panel is at left:40px)
     const pres=path.join(HERE,'presenter',`${key}.mp4`); const final=path.join(out,`${key}.mp4`);
-    if(fs.existsSync(pres)) await run('ffmpeg',['-y','-loglevel','error','-i',silent,'-i',pres,'-i',path.join(tmp,'audio.m4a'),'-filter_complex',`[1:v]scale=388:508:force_original_aspect_ratio=increase,crop=388:508,setpts=PTS-STARTPTS+${INTRO}/TB[p];[0:v][p]overlay=46:102:eof_action=pass[v]`,'-map','[v]','-map','2:a','-c:v','libx264','-crf','26','-preset','slow','-pix_fmt','yuv420p','-movflags','+faststart','-c:a','copy','-shortest',final]);
-    else await run('ffmpeg',['-y','-loglevel','error','-i',silent,'-i',path.join(tmp,'audio.m4a'),'-map','0:v','-map','1:a','-c:v','libx264','-crf','26','-preset','slow','-pix_fmt','yuv420p','-movflags','+faststart','-c:a','copy','-shortest',final]);
+    if(fs.existsSync(pres)) await run('ffmpeg',['-y','-loglevel','error','-i',silent,'-i',pres,'-i',path.join(tmp,'audio.m4a'),'-filter_complex',`[1:v]scale=388:508:force_original_aspect_ratio=increase,crop=388:508,setpts=PTS-STARTPTS+${INTRO}/TB[p];[0:v][p]overlay=46:102:eof_action=pass[v]`,'-map','[v]','-map','2:a','-c:v','libx264','-crf',total>100?'30':'26','-preset','slow','-pix_fmt','yuv420p','-movflags','+faststart','-c:a','copy','-shortest',final]);
+    else await run('ffmpeg',['-y','-loglevel','error','-i',silent,'-i',path.join(tmp,'audio.m4a'),'-map','0:v','-map','1:a','-c:v','libx264','-crf',total>100?'30':'26','-preset','slow','-pix_fmt','yuv420p','-movflags','+faststart','-c:a','copy','-shortest',final]);
     fs.rmSync(tmp,{recursive:true,force:true});
     console.log('done',key,total.toFixed(1)+'s', (fs.statSync(final).size/1e6).toFixed(1)+'MB');
   }}));
