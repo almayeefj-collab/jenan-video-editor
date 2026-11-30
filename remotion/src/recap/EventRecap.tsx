@@ -6,7 +6,7 @@
 import {Fragment} from 'react';
 import {AbsoluteFill, Audio, Easing, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {fontFamily} from '../reel/font';
-import {BPM, MUSIC, MUSIC_OFFSET, SHOTS, TITLE_LINES, TITLE_FLAG} from './config';
+import {type Zoom, BPM, MUSIC, MUSIC_OFFSET, SHOTS, TITLE_LINES, TITLE_FLAG} from './config';
 
 export const FPS = 30;
 export const WIDTH = 1080;
@@ -36,10 +36,25 @@ const ease = Easing.bezier(0.33, 0, 0.2, 1);
 // تصحيح لون خفيف قريب من الريل الأصلي: تباين وتشبع طبيعي
 const LOOK = 'contrast(1.06) saturate(1.08)';
 
-const Clip: React.FC<{src: string; from: number; frames: number; flash?: boolean; dim?: number; rate?: number}> = ({src, from, frames, flash, dim = 0, rate = 1}) => {
+// زوم سلس: in يدخل، out يطلع، inout يدخل وبعدين يطلع
+const ZOOM = 0.14;
+const smooth = Easing.bezier(0.45, 0, 0.55, 1);
+const zoomAt = (mode: Zoom, t: number) => {
+  switch (mode) {
+    case 'in':
+      return 1 + ZOOM * smooth(t);
+    case 'out':
+      return 1 + ZOOM * (1 - smooth(t));
+    case 'inout':
+      return 1 + ZOOM * (t < 0.5 ? smooth(t * 2) : 1 - smooth((t - 0.5) * 2));
+    default:
+      return 1;
+  }
+};
+
+const Clip: React.FC<{src: string; from: number; frames: number; flash?: boolean; dim?: number; rate?: number; zoom?: Zoom}> = ({src, from, frames, flash, dim = 0, rate = 1, zoom = 'none'}) => {
   const frame = useCurrentFrame();
-  // دفعة زوم بسيطة جداً تعطي حياة للقطة الثابتة
-  const scale = interpolate(frame, [0, frames], [1.0, 1.035]);
+  const scale = zoomAt(zoom, Math.min(1, frame / Math.max(1, frames - 1)));
   return (
     <AbsoluteFill style={{background: 'black'}}>
       <OffthreadVideo
@@ -94,7 +109,7 @@ export const EventRecap: React.FC = () => {
       {timeline().map(({shot, start, frames}, i) => (
         <Fragment key={i}>
           <Sequence from={start} durationInFrames={shot.outro ? frames + TAIL : frames}>
-            <Clip src={shot.src} from={shot.from ?? 0} frames={frames} flash={shot.flash} dim={shot.outro ? 0.4 : 0} rate={shot.rate} />
+            <Clip src={shot.src} from={shot.from ?? 0} frames={frames} flash={shot.flash} dim={shot.outro ? 0.4 : 0} rate={shot.rate} zoom={shot.zoom} />
             {shot.outro && <Title />}
           </Sequence>
         </Fragment>
