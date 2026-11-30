@@ -37,7 +37,7 @@ const ease = Easing.bezier(0.33, 0, 0.2, 1);
 const LOOK = 'contrast(1.06) saturate(1.08)';
 
 // زوم سلس: in يدخل، out يطلع، inout يدخل وبعدين يطلع
-const ZOOM = 0.14;
+const ZOOM = 0.07; // زوم خفيف
 const smooth = Easing.bezier(0.45, 0, 0.55, 1);
 const zoomAt = (mode: Zoom, t: number) => {
   switch (mode) {
