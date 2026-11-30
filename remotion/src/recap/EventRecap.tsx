@@ -36,7 +36,7 @@ const ease = Easing.bezier(0.33, 0, 0.2, 1);
 // تصحيح لون خفيف قريب من الريل الأصلي: تباين وتشبع طبيعي
 const LOOK = 'contrast(1.06) saturate(1.08)';
 
-const Clip: React.FC<{src: string; from: number; frames: number; flash?: boolean; dim?: number}> = ({src, from, frames, flash, dim = 0}) => {
+const Clip: React.FC<{src: string; from: number; frames: number; flash?: boolean; dim?: number; rate?: number}> = ({src, from, frames, flash, dim = 0, rate = 1}) => {
   const frame = useCurrentFrame();
   // دفعة زوم بسيطة جداً تعطي حياة للقطة الثابتة
   const scale = interpolate(frame, [0, frames], [1.0, 1.035]);
@@ -45,10 +45,12 @@ const Clip: React.FC<{src: string; from: number; frames: number; flash?: boolean
       <OffthreadVideo
         src={staticFile(DIR + src)}
         trimBefore={Math.round(from * FPS)}
+        playbackRate={rate}
         muted
         style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${scale})`, filter: LOOK}}
       />
-      {dim > 0 && <AbsoluteFill style={{background: `rgba(0,0,0,${dim})`}} />}
+      {dim > 0 && <AbsoluteFill style={{backdropFilter: 'blur(14px)', WebkitMaskImage: 'linear-gradient(180deg, black 0%, black 30%, transparent 45%)', maskImage: 'linear-gradient(180deg, black 0%, black 30%, transparent 45%)'}} />}
+      {dim > 0 && <AbsoluteFill style={{background: `linear-gradient(180deg, rgba(0,0,0,${dim + 0.35}) 0%, rgba(0,0,0,${dim + 0.2}) 30%, rgba(0,0,0,${dim}) 55%)`}} />}
       {flash && frame < FLASH && <AbsoluteFill style={{background: 'black'}} />}
     </AbsoluteFill>
   );
@@ -92,7 +94,7 @@ export const EventRecap: React.FC = () => {
       {timeline().map(({shot, start, frames}, i) => (
         <Fragment key={i}>
           <Sequence from={start} durationInFrames={shot.outro ? frames + TAIL : frames}>
-            <Clip src={shot.src} from={shot.from ?? 0} frames={frames} flash={shot.flash} dim={shot.outro ? 0.35 : 0} />
+            <Clip src={shot.src} from={shot.from ?? 0} frames={frames} flash={shot.flash} dim={shot.outro ? 0.4 : 0} rate={shot.rate} />
             {shot.outro && <Title />}
           </Sequence>
         </Fragment>
