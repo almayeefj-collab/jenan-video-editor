@@ -44,12 +44,11 @@ const SHOTS: Shot[] = [
   // ٣) أ. كوثر
   {kind: 'video', src: 'IMG_2248.mp4', dur: 3.3, vol: 0.5, name: 'أ. كوثر'},
   {kind: 'video', src: 'IMG_2239.mp4', dur: 1.73, vol: 0.5},
-  {kind: 'video', src: 'IMG_2257.mp4', dur: 2.77, vol: 0.5},
   {kind: 'video', src: 'IMG_2293.mp4', dur: 2.83, vol: 0.5},
   // ٤) أ. سحر لطفي
   {kind: 'video', src: 'IMG_2242.mp4', dur: 0.87, vol: 0.5},
   {kind: 'video', src: 'IMG_2292.mp4', dur: 4.85, vol: 0.5, name: 'أ. سحر لطفي'},
-  {kind: 'video', src: 'IMG_2291.mp4', from: 0.6, dur: 4.6, vol: 0.5},
+  {kind: 'video', src: 'IMG_2291.mp4', dur: 6.1, vol: 0.5},
   // ٥) أ. دلال زيدان (العباية): من أول ما تبين زين وهي تمشي، ثم حضنها عند الطاولة
   {kind: 'video', src: 'IMG_3847.mp4', from: 1.0, dur: 3.5, vol: 0.5, name: 'أ. دلال زيدان'},
   {kind: 'video', src: 'IMG_3847.mp4', from: 8.9, dur: 2.55, vol: 0.5},
@@ -57,12 +56,16 @@ const SHOTS: Shot[] = [
   {kind: 'video', src: 'IMG_2238.mp4', from: 0, dur: 4.6, vol: 1},
   {kind: 'video', src: 'IMG_2225.mp4', dur: 2.98, vo: VO2},
   {kind: 'video', src: 'IMG_2243.mp4', dur: 3.22},
+  {kind: 'video', src: 'IMG_2245.mp4', dur: 1.6},
+  {kind: 'video', src: 'IMG_2226.mp4', dur: 2.16},
   {kind: 'video', src: 'IMG_2229.mp4', dur: 2.58},
   {kind: 'video', src: 'IMG_2249.mp4', dur: 2.86},
-  {kind: 'video', src: 'IMG_2251.mp4', dur: 3.34},
-  {kind: 'video', src: 'IMG_2230.mp4', dur: 1.85},
-  {kind: 'video', src: 'IMG_2241.mp4', dur: 2.04},
-  {kind: 'final', dur: 5.4},
+  {kind: 'video', src: 'IMG_2251.mp4', dur: 3.34, vol: 0.3},
+  {kind: 'video', src: 'IMG_2230.mp4', dur: 1.85, vol: 0.3},
+  // النهاية: دموع الوداع
+  {kind: 'video', src: 'IMG_2241.mp4', dur: 2.04, vol: 0.4},
+  {kind: 'video', src: 'IMG_2257.mp4', dur: 2.77, vol: 0.5},
+  {kind: 'final', dur: 6.5},
 ];
 
 const shotFrames = (s: Shot) => Math.round(s.dur * FPS);
@@ -171,7 +174,7 @@ const VideoShot: React.FC<{shot: Extract<Shot, {kind: 'video'}>; frames: number}
 
 const Final: React.FC<{frames: number}> = ({frames}) => {
   const frame = useCurrentFrame();
-  const black = interpolate(frame, [frames - 22, frames], [0, 1], clamp);
+  const black = interpolate(frame, [frames - 45, frames], [0, 1], {...clamp, easing: Easing.inOut(Easing.sin)});
   const zoom = interpolate(frame, [0, frames], [1.15, 1.25]);
   return (
     <AbsoluteFill style={{background: INK}}>
@@ -197,7 +200,7 @@ export const TeachersMark: React.FC = () => {
   const total = totalFrames();
   const speech = speechRanges();
   const musicVol = (f: number) => {
-    const edge = interpolate(f, [0, 20, total - 30, total], [0, 1, 1, 0], {...clamp, easing: Easing.inOut(Easing.sin)});
+    const edge = interpolate(f, [0, 20, total - 75, total], [0, 1, 1, 0], {...clamp, easing: Easing.inOut(Easing.sin)});
     // تخفيض ناعم تحت كلام المذيعة
     const duck = Math.max(0, ...speech.map(([a, b]) => Math.min(interpolate(f, [a - 12, a + 6], [0, 1], clamp), interpolate(f, [b - 6, b + 15], [1, 0], clamp))));
     return edge * (0.85 - 0.62 * duck);
