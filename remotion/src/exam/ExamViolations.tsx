@@ -37,13 +37,48 @@ type Seg =
   | {kind: 'clip'; id: string; from: number; dur: number; framing: 'center' | 'side'; subs: Sub[]; pens?: Pen[]}
   | {kind: 'final'; id: string; dur: number};
 
-import {SEGS} from './violationsData';
-export type {Seg, Sub, Pen};
+// المقاطع الثلاثة متتالية في المصدر (3.02 → 11.02 → 28.62 → 38.1) وبينها قطع مباشر عشان الكلام يبقى متصل
+const SEGS: Seg[] = [
+  {kind: 'title', id: 'title', dur: 3.3},
+  {kind: 'clip', id: 'yard', from: 3.02, dur: 8.0, framing: 'center', subs: [
+    [0.0, 1.45, 'السلام عليكم يا بنات'],
+    [1.45, 3.4, 'اليوم بكلّمكم عن شيء'],
+    [3.4, 5.95, 'ممكن يغيّر سنة دراسية كاملة', 'كاملة'],
+    [5.95, 8.0, 'مخالفات الامتحانات', 'الامتحانات'],
+  ]},
+  {kind: 'clip', id: 'hall', from: 11.02, dur: 17.6, framing: 'side', subs: [
+    [0.0, 2.43, 'المادة الخامسة من اللائحة واضحة', 'الخامسة'],
+    [2.43, 5.45, 'أي مخالفة تثبت بالامتحان', 'مخالفة'],
+    [5.45, 7.5, 'ممكن توصل لصفر بالمادة', 'لصفر'],
+    [7.5, 8.65, 'أو بكل المواد', 'المواد'],
+    [8.65, 9.6, 'وللرسوب', 'وللرسوب'],
+    [9.6, 10.93, 'وحتى للفصل', 'للفصل'],
+    [10.93, 13.45, 'وإذا دخل شخص آخر الامتحان', 'آخر'],
+    [13.45, 15.18, 'بدال الطالبة'],
+    [15.18, 17.14, 'تنحال القضية للسلطات الجزائية', 'الجزائية'],
+    [17.14, 17.6, 'أنا ما أقول هالكلام عشان أخوّفكم'],
+  ], pens: [
+    [5.7, 7.5, 1, 'صفر في المادة'],
+    [7.5, 8.65, 2, 'صفر في جميع المواد'],
+    [8.65, 9.6, 3, 'الرسوب والبقاء للإعادة'],
+    [9.6, 10.93, 4, 'قرار بالفصل', true],
+    [10.93, 17.3, 5, 'انتحال الشخصية|إحالة للسلطات الجزائية', true],
+  ]},
+  {kind: 'clip', id: 'corridor', from: 28.62, dur: 9.5, framing: 'center', subs: [
+    [0.0, 1.82, 'أنا ما أقول هالكلام عشان أخوّفكم'],
+    [1.82, 3.9, 'أقوله لأني أبيكم'],
+    [3.9, 6.3, 'تفتخرون بكل درجة تاخذونها', 'تفتخرون'],
+    [6.3, 9.5, 'جهدكم هو نجاحكم الحقيقي', 'نجاحكم الحقيقي'],
+  ]},
+  {kind: 'final', id: 'final', dur: 4.6},
+];
+// قطع مباشر بين مقاطع الفيديو، وتلاشي مضبّب من وإلى بطاقات الجرافيك
+const cutBefore = (i: number) => SEGS[i].kind === 'clip' && SEGS[i - 1].kind === 'clip';
 
 export const timeline = () => {
   let t = 0;
   return SEGS.map((seg, i) => {
-    if (i > 0) t -= XF;
+    if (i > 0 && !cutBefore(i)) t -= XF;
     const start = t;
     t += s(seg.dur);
     return {seg, start, frames: s(seg.dur)};
@@ -129,14 +164,21 @@ const PenaltyHeader: React.FC<{pen: Pen}> = ({pen}) => {
   const out = interpolate(frame, [s(b) - 6, s(b)], [1, 0], clamp);
   const ring = red ? RED : GOLD;
   return (
-    <div style={{position: 'absolute', top: 360, left: 30, width: 320, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: out}}>
+    <div style={{position: 'absolute', top: 380, left: 20, width: 360, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: out}}>
       <div style={{transform: `scale(${p})`}}>
         <div style={{width: 170, height: 170, borderRadius: 999, background: `radial-gradient(circle at 40% 30%, ${red ? '#5A1420' : '#1E3468'} 0%, ${red ? '#2A0710' : NAVY} 70%)`, border: `6px solid ${ring}`, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: `0 0 22px ${ring}77, 0 8px 22px rgba(0,0,0,0.6)`}}>
           <span style={{fontFamily, fontWeight: 900, fontSize: 108, lineHeight: 1, color: red ? 'white' : GOLD, marginTop: 8}}>{n}</span>
         </div>
       </div>
-      <div style={{fontFamily, fontWeight: 900, fontSize: 48, lineHeight: 1.25, direction: 'rtl', color: red ? '#FFD6DA' : 'white', textAlign: 'center', marginTop: 18, opacity: q, transform: `translateY(${(1 - q) * 16}px)`, textShadow: '0 3px 16px rgba(0,0,0,0.9)'}}>
-        {title}
+      <div style={{fontFamily, fontWeight: 900, fontSize: 46, lineHeight: 1.25, direction: 'rtl', textWrap: 'balance' as const, color: red ? '#FFD6DA' : 'white', textAlign: 'center', marginTop: 18, opacity: q, transform: `translateY(${(1 - q) * 16}px)`, textShadow: '0 3px 16px rgba(0,0,0,0.9)'}}>
+        {title.includes('|') ? (
+          <>
+            <div style={{fontSize: 34, fontWeight: 700, color: '#FFB3BA', marginBottom: 4}}>{title.split('|')[0]}</div>
+            {title.split('|')[1]}
+          </>
+        ) : (
+          title
+        )}
       </div>
     </div>
   );
@@ -149,7 +191,7 @@ const PenaltyDots: React.FC<{pens: Pen[]}> = ({pens}) => {
   const first = pens[0][0];
   const o = interpolate(frame, [s(first), s(first) + 10], [0, 1], clamp);
   return (
-    <div style={{position: 'absolute', top: 820, left: 165, display: 'flex', flexDirection: 'column', gap: 18, opacity: o}}>
+    <div style={{position: 'absolute', top: 320, left: 20, width: 360, display: 'flex', justifyContent: 'center', gap: 16, direction: 'rtl', opacity: o}}>
       {pens.map(([a, , n, , red]) => {
         const on = t >= a;
         const c = red ? RED : GOLD;
@@ -288,12 +330,12 @@ export const ExamViolations: React.FC = () => (
     <TransitionSeries>
       {SEGS.map((seg, i) => (
         <Fragment key={seg.id}>
-          {i > 0 ? <TransitionSeries.Transition presentation={blurDissolve()} timing={linearTiming({durationInFrames: XF})} /> : null}
+          {i > 0 && !cutBefore(i) ? <TransitionSeries.Transition presentation={blurDissolve()} timing={linearTiming({durationInFrames: XF})} /> : null}
           <TransitionSeries.Sequence durationInFrames={s(seg.dur)}>
             {seg.kind === 'title' ? <TitleScene /> : null}
             {seg.kind === 'clip' ? <ClipScene seg={seg} /> : null}
             {seg.kind === 'final' ? <FinalScene dur={seg.dur} /> : null}
-            {i > 0 ? <Sfx src="whoosh.wav" at={0} vol={0.32} /> : null}
+            {i > 0 && !cutBefore(i) ? <Sfx src="whoosh.wav" at={0} vol={0.32} /> : null}
           </TransitionSeries.Sequence>
         </Fragment>
       ))}
