@@ -6,7 +6,7 @@
 import {Fragment} from 'react';
 import {AbsoluteFill, Audio, Easing, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {fontFamily} from '../reel/font';
-import {type Zoom, BPM, MUSIC, MUSIC_OFFSET, SHOTS, TITLE_LINES, TITLE_FLAG} from './config';
+import {type Zoom, BEAT_TIMES, BPM, MUSIC, MUSIC_OFFSET, SHOTS, TITLE_LINES, TITLE_FLAG} from './config';
 
 export const FPS = 30;
 export const WIDTH = 1080;
@@ -17,11 +17,18 @@ const FLASH = 2; // فريمات الومضة السودا
 const TAIL = 18; // تلاشي للأسود في النهاية
 
 export const timeline = () => {
-  let t = 0;
+  // وقت البيت رقم b (يقبل كسور) — من أوقات الأغنية الفعلية إذا موجودة، وإلا من الـ BPM
+  const at = (b: number) => {
+    if (!BEAT_TIMES.length) return b * BEAT;
+    const i = Math.min(Math.floor(b), BEAT_TIMES.length - 2);
+    const t = BEAT_TIMES[i] + (BEAT_TIMES[i + 1] - BEAT_TIMES[i]) * (b - i);
+    return (t - BEAT_TIMES[0]) * FPS;
+  };
+  let b = 0;
   return SHOTS.map((shot) => {
-    const start = Math.round(t);
-    t += shot.beats * BEAT;
-    return {shot, start, frames: Math.round(t) - start};
+    const start = Math.round(at(b));
+    b += shot.beats;
+    return {shot, start, frames: Math.round(at(b)) - start};
   });
 };
 export const totalFrames = () => {
