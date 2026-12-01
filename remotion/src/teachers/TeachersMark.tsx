@@ -33,14 +33,14 @@ const SHOTS: Shot[] = [
   {kind: 'video', src: 'IMG_2236.mp4', from: 0, dur: 9.5, vol: 1, title: true},
   // ٢) صوتها على لقطات التكريم
   {kind: 'video', src: 'IMG_3858.mp4', dur: 2.24, vo: VO1},
+  {kind: 'video', src: 'ai_a2cc.mp4', dur: 1.5},
   {kind: 'video', src: 'ai_6aa5.mp4', dur: 2.33},
   {kind: 'video', src: 'IMG_2223.mp4', dur: 1.8},
   {kind: 'video', src: 'IMG_2219.mp4', dur: 3.7},
   {kind: 'video', src: 'IMG_2224.mp4', dur: 1.06},
   {kind: 'video', src: 'IMG_2220.mp4', dur: 3.06},
-  {kind: 'video', src: 'IMG_3849.mp4', from: 0.4, dur: 3.6},
+  {kind: 'video', src: 'IMG_3849.mp4', from: 0, dur: 4.4},
   {kind: 'video', src: 'IMG_2228.mp4', dur: 3.73},
-  {kind: 'video', src: 'IMG_2227.mp4', dur: 2.65},
   // ٣) أ. كوثر
   {kind: 'video', src: 'IMG_2248.mp4', dur: 3.3, vol: 0.5, name: 'أ. كوثر'},
   {kind: 'video', src: 'IMG_2239.mp4', dur: 1.73, vol: 0.5},
