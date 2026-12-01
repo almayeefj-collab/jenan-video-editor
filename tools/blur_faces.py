@@ -6,7 +6,8 @@
 الاستخدام:
     .venv/bin/python tools/blur_faces.py --tracks tracks.json --blur students.json --out OUTDIR clip1.mp4 ...
 
-students.json: {"IMG_2219": [0, 1, 2], ...}  — ids المسارات اللي تنطمس
+students.json: {"IMG_2219": [0, 1, 2], ..., "_extend": {"IMG_2267:7": 20}}  — ids المسارات اللي تنطمس،
+و _extend / _extend_post (اختياري) يمددون مسار معين كم إطار قبل / بعد مع استكمال حركته (لما الوجه يدخل أو يطلع من الكادر)
 المقاطع اللي مو في القائمة تنسخ بدون تغيير.
 """
 import argparse
@@ -55,10 +56,19 @@ def main():
                     for g in range(f + 1, f2):
                         a = (g - f) / (f2 - f)
                         boxes[g].append((x + a * (x2 - x), y + a * (y2 - y), w + a * (w2 - w), h + a * (h2 - h)))
-            for g in range(max(0, fr[0][0] - HOLD), fr[0][0]):
-                boxes[g].append(tuple(fr[0][1:]))
-            for g in range(fr[-1][0] + 1, min(n, fr[-1][0] + 1 + HOLD)):
-                boxes[g].append(tuple(fr[-1][1:]))
+            # تمديد قبل/بعد المسار: ثابت HOLD إطارات، أو أكثر مع استكمال الحركة لو انطلب في _extend
+            ext = B.get('_extend', {}).get(f"{name}:{t['id']}", 0)
+            ext_p = B.get('_extend_post', {}).get(f"{name}:{t['id']}", 0)
+            k = min(5, len(fr) - 1)
+            v0 = [(fr[k][j] - fr[0][j]) / max(1, fr[k][0] - fr[0][0]) for j in (1, 2)] if ext and k else [0, 0]
+            v1 = [(fr[-1][j] - fr[-1 - k][j]) / max(1, fr[-1][0] - fr[-1 - k][0]) for j in (1, 2)] if ext_p and k else [0, 0]
+            for g in range(max(0, fr[0][0] - max(HOLD, ext)), fr[0][0]):
+                d = g - fr[0][0]
+                boxes[g].append((fr[0][1] + v0[0] * d, fr[0][2] + v0[1] * d, fr[0][3], fr[0][4]))
+            ext_post = B.get('_extend_post', {}).get(f"{name}:{t['id']}", 0)
+            for g in range(fr[-1][0] + 1, min(n, fr[-1][0] + 1 + max(HOLD, ext_post))):
+                d = g - fr[-1][0]
+                boxes[g].append((fr[-1][1] + v1[0] * d, fr[-1][2] + v1[1] * d, fr[-1][3], fr[-1][4]))
 
         tmp = os.path.join(args.out, name + '.noaudio.mp4')
         cap = cv2.VideoCapture(clip)
