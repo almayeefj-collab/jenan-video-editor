@@ -3,7 +3,7 @@
 # (for GitHub Pages: Settings → Pages → Branch = this branch, folder = /docs).
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; OUT="$HERE/../docs"
-rm -rf "$OUT"; mkdir -p "$OUT/assets/teach" "$OUT/assets/story"
+rm -rf "$OUT"; mkdir -p "$OUT/assets/teach" "$OUT/assets/story" "$OUT/assets/voice"
 {
   echo '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
   echo '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
@@ -13,7 +13,8 @@ rm -rf "$OUT"; mkdir -p "$OUT/assets/teach" "$OUT/assets/story"
   grep -v 'rel="artifact-thumbnail"' "$HERE/index.html" | grep -v 'name="claude:viewport-fit-sides"'
   echo '</body></html>'
 } > "$OUT/index.html"
-cp "$HERE"/assets/*.jpg "$HERE/assets/intro.mp4" "$OUT/assets/"
+cp "$HERE"/assets/*.jpg "$HERE"/assets/*.png "$HERE"/assets/*.woff2 "$HERE/assets/intro.mp4" "$OUT/assets/"
+cp "$HERE"/assets/voice/*.mp3 "$OUT/assets/voice/"
 cp "$HERE"/assets/story/*.jpg "$OUT/assets/story/"
 cp "$HERE"/assets/teach/*.mp4 "$OUT/assets/teach/"
 touch "$OUT/.nojekyll"
