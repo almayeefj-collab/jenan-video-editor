@@ -211,7 +211,8 @@ nav #sound{background:#24543f;color:#f6ecd2;box-shadow:0 3px 0 #0b2a1d;padding:9
 .pyr button:nth-child(3){width:100%;background:var(--green)}
 .pyr button[aria-pressed="true"]{filter:brightness(1.2);outline:3px solid var(--gold)}
 .dist{display:grid;gap:3px;margin:.4em 0;aspect-ratio:2/1;max-width:100%}
-.dist i{display:grid;place-items:center;border-radius:4px;color:#fff;font-style:normal;font-weight:800;font-size:1.2em;animation:fadeup .4s backwards}
+.dist i{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:4px;color:#fff;font-style:normal;font-weight:800;font-size:.78em;line-height:1.25;text-align:center;animation:fadeup .4s backwards;container-type:inline-size}
+.dist i span{opacity:.85;font-size:.85em}.dist i em{font-style:normal;font-size:1.05em}
 .ladder{display:grid;gap:.35em;margin:.4em 0}
 .ladder button{display:flex;justify-content:space-between;align-items:center;border:0;border-radius:.6em;padding:.45em .7em;font-weight:800;cursor:pointer;font-size:.88em;color:#fff;text-align:start}
 .ladder button span{font-size:.75em;opacity:.85;font-weight:600}
@@ -374,10 +375,10 @@ nav #sound{background:#24543f;color:#f6ecd2;box-shadow:0 3px 0 #0b2a1d;padding:9
   <p>يختار الحاكم مجموعة من <b>أهل الحلّ والعقد</b> ممن تتوافر فيهم رجاحة العقل والإلمام بأمور الدين والدنيا ليشيروا عليه.</p>
   <h3>محطات الشورى (اقلب البطاقات)</h3>
   <div class="grid2">
-    <button class="flipcard" type="button"><div class="in"><div class="a">قبل الإسلام<small>دار الندوة</small></div><div class="b">أنشأها قصي بن كلاب في مكة للتشاور في الحروب والتحالفات والتجارة</div></div></button>
-    <button class="flipcard" type="button"><div class="in"><div class="a">في القرآن الكريم<small>سورة آل عمران ١٥٩</small></div><div class="b">﴿وَشَاوِرْهُمْ فِي الْأَمْرِ﴾، ونزلت سورة كاملة باسم «الشورى»</div></div></button>
-    <button class="flipcard" type="button"><div class="in"><div class="a">في السيرة النبوية<small>بدر · الأحزاب · الحديبية</small></div><div class="b">أخذ ﷺ برأي الصحابة في بدر، وبمشورة حفر الخندق، وبرأي أم سلمة يوم الحديبية</div></div></button>
-    <button class="flipcard" type="button"><div class="in"><div class="a">الخلفاء الراشدون<small>منهج حياة</small></div><div class="b">تمسّكوا بالشورى طريقاً لاتخاذ القرار السليم فيما ليس فيه نص</div></div></button>
+    <button class="flipcard cond" type="button"><div class="in"><div class="a"><img src="assets/ic/nadwa.jpg" alt="" loading="lazy">قبل الإسلام<small>دار الندوة</small></div><div class="b">أنشأها قصي بن كلاب في مكة للتشاور في الحروب والتحالفات والتجارة</div></div></button>
+    <button class="flipcard cond" type="button"><div class="in"><div class="a"><img src="assets/ic/quran.jpg" alt="" loading="lazy">في القرآن الكريم<small>سورة آل عمران ١٥٩</small></div><div class="b">﴿وَشَاوِرْهُمْ فِي الْأَمْرِ﴾، ونزلت سورة كاملة باسم «الشورى»</div></div></button>
+    <button class="flipcard cond" type="button"><div class="in"><div class="a"><img src="assets/ic/seerah.jpg" alt="" loading="lazy">في السيرة النبوية<small>بدر · الأحزاب · الحديبية</small></div><div class="b">أخذ ﷺ برأي الصحابة في بدر، وبمشورة حفر الخندق، وبرأي أم سلمة يوم الحديبية</div></div></button>
+    <button class="flipcard cond" type="button"><div class="in"><div class="a"><img src="assets/ic/scroll.jpg" alt="" loading="lazy">الخلفاء الراشدون<small>منهج حياة</small></div><div class="b">تمسّكوا بالشورى طريقاً لاتخاذ القرار السليم فيما ليس فيه نص</div></div></button>
   </div>
   <div class="w-mcq"><script type="application/json">{"q":"الدار التي أنشأها قصي بن كلاب في مكة للتشاور تسمى:","o":["دار الأرقم","دار الندوة","دار الحكمة"],"a":1,"why":"دار الندوة أول دار أُنشئت للتشاور والتباحث."}</script></div>
 </div><div class="foot"><span class="num"></span></div></div></template>
@@ -403,10 +404,10 @@ nav #sound{background:#24543f;color:#f6ecd2;box-shadow:0 3px 0 #0b2a1d;padding:9
 <template data-title="أنواع الدساتير"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="types" data-vt="أنواع الدساتير">▶ المعلّمة تشرح</button><span class="chap">الدستور</span></div><div class="body">
   <h2 class="t">أنواع الدساتير</h2>
   <div class="grid2">
-    <button class="flipcard" type="button"><div class="in"><div class="a">مكتوبة / عرفية<small>من حيث التدوين</small></div><div class="b">المكتوبة مدوّنة في وثيقة (الكويت)، والعرفية عادات وتقاليد متفق عليها (بريطانيا)</div></div></button>
-    <button class="flipcard" type="button"><div class="in"><div class="a">مرنة / جامدة<small>من حيث التعديل</small></div><div class="b">المرنة تُعدّل بسهولة (قطر ١٩٧٢م)، والجامدة بإجراءات مشددة (الكويت، مصر، أمريكا)</div></div></button>
-    <button class="flipcard" type="button"><div class="in"><div class="a">مطوّلة / مختصرة<small>من حيث المحتوى</small></div><div class="b">المطوّلة تفصيلية (الهند ١٩٥٠م)، والمختصرة تكتفي بالمبادئ المهمة (الكويت)</div></div></button>
-    <button class="flipcard" type="button"><div class="in"><div class="a">مؤقتة / دائمة<small>من حيث المدة</small></div><div class="b">المؤقتة لفترة محددة (الكويت ١٩٦١م لمدة عام)، والدائمة بلا مدة محددة</div></div></button>
+    <button class="flipcard cond" type="button"><div class="in"><div class="a"><img src="assets/ic/written.jpg" alt="" loading="lazy">مكتوبة / عرفية<small>من حيث التدوين</small></div><div class="b">المكتوبة مدوّنة في وثيقة (الكويت)، والعرفية عادات وتقاليد متفق عليها (بريطانيا)</div></div></button>
+    <button class="flipcard cond" type="button"><div class="in"><div class="a"><img src="assets/ic/rigid.jpg" alt="" loading="lazy">مرنة / جامدة<small>من حيث التعديل</small></div><div class="b">المرنة تُعدّل بسهولة (قطر ١٩٧٢م)، والجامدة بإجراءات مشددة (الكويت، مصر، أمريكا)</div></div></button>
+    <button class="flipcard cond" type="button"><div class="in"><div class="a"><img src="assets/ic/length.jpg" alt="" loading="lazy">مطوّلة / مختصرة<small>من حيث المحتوى</small></div><div class="b">المطوّلة تفصيلية (الهند ١٩٥٠م)، والمختصرة تكتفي بالمبادئ المهمة (الكويت)</div></div></button>
+    <button class="flipcard cond" type="button"><div class="in"><div class="a"><img src="assets/ic/time.jpg" alt="" loading="lazy">مؤقتة / دائمة<small>من حيث المدة</small></div><div class="b">المؤقتة لفترة محددة (الكويت ١٩٦١م لمدة عام)، والدائمة بلا مدة محددة</div></div></button>
   </div>
   <h3>تحدّي: ما نوع هذا الدستور؟</h3>
   <div class="w-classify"><script type="application/json">{"bins":[["w","مكتوب"],["c","عرفي"],["f","مرن"],["t","مؤقت"]],"items":[["الدستور البريطاني","c"],["دستور الكويت ١٩٦١م (لمدة عام)","t"],["الدستور القطري السابق ١٩٧٢م","f"],["دستور مدوّن في وثيقة واحدة","w"]]}</script></div>
@@ -485,10 +486,10 @@ nav #sound{background:#24543f;color:#f6ecd2;box-shadow:0 3px 0 #0b2a1d;padding:9
   <p>الدستور الكويتي دستور <b>دائم</b> و<b>مكتوب</b> و<b>جامد</b> و<b>مختصر</b>، يأخذ بالصورة النيابية من الديمقراطية.</p>
   <h3>من مبادئه (اقلب البطاقات)</h3>
   <div class="grid2">
-    <button class="flipcard" type="button" style="min-height:7em"><div class="in"><div class="a">الكويت جزء من الأمة العربية<small>المادة الأولى</small></div><div class="b">دولة عربية ذات سيادة تامة، ولغتها الرسمية اللغة العربية</div></div></button>
-    <button class="flipcard" type="button" style="min-height:7em"><div class="in"><div class="a">الكويت دولة إسلامية<small>المادة الثانية</small></div><div class="b">دين الدولة الإسلام، والشريعة الإسلامية مصدر رئيسي للتشريع</div></div></button>
-    <button class="flipcard" type="button" style="min-height:7em"><div class="in"><div class="a">الكويت إمارة وراثية<small>المادة الرابعة</small></div><div class="b">في ذرية المغفور له الشيخ مبارك الصباح، ولا يجوز تعديل هذا النص</div></div></button>
-    <button class="flipcard" type="button" style="min-height:7em"><div class="in"><div class="a">نظام الحكم ديمقراطي<small>المادة السادسة</small></div><div class="b">السيادة فيه للأمة مصدر السلطات جميعاً، مع الفصل بين السلطات وتعاونها</div></div></button>
+    <button class="flipcard cond" type="button"><div class="in"><div class="a"><img src="assets/ic/dhow.jpg" alt="" loading="lazy">الكويت جزء من الأمة العربية<small>المادة الأولى</small></div><div class="b">دولة عربية ذات سيادة تامة، ولغتها الرسمية اللغة العربية</div></div></button>
+    <button class="flipcard cond" type="button"><div class="in"><div class="a"><img src="assets/cond/c4.jpg" alt="" loading="lazy">الكويت دولة إسلامية<small>المادة الثانية</small></div><div class="b">دين الدولة الإسلام، والشريعة الإسلامية مصدر رئيسي للتشريع</div></div></button>
+    <button class="flipcard cond" type="button"><div class="in"><div class="a"><img src="assets/cond/c0.jpg" alt="" loading="lazy">الكويت إمارة وراثية<small>المادة الرابعة</small></div><div class="b">في ذرية المغفور له الشيخ مبارك الصباح، ولا يجوز تعديل هذا النص</div></div></button>
+    <button class="flipcard cond" type="button"><div class="in"><div class="a"><img src="assets/ic/ballot.jpg" alt="" loading="lazy">نظام الحكم ديمقراطي<small>المادة السادسة</small></div><div class="b">السيادة فيه للأمة مصدر السلطات جميعاً، مع الفصل بين السلطات وتعاونها</div></div></button>
   </div>
   <p class="hint" style="margin-top:.5em">اقلب البطاقات الأربع لتحصل على نجمة</p>
 </div><div class="foot"><span class="num"></span></div></div></template>
@@ -498,11 +499,11 @@ nav #sound{background:#24543f;color:#f6ecd2;box-shadow:0 3px 0 #0b2a1d;padding:9
   <p>لم يكن النظام الدستوري في الكويت نتاج عصره الحاضر فقط؛ فقد كان الحاكم يتشاور ويستمع لأفراد المجتمع. ومع تطور الدولة أنشأ الدستور <b>ثلاث سلطات عامة</b> وحدد وظائفها وعلاقة كلٍّ منها بالأخرى.</p>
   <p class="hint">اقلب كل بطاقة لتعرف وظيفتها</p>
   <div class="grid3" style="margin-top:.4em">
-    <button class="flipcard" type="button" style="min-height:8em"><div class="in"><div class="a">التنفيذية<small>الأمير ومجلس الوزراء والوزراء</small></div><div class="b">تنفّذ القوانين وتقدّم الخدمات وتدير مصالح الدولة</div></div></button>
-    <button class="flipcard" type="button" style="min-height:8em"><div class="in"><div class="a">التشريعية<small>الأمير ومجلس الأمة</small></div><div class="b" style="background:#8a5a00">تسنّ القوانين وتراقب أعمال الحكومة</div></div></button>
-    <button class="flipcard" type="button" style="min-height:8em"><div class="in"><div class="a">القضائية<small>المحاكم</small></div><div class="b" style="background:#3a3a3a">تفصل في المنازعات وتطبّق القانون</div></div></button>
+    <button class="flipcard cond" type="button"><div class="in"><div class="a"><img src="assets/ic/exec.jpg" alt="" loading="lazy">التنفيذية<small>الأمير ومجلس الوزراء والوزراء</small></div><div class="b">تنفّذ القوانين وتقدّم الخدمات وتدير مصالح الدولة</div></div></button>
+    <button class="flipcard cond" type="button"><div class="in"><div class="a"><img src="assets/ic/legis.jpg" alt="" loading="lazy">التشريعية<small>الأمير ومجلس الأمة</small></div><div class="b" style="background:#8a5a00">تسنّ القوانين وتراقب أعمال الحكومة</div></div></button>
+    <button class="flipcard cond" type="button"><div class="in"><div class="a"><img src="assets/ic/jud.jpg" alt="" loading="lazy">القضائية<small>المحاكم</small></div><div class="b" style="background:#3a3a3a">تفصل في المنازعات وتطبّق القانون</div></div></button>
   </div>
-  <figure style="margin-top:.7em"><img class="photo" src="assets/justice.jpg" alt="مبنى قصر العدل في دولة الكويت" style="width:100%;height:8.5em;object-fit:cover"><figcaption>قصر العدل في دولة الكويت</figcaption></figure>
+  <figure style="margin-top:.7em"><img class="photo" src="assets/justice.jpg" alt="مبنى قصر العدل في دولة الكويت" style="width:100%;height:auto"><figcaption>قصر العدل في دولة الكويت</figcaption></figure>
 </div><div class="foot"><span class="num">٥</span></div></div></template>
 
 <template data-title="مفهوم السلطة التنفيذية"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="concept" data-vt="مفهوم السلطة التنفيذية">▶ المعلّمة تشرح</button><span class="chap">أولاً: السلطة التنفيذية</span></div><div class="body">
@@ -577,10 +578,10 @@ nav #sound{background:#24543f;color:#f6ecd2;box-shadow:0 3px 0 #0b2a1d;padding:9
   <p>المقصود بالوزارة المعنى الواسع الذي يشمل رئيس الوزراء والوزراء ومجلس الوزراء. ويرأس رئيس الوزراء الجهاز التنفيذي بعد الأمير.</p>
   <h3>أهمية منصبه (اقلب البطاقات)</h3>
   <div class="grid2">
-    <button class="flipcard" type="button"><div class="in"><div class="a">بقاء الوزراء</div><div class="b">بقاء الوزراء مرهون ببقائه، وإعفاؤه إعفاء لهم جميعاً</div></div></button>
-    <button class="flipcard" type="button"><div class="in"><div class="a">ترشيح الوزراء</div><div class="b">يرشح الوزراء ويرفع أسماءهم للأمير</div></div></button>
-    <button class="flipcard" type="button"><div class="in"><div class="a">التنسيق</div><div class="b">يحقق الانسجام بين الوزارات في عملها</div></div></button>
-    <button class="flipcard" type="button"><div class="in"><div class="a">رئاسة الجلسات</div><div class="b">يرأس جلسات مجلس الوزراء ويدير مناقشاتها، وهو المتحدث باسم الحكومة</div></div></button>
+    <button class="flipcard cond" type="button"><div class="in"><div class="a"><img src="assets/ic/umbrella.jpg" alt="" loading="lazy">بقاء الوزراء</div><div class="b">بقاء الوزراء مرهون ببقائه، وإعفاؤه إعفاء لهم جميعاً</div></div></button>
+    <button class="flipcard cond" type="button"><div class="in"><div class="a"><img src="assets/ic/nominate.jpg" alt="" loading="lazy">ترشيح الوزراء</div><div class="b">يرشح الوزراء ويرفع أسماءهم للأمير</div></div></button>
+    <button class="flipcard cond" type="button"><div class="in"><div class="a"><img src="assets/ic/gears.jpg" alt="" loading="lazy">التنسيق</div><div class="b">يحقق الانسجام بين الوزارات في عملها</div></div></button>
+    <button class="flipcard cond" type="button"><div class="in"><div class="a"><img src="assets/ic/podium.jpg" alt="" loading="lazy">رئاسة الجلسات</div><div class="b">يرأس جلسات مجلس الوزراء ويدير مناقشاتها، وهو المتحدث باسم الحكومة</div></div></button>
   </div>
   <h3>اختياره</h3>
   <p>يختاره الأمير منفرداً بعد <b>المشاورات التقليدية</b> مع: رئيس مجلس الأمة، ورؤساء الجماعات السياسية، ورؤساء الوزارة السابقين. ونتائجها غير ملزمة للأمير.</p>
@@ -682,7 +683,7 @@ nav #sound{background:#24543f;color:#f6ecd2;box-shadow:0 3px 0 #0b2a1d;padding:9
 
 <template data-title="السلطة القضائية"><div class="pg"><div class="band"><button class="vbtn" type="button" data-vid="judiciary" data-vt="السلطة القضائية">▶ المعلّمة تشرح</button><span class="chap">السلطة القضائية</span></div><div class="body">
   <h2 class="t">السلطة القضائية</h2>
-  <figure style="margin:.2em 0 .5em"><img class="photo" src="assets/justice.jpg" alt="مبنى قصر العدل في دولة الكويت" style="width:100%;height:8em;object-fit:cover"><figcaption>قصر العدل · مقر المحاكم في الكويت</figcaption></figure>
+  <figure style="margin:.2em 0 .5em"><img class="photo" src="assets/justice.jpg" alt="مبنى قصر العدل في دولة الكويت" style="width:100%;height:auto"><figcaption>قصر العدل · مقر المحاكم في الكويت</figcaption></figure>
   <div class="quote">«شرف القضاء ونزاهة القضاة وعدلهم أساس الملك وضمان للحقوق والحريات»<small>المادة ١٦٢</small></div>
   <div class="tabs w-tabs"><script type="application/json">[["استقلال القضاء","«لا سلطان لأي جهة على القاضي في قضائه» (المادة ١٦٣). يتابع <b>المجلس الأعلى للقضاء</b> شؤون القضاة وتعيينهم وترقيتهم، وللقضاة حصانة من التحقيق والقبض إلا في حالة الجرم المشهود."],["علنية الجلسات","«جلسات المحاكم علنية إلا في الأحوال الاستثنائية التي يبينها القانون» (المادة ١٦٥)، لتحقيق العدالة وإشاعة الطمأنينة. وتكون سرية في الموضوعات الأخلاقية أو أسرار الدولة."],["النيابة العامة","تشرف على الضبط القضائي، وتلاحق المتهمين وتنفذ الأحكام الجزائية. والإدارة العامة للتحقيقات تحرّك الدعوى في الجنح التي لا تزيد عقوبتها عن الحبس ثلاث سنوات."],["الفتوى والتشريع","تصوغ مشروعات القوانين واللوائح، وتبدي الرأي القانوني للحكومة، وتدافع عن مصالحها أمام المحاكم (المادة ١٧٠)."]]</script></div>
 </div><div class="foot"><span class="num"></span></div></div></template>
@@ -1029,14 +1030,14 @@ function widgets(){
     el.innerHTML=`<div class="tabs">${d.map((x,i)=>`<button class="chipbtn" type="button">${x[0]}</button>`).join('')}</div><div class="dist"></div><div class="panel"></div>`;
     const bs=[...el.querySelectorAll('.tabs button')], g=el.querySelector('.dist'), panel=el.querySelector('.panel');
     const sel=i=>{ const [y,n,seats,txt]=d[i]; bs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j)); const c=Math.ceil(Math.sqrt(n*2)); g.style.gridTemplateColumns=`repeat(${c},1fr)`;
-      g.innerHTML=Array.from({length:n},(_,k)=>`<i style="background:${cols[k%5]};animation-delay:${k*25}ms">${AR(seats)}</i>`).join(''); panel.innerHTML=`<b>${y}</b>: ${txt}<br><small>كل مربع دائرة، والرقم داخله عدد نوابها · المجموع ٥٠ نائباً</small>`; };
+      g.innerHTML=Array.from({length:n},(_,k)=>`<i style="background:${cols[k%5]};animation-delay:${k*25}ms"><span>${n>10?AR(k+1):'دائرة '+AR(k+1)}</span><em>${AR(seats)} ${seats>2?'نواب':'نائبان'}</em></i>`).join(''); panel.innerHTML=`<b>${y}</b>: ${txt}<br><small>كل مربع = دائرة انتخابية، ومكتوب فيه عدد نوابها · المجموع ٥٠ نائباً</small>`; };
     bs.forEach((b,i)=>b.onclick=()=>sel(i)); sel(0); });
   book.querySelectorAll('.w-steps').forEach(el=>{ const d=wdata(el); if(!d) return; const p=pageOf(el);
     el.innerHTML=`<ol class="steps">${d.map((x,i)=>`<li><b class="n">${AR(i+1)}</b><span>${x}</span></li>`).join('')}</ol><button class="chipbtn" type="button">الخطوة التالية</button>`;
     const lis=[...el.querySelectorAll('li')], b=el.querySelector('button'); let i=0;
     b.onclick=()=>{ if(i<lis.length){ lis[i++].classList.add('show'); if(i===lis.length){ b.textContent='أعد الرحلة'; award('steps'+p,1,'أكملت الخطوات'); } } else { lis.forEach(l=>l.classList.remove('show')); i=0; b.textContent='الخطوة التالية'; } }; });
   book.querySelectorAll('.w-ladder').forEach(el=>{ const d=wdata(el); if(!d) return; const cols=['#c8102e','#b5790f','#1d3b72','#0b7a43','#3a6b4f'];
-    el.innerHTML=`<div class="ladder">${d.map((x,i)=>`<button type="button" style="background:${cols[i%5]};margin-inline:${i*4}%"><b>${x[0]}</b><span>${d.length-i}</span></button>`).join('')}</div><div class="panel">اضغط على أي درجة.</div>`;
+    el.innerHTML=`<div class="ladder">${d.map((x,i)=>`<button type="button" style="background:${cols[i%5]};margin-inline:${i*4}%"><b>${x[0]}</b></button>`).join('')}</div><div class="panel">اضغط على أي درجة.</div>`;
     const bs=[...el.querySelectorAll('.ladder button')], panel=el.querySelector('.panel'); bs.forEach((b,i)=>b.onclick=()=>{ bs.forEach(x=>x.setAttribute('aria-pressed',x===b)); panel.innerHTML=`<b>${d[i][0]}</b>: ${d[i][1]}`; }); });
 }
 /* flag */

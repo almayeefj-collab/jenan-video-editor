@@ -3,7 +3,7 @@
 # (for GitHub Pages: Settings → Pages → Branch = this branch, folder = /docs).
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; OUT="$HERE/../docs"
-rm -rf "$OUT"; mkdir -p "$OUT/assets/teach" "$OUT/assets/story" "$OUT/assets/voice" "$OUT/assets/cond"
+rm -rf "$OUT"; mkdir -p "$OUT/assets/teach" "$OUT/assets/story" "$OUT/assets/voice" "$OUT/assets/cond" "$OUT/assets/ic"
 {
   echo '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
   echo '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
@@ -17,6 +17,7 @@ cp "$HERE"/assets/*.jpg "$HERE"/assets/*.png "$HERE"/assets/*.woff2 "$HERE/asset
 cp "$HERE"/assets/voice/*.mp3 "$OUT/assets/voice/"
 cp "$HERE"/assets/story/*.jpg "$OUT/assets/story/"
 cp "$HERE"/assets/cond/*.jpg "$OUT/assets/cond/"
+cp "$HERE"/assets/ic/*.jpg "$OUT/assets/ic/"
 cp "$HERE"/assets/teach/*.mp4 "$OUT/assets/teach/"
 touch "$OUT/.nojekyll"
 du -sh "$OUT"
