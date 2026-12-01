@@ -285,6 +285,14 @@ nav #sound{background:#24543f;color:#f6ecd2;box-shadow:0 3px 0 #0b2a1d;padding:9
   .st-ctl{padding-inline-end:38%}
   .st-dots{display:none}
 }
+
+.flipcard.cond{min-height:8.6em}
+.flipcard.cond .a{justify-content:flex-start;padding:.35em .3em .45em;font-size:.95em;background:linear-gradient(160deg,#fffdf6,#f7e7bf)}
+.flipcard.cond .a img{height:6.2em;width:auto;max-width:90%;aspect-ratio:1;object-fit:cover;border-radius:.8em;margin-bottom:.25em;box-shadow:0 10px 16px -8px rgba(80,45,0,.6);animation:floaty 3.2s ease-in-out infinite;transform-origin:50% 100%}
+.flipcard.cond:nth-child(2n) .a img{animation-delay:-1.6s}
+.flipcard.cond:hover .a img{animation-play-state:paused;transform:translateY(-8px) scale(1.08) rotate(-3deg)}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(1.5deg)}}
+.flipcard.cond .b{font-size:.85em;padding:.7em}
 /* ===== walk-in hall overlay ===== */
 #hall [hidden],#hall[hidden]{display:none!important}
 #hall{position:fixed;inset:0;z-index:50;background:#0b1712;color:#fff;font-family:var(--body)}
@@ -534,12 +542,12 @@ nav #sound{background:#24543f;color:#f6ecd2;box-shadow:0 3px 0 #0b2a1d;padding:9
   <div class="quote">«الأمير رئيس الدولة، وذاته مصونة لا تمس»<small>المادة ٥٤ · لقبه الرسمي: حضرة صاحب السمو أمير الكويت</small></div>
   <h3>شروط تولي ولاية العهد (اقلب البطاقات)</h3>
   <div class="grid3">
-    <button class="flipcard" type="button"><div class="in"><div class="a">النسب</div><div class="b">ابن شرعي من ذرية الشيخ مبارك الصباح، ولا يمكن تعديل هذا الشرط</div></div></button>
-    <button class="flipcard" type="button"><div class="in"><div class="a">الذكورة</div><div class="b">نص عليه الدستور بكلمة «ابن»، ويؤكده العرف</div></div></button>
-    <button class="flipcard" type="button"><div class="in"><div class="a">سن الثلاثين</div><div class="b">يوم مبايعته من مجلس الأمة</div></div></button>
-    <button class="flipcard" type="button"><div class="in"><div class="a">الرشد والعقل</div><div class="b">لأن منصب الأمير هو الأهم والأعلى في الدولة</div></div></button>
-    <button class="flipcard" type="button"><div class="in"><div class="a">الإسلام</div><div class="b">مسلم وابن شرعي لأبوين مسلمين</div></div></button>
-    <button class="flipcard" type="button"><div class="in"><div class="a">القدرة الصحية</div><div class="b">شرط مستمر لولي العهد والأمير ما داما في منصبيهما</div></div></button>
+    <button class="flipcard cond" type="button"><div class="in"><div class="a"><img src="assets/cond/c0.jpg" alt="" loading="lazy">النسب</div><div class="b">ابن شرعي من ذرية الشيخ مبارك الصباح، ولا يمكن تعديل هذا الشرط</div></div></button>
+    <button class="flipcard cond" type="button"><div class="in"><div class="a"><img src="assets/cond/c1.jpg" alt="" loading="lazy">الذكورة</div><div class="b">نص عليه الدستور بكلمة «ابن»، ويؤكده العرف</div></div></button>
+    <button class="flipcard cond" type="button"><div class="in"><div class="a"><img src="assets/cond/c2.jpg" alt="" loading="lazy">سن الثلاثين</div><div class="b">يوم مبايعته من مجلس الأمة</div></div></button>
+    <button class="flipcard cond" type="button"><div class="in"><div class="a"><img src="assets/cond/c3.jpg" alt="" loading="lazy">الرشد والعقل</div><div class="b">لأن منصب الأمير هو الأهم والأعلى في الدولة</div></div></button>
+    <button class="flipcard cond" type="button"><div class="in"><div class="a"><img src="assets/cond/c4.jpg" alt="" loading="lazy">الإسلام</div><div class="b">مسلم وابن شرعي لأبوين مسلمين</div></div></button>
+    <button class="flipcard cond" type="button"><div class="in"><div class="a"><img src="assets/cond/c5.jpg" alt="" loading="lazy">القدرة الصحية</div><div class="b">شرط مستمر لولي العهد والأمير ما داما في منصبيهما</div></div></button>
   </div>
 </div><div class="foot"><span class="num">٨</span></div></div></template>
 
