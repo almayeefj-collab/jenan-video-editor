@@ -8,19 +8,31 @@ import {getSession, SessionKey} from './sessions';
 export const POST_W = 1080;
 export const POST_H = 1350;
 
-const NAVY = '#0D1A3A';
 const GOLD = '#D4AF6A';
 const CREAM = '#F5EBD7';
-const INK = '#070B18';
+// navy = التصميم الأصلي الكحلي، light = نفس التصميم بأزرق أفتح
+const THEMES = {
+  navy: {top: '#0D1A3A', bottom: '#070B18', bright: 0.34},
+  light: {top: '#3A74B3', bottom: '#24548C', bright: 0.6},
+} as const;
+type Theme = keyof typeof THEMES;
+let NAVY: string = THEMES.navy.top;
+let INK: string = THEMES.navy.bottom;
+let BRIGHT: number = THEMES.navy.bright;
+const useTheme = (t: Theme = 'navy') => {
+  NAVY = THEMES[t].top;
+  INK = THEMES[t].bottom;
+  BRIGHT = THEMES[t].bright;
+};
 const shadow = '0 4px 24px rgba(0,0,0,0.7)';
 const EVENT = 'مؤتمر الكويت الدولي الأول للتدريب والتطوير';
 
-type PostProps = {logo?: string; session?: SessionKey};
+type PostProps = {logo?: string; session?: SessionKey; theme?: Theme; part?: string};
 
 const Background: React.FC<{seed: string; bg: string}> = ({seed, bg}) => (
   <>
     <AbsoluteFill style={{transform: 'scale(1.15)'}}>
-      <Img src={staticFile(bg)} style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(22px) brightness(0.34) saturate(1.1)'}} />
+      <Img src={staticFile(bg)} style={{width: '100%', height: '100%', objectFit: 'cover', filter: `blur(22px) brightness(${BRIGHT}) saturate(1.1)`}} />
     </AbsoluteFill>
     <AbsoluteFill style={{background: `linear-gradient(180deg, ${NAVY}e6 0%, ${NAVY}99 45%, ${INK}f0 100%)`}} />
     <AbsoluteFill>
@@ -69,7 +81,8 @@ const Footer: React.FC<{logo?: string; extra: string[]}> = ({logo, extra}) =>
 );
 
 // البوست اليمين: اسم الجلسة
-export const PostTitle: React.FC<PostProps> = ({logo, session}) => {
+export const PostTitle: React.FC<PostProps> = ({logo, session, theme, part}) => {
+  useTheme(theme);
   const ss = getSession(session);
   const [l1, l2] = ss.titleLines;
   const big = l1.length > 14 || l2.length > 20; // سطور أطول = خط أصغر عشان ما يطلع برا
@@ -81,6 +94,7 @@ export const PostTitle: React.FC<PostProps> = ({logo, session}) => {
       <div style={{marginTop: logo ? 56 : 0, padding: '10px 40px', borderRadius: 40, border: `1.5px solid ${GOLD}`, fontSize: 38, fontWeight: 700, color: GOLD}}>{ss.kicker}</div>
       <div style={{marginTop: 40, fontSize: big ? 92 : 112, fontWeight: 800, color: '#fff', lineHeight: 1.18, textShadow: shadow, whiteSpace: 'nowrap'}}>{l1}</div>
       <div style={{fontSize: big ? 84 : 92, fontWeight: 800, color: GOLD, lineHeight: 1.25, textShadow: shadow, whiteSpace: 'nowrap'}}>{l2}</div>
+      {part ? <div style={{marginTop: 18, fontSize: 46, fontWeight: 700, color: CREAM, textShadow: shadow}}>{part}</div> : null}
       <Rule width={520} />
     </AbsoluteFill>
     {logo ? null : <Footer extra={[]} />}
@@ -115,7 +129,8 @@ const Label: React.FC<{text: string}> = ({text}) => (
 );
 
 // البوست اليسار: رئيسة الجلسة فوق، والمحاورون تحت
-export const PostPeople: React.FC<PostProps> = ({logo, session}) => {
+export const PostPeople: React.FC<PostProps> = ({logo, session, theme}) => {
+  useTheme(theme);
   const ss = getSession(session);
   const three = ss.guests.length > 2;
   return (

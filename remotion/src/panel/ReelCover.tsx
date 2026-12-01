@@ -51,11 +51,14 @@ const Rule: React.FC<{width: number}> = ({width}) => (
 const Titles: React.FC<{session?: SessionKey; who: string; part?: string; align?: 'center'}> = ({session, who, part}) => {
   const ss = getSession(session);
   const p = ss.people[who];
+  // عناوين طويلة تصغر عشان كل سطر يبقى سطر واحد
+  const L = Math.max(ss.titleLines[0].length, ss.titleLines[1].length);
+  const f = L > 11 ? Math.max(0.55, 11.5 / L) : 1;
   return (
     <div style={{textAlign: 'center', direction: 'rtl'}}>
       <div style={{display: 'inline-block', padding: '10px 36px', borderRadius: 40, border: `1.5px solid ${GOLD}`, background: 'rgba(0,0,0,0.18)', fontSize: 36, fontWeight: 700, color: GOLD}}>{ss.kicker}</div>
-      <div style={{marginTop: 26, fontSize: 132, fontWeight: 800, color: '#fff', lineHeight: 1.1, textShadow: shadow}}>{ss.titleLines[0]}</div>
-      <div style={{fontSize: 150, fontWeight: 900, color: GOLD, lineHeight: 1.15, textShadow: shadow}}>{ss.titleLines[1]}</div>
+      <div style={{marginTop: 26, fontSize: Math.round(132 * f), fontWeight: 800, color: '#fff', lineHeight: 1.15, textShadow: shadow, whiteSpace: 'nowrap'}}>{ss.titleLines[0]}</div>
+      <div style={{fontSize: Math.round(150 * f), fontWeight: 900, color: GOLD, lineHeight: 1.2, textShadow: shadow, whiteSpace: 'nowrap'}}>{ss.titleLines[1]}</div>
       {part ? <div style={{marginTop: 10, fontSize: 44, fontWeight: 700, color: CREAM}}>{part}</div> : null}
       <Rule width={460} />
       <div style={{fontSize: 56, fontWeight: 800, color: '#fff', textShadow: shadow}}>{p.name}</div>

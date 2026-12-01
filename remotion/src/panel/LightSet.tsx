@@ -48,6 +48,9 @@ const Pill: React.FC<{p: Palette; text: string}> = ({p, text}) => (
 
 const Title: React.FC<{p: Palette; session?: SessionKey; part?: string; big?: number}> = ({p, session, part, big = 140}) => {
   const ss = getSession(session);
+  // عناوين طويلة (أكثر من ١١ حرف بالسطر) تصغر عشان ما تطلع برا الإطار
+  const L = Math.max(ss.titleLines[0].length, ss.titleLines[1].length);
+  big = L > 11 ? Math.round(big * Math.max(0.6, 12.5 / L)) : big;
   return (
     <div style={{textAlign: 'center'}}>
       <div style={{fontSize: big * 0.86, fontWeight: 800, color: p.ink, lineHeight: 1.1}}>{ss.titleLines[0]}</div>
@@ -130,8 +133,9 @@ export const LightPostProfile: React.FC<LightProps> = ({session, who, photo, pal
         <div style={{marginTop: 40}}><Photo src={photo} w={500} h={500} radius="50%" pos="50% 22%" /></div>
         <div style={{marginTop: 40}}><Name p={p} session={session} who={who} /></div>
         <Rule width={360} />
-        <div style={{fontSize: 40, fontWeight: 800, color: p.accent}}>{ss.title}{part ? ` — ${part}` : ''}</div>
-        <div style={{marginTop: 6, fontSize: 30, fontWeight: 500, color: `${p.ink}aa`}}>تقديم: {ss.people[ss.host].name}</div>
+        <div style={{fontSize: ss.title.length > 24 ? 36 : 40, fontWeight: 800, color: p.accent, maxWidth: 860, lineHeight: 1.35}}>{ss.title}</div>
+        {part ? <div style={{marginTop: 4, fontSize: 32, fontWeight: 700, color: GOLD}}>{part}</div> : null}
+        {who !== ss.host ? <div style={{marginTop: 6, fontSize: 30, fontWeight: 500, color: `${p.ink}aa`}}>{ss.kicker === 'برنامج زوايا' ? 'تقديم' : 'محاورة الجلسة'}: {ss.people[ss.host].name}</div> : null}
       </AbsoluteFill>
       {logo ? (
         <div style={{position: 'absolute', bottom: 70, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
