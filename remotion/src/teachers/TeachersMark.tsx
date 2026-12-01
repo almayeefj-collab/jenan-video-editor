@@ -53,9 +53,8 @@ const SHOTS: Shot[] = [
   {kind: 'video', src: 'IMG_2276.mp4', dur: 3.7, vol: 0.5},
   {kind: 'video', src: 'IMG_2284.mp4', dur: 4.0, vol: 0.5},
   {kind: 'video', src: 'IMG_2291.mp4', dur: 6.1, vol: 0.5},
-  // ٥) أ. دلال زيدان (العباية): من أول ما تبين زين وهي تمشي، ثم حضنها عند الطاولة
+  // ٥) أ. دلال زيدان (العباية): بس وهي تمشي
   {kind: 'video', src: 'IMG_3847.mp4', from: 1.0, dur: 3.5, vol: 0.5, name: 'أ. دلال زيدان'},
-  {kind: 'video', src: 'IMG_3847.mp4', from: 8.9, dur: 2.55, vol: 0.5},
   // ٦) الوداع: المذيعة "عساكم على القوة..." ثم صوتها على الأحضان
   {kind: 'video', src: 'IMG_2238.mp4', from: 0, dur: 4.6, vol: 1},
   {kind: 'video', src: 'IMG_2243.mp4', dur: 3.22, vo: VO2},
