@@ -73,7 +73,7 @@ const RAW_BEATS: Beat[] = [
   {from: 51.5, to: 60.8, label: 'الخطوة ٣', text: 'ثالث شي، قولوا له شنو تبون [بالضبط]: فيديو طولي للريلز، والكتابة تطلع مع الكلام، وستايل واحد من البداية للنهاية', visual: 'request', say: [51.71, 60.62]},
   {from: 60.8, to: 64.3, label: 'نصيحتي', text: 'ونصيحتي لكم: لا تقبلون [أول] [نسخة]', visual: 'versions', say: [61.0, 64.14]},
   {from: 64.3, to: 69.9, label: 'نصيحتي', text: 'اطلبوا منه صور من المشاهد قبل ما يطلّع الفيديو، وعدّلوا لين [يعجبكم]', visual: 'previews', say: [64.47, 69.72]},
-  {from: 69.9, to: 77.4, label: 'نصيحتي', text: 'وإذا ضبط الستايل، احفظوه كـ [Skill]، وكل فيديو بعدها يطلع بنفس [هويتكم]', visual: 'skill', say: [70.05, 76.8]},
+  {from: 69.9, to: 77.4, label: 'نصيحتي', text: 'وإذا ضبط الستايل، احفظوه [كـ\u00A0Skill]، وكل فيديو بعدها يطلع بنفس [هويتكم]', visual: 'skill', say: [70.05, 76.8]},
   {from: 77.4, to: 81.5, label: 'الخلاصة', text: 'شغل كان ياخذ مني [يوم] [كامل]، صار يخلص [بساعة]', visual: 'time', say: [77.59, 81.31]},
   {from: 81.5, to: 86.0, label: 'الخلاصة', text: 'وإذا حابين أعلمكم الطريقة كاملة، [اكتبوا] [بالتعليقات]', visual: 'comment', say: [81.65, 84.92]},
   {from: 86.0, to: 89.0, label: '', text: '', visual: 'end'},
@@ -247,7 +247,7 @@ const NoApp: React.FC<{b: Beat}> = ({b}) => {
       <Window delay={claude} h={560}>
         <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: 440, gap: 26}}>
           <Spark size={150} />
-          <div style={{fontSize: 44, fontWeight: 900, color: C.text}}>وش تبين نسوي اليوم؟</div>
+          <div style={{fontSize: 44, fontWeight: 900, color: C.text}}>شنو تبين نسوي اليوم؟</div>
         </div>
       </Window>
     );
@@ -561,8 +561,8 @@ const Previews: React.FC<{b: Beat}> = ({b}) => {
 const SkillScene: React.FC<{b: Beat}> = ({b}) => {
   const f = useCurrentFrame();
   const card = useSpring(at(b, 70.2), 11);
-  const badge = useSpring(at(b, 72.4), 8);
-  const outAt = at(b, 74.0);
+  const badge = useSpring(at(b, 72.85), 8);
+  const outAt = at(b, 73.2); // الفيديوهات تطلع على طول بعد كلمة Skill
   return (
     <>
       <div style={{position: 'absolute', top: 760, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `scale(${card})`}}>
@@ -708,6 +708,7 @@ const Sfx: React.FC = () => {
     if (b.visual.startsWith('ex:') || b.visual === 'steps') out.push(<Sequence key={'p' + i} from={st + 4} durationInFrames={20}><Audio src={staticFile('sfx/pop.wav')} volume={0.3} /></Sequence>);
     if (b.visual === 'code') for (let k = 28; k < 120; k += 4) out.push(<Sequence key={`k${k}`} from={st + k} durationInFrames={6}><Audio src={staticFile(`sfx/key${k % 4}.wav`)} volume={0.14} /></Sequence>);
   });
+  out.push(<Sequence key="skill" from={sec(m(72.85))} durationInFrames={20}><Audio src={staticFile('sfx/pop.wav')} volume={0.4} /></Sequence>);
   out.push(<Sequence key="stamp" from={sec(m(5.6))} durationInFrames={30}><Audio src={staticFile('sfx/impact.wav')} volume={0.3} /></Sequence>);
   out.push(<Sequence key="end" from={sec(m(86))} durationInFrames={60}><Audio src={staticFile('sfx/shimmer.wav')} volume={0.4} /></Sequence>);
   return <>{out}</>;
