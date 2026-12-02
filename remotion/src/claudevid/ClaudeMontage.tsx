@@ -47,36 +47,36 @@ type Beat = {
   say?: [number, number]; // وقت الجملة بالتسجيل (ثواني)
 };
 
-// الوقفات اللي قصّرناها من التسجيل (بعد كلمة Skill وقبل الختام)
-const CUTS: [number, number][] = [[73.25, 73.5], [76.95, 77.45]];
+// الوقفات اللي قصّرناها من التسجيل (قبل «أول شي»، بعد «Skill»، وقبل الختام)
+const CUTS: [number, number][] = [[39.0, 39.4], [71.55, 71.8], [74.95, 75.4]];
 // وقت بالتسجيل الأصلي → وقت بعد القص
 const m = (t: number) => t - CUTS.reduce((acc, [a, b]) => acc + Math.max(0, Math.min(t, b) - a), 0);
 
 // مقاطع الكلام بالتسجيل الأصلي (بين الوقفات) — عشان الكتابة تمشي مع الصوت
-const SPEECH: [number, number][] = [[1.96, 3.78], [4.19, 4.68], [4.85, 6.6], [7.1, 8.44], [9.09, 9.64], [9.94, 10.54], [10.81, 12.49], [12.86, 14.48], [14.89, 16.45], [16.9, 18.68], [18.85, 19.63], [20.02, 20.72], [20.9, 22.07], [22.45, 23.24], [23.86, 25.14], [25.39, 27.37], [27.93, 29.74], [30.2, 32.6], [33.01, 34.42], [34.82, 35.87], [36.36, 37.27], [37.46, 37.84], [37.96, 38.27], [38.87, 39.75], [40.12, 40.76], [41.44, 41.99], [42.39, 44.11], [44.23, 45.0], [45.46, 46.16], [46.49, 47.42], [47.81, 48.72], [49.23, 51.03], [51.15, 51.29], [51.79, 52.44], [52.81, 54.22], [54.79, 56.0], [56.35, 57.92], [58.4, 59.75], [59.98, 60.62], [61.0, 62.03], [62.41, 63.94], [64.47, 67.65], [68.06, 69.43], [70.05, 70.72], [70.85, 71.15], [71.45, 71.93], [72.18, 73.14], [73.58, 74.39], [74.66, 75.21], [75.42, 75.55], [75.67, 76.57], [77.61, 79.72], [80.11, 80.87], [81.02, 81.32], [81.65, 83.59], [83.97, 84.73]];
+const SPEECH: [number, number][] = [[0.55, 2.25], [2.58, 4.73], [5.28, 6.63], [7.23, 7.78], [8.14, 10.47], [10.86, 12.29], [12.57, 16.66], [17.11, 17.81], [18.26, 19.44], [19.65, 20.55], [21.02, 22.41], [22.71, 24.72], [25.32, 27.21], [27.69, 30.21], [30.77, 32.18], [32.38, 33.38], [33.91, 34.52], [34.85, 36.1], [36.71, 37.86], [38.0, 38.77], [39.61, 40.22], [40.69, 43.28], [43.87, 44.58], [44.95, 46.01], [46.34, 46.97], [47.66, 49.79], [50.77, 51.38], [51.78, 53.17], [53.73, 54.86], [55.22, 56.72], [57.25, 58.68], [58.89, 59.51], [59.97, 61.0], [61.4, 62.69], [63.47, 66.76], [67.2, 68.51], [69.1, 69.74], [70.54, 71.11], [71.27, 71.47], [71.93, 73.13], [73.27, 74.53], [75.61, 77.95], [78.4, 79.71], [80.1, 81.66], [82.09, 82.57], [82.94, 84.19]];
 
 // التوقيت مأخوذ من تسجيل جنان (الوقفات + تفريغ الكلام)، بالوقت الأصلي — يتحوّل تحت بـ m()
 const RAW_BEATS: Beat[] = [
-  {from: 0, to: 4.0, label: 'المونتاج مع Claude', text: 'كل الفيديوهات اللي بتشوفونها الحين…', visual: 'hook', say: [1.82, 3.78]},
-  {from: 4.0, to: 9.0, label: 'المونتاج مع Claude', text: 'ما فتحت فيها ولا برنامج مونتاج. سويتها كلها مع [Claude]', visual: 'noapp', say: [4.19, 8.71]},
-  {from: 9.0, to: 12.75, label: 'شلون يشتغل؟', text: 'Claude ما يقص ويلصق مثل البرامج العادية', visual: 'nocut', say: [9.09, 12.5]},
-  {from: 12.75, to: 19.85, label: 'شلون يشتغل؟', text: 'هو يكتب الفيديو [بالكود]: يصمم المشاهد، ويحركها، ويركّب الكتابة على صوتي كلمة كلمة', visual: 'code', say: [12.86, 19.67]},
-  {from: 19.85, to: 23.6, label: 'شلون يشتغل؟', text: 'وآخر شي يعطيني فيديو [جاهز] أنزله على طول', visual: 'file', say: [20.02, 23.3]},
-  {from: 23.6, to: 27.75, label: 'أمثلة من شغلي', text: 'وعشان تشوفون بعيونكم، هذي أمثلة أنا [منتجتها] مع Claude', visual: 'grid', say: [23.86, 27.43]},
-  {from: 27.75, to: 30.1, label: 'أمثلة من شغلي', text: 'فيديو ورشة [«معلم] [4.0»]', visual: 'ex:ws_present:p:ورشة «معلم 4.0»', say: [27.92, 29.75]},
-  {from: 30.1, to: 34.7, label: 'أمثلة من شغلي', text: 'وتغطية [المؤتمر] التربوي السادس والأربعين', visual: 'ex:conf:l:تغطية المؤتمر التربوي ٤٦', say: [30.2, 34.42]},
-  {from: 34.7, to: 37.35, label: 'أمثلة من شغلي', text: 'وأبرز توصيات المؤتمر [بموشن] [جرافيك]', visual: 'ex:recs:p:توصيات المؤتمر · موشن جرافيك', say: [34.82, 37.27]},
-  {from: 37.35, to: 38.75, label: 'أمثلة من شغلي', text: 'وفيديو للطلبة قبل [الاختبارات]', visual: 'ex:exam:p:فيديو للطلبة قبل الاختبارات', say: [37.46, 38.4]},
-  {from: 38.75, to: 41.3, label: 'الخطوات', text: 'والطريقة؟ [ثلاث] خطوات بس', visual: 'steps', say: [38.87, 40.93]},
-  {from: 41.3, to: 45.25, label: 'الخطوة ١', text: 'أول شي، فعّلوا ميزة [إنشاء] [الملفات] من الإعدادات', visual: 'settings', say: [41.44, 45.0]},
-  {from: 45.25, to: 51.5, label: 'الخطوة ٢', text: 'ثاني شي، عطوه موادكم: تسجيل [صوتكم]، والصور والمقاطع، وألوان [هويتكم]', visual: 'materials', say: [45.46, 51.29]},
-  {from: 51.5, to: 60.8, label: 'الخطوة ٣', text: 'ثالث شي، قولوا له شنو تبون [بالضبط]: فيديو طولي للريلز، والكتابة تطلع مع الكلام، وستايل واحد من البداية للنهاية', visual: 'request', say: [51.71, 60.62]},
-  {from: 60.8, to: 64.3, label: 'نصيحتي', text: 'ونصيحتي لكم: لا تقبلون [أول] [نسخة]', visual: 'versions', say: [61.0, 64.14]},
-  {from: 64.3, to: 69.9, label: 'نصيحتي', text: 'اطلبوا منه صور من المشاهد قبل ما يطلّع الفيديو، وعدّلوا لين [يعجبكم]', visual: 'previews', say: [64.47, 69.72]},
-  {from: 69.9, to: 77.4, label: 'نصيحتي', text: 'وإذا ضبط الستايل، احفظوه [كـ\u00A0Skill]، وكل فيديو بعدها يطلع بنفس [هويتكم]', visual: 'skill', say: [70.05, 76.8]},
-  {from: 77.4, to: 81.5, label: 'الخلاصة', text: 'شغل كان ياخذ مني [يوم] [كامل]، صار يخلص [بساعة]', visual: 'time', say: [77.59, 81.31]},
-  {from: 81.5, to: 86.0, label: 'الخلاصة', text: 'وإذا حابين أعلمكم الطريقة كاملة، [اكتبوا] [بالتعليقات]', visual: 'comment', say: [81.65, 84.92]},
-  {from: 86.0, to: 89.0, label: '', text: '', visual: 'end'},
+  {from: 0, to: 2.9, label: 'المونتاج مع Claude', text: 'كل الفيديوهات اللي بتشوفونها الحين…', visual: 'hook', say: [0.55, 2.95]},
+  {from: 2.9, to: 7.05, label: 'المونتاج مع Claude', text: 'ما فتحت فيها ولا برنامج مونتاج. سويتها كلها مع [Claude]', visual: 'noapp', say: [2.9, 6.63]},
+  {from: 7.05, to: 10.65, label: 'شلون يشتغل؟', text: 'Claude ما يقص ويلصق مثل البرامج العادية', visual: 'nocut', say: [7.23, 10.47]},
+  {from: 10.65, to: 16.9, label: 'شلون يشتغل؟', text: 'هو يكتب الفيديو [بالكود]: يصمم المشاهد، ويحركها، ويركّب الكتابة على صوتي كلمة كلمة', visual: 'code', say: [10.86, 16.66]},
+  {from: 16.9, to: 20.8, label: 'شلون يشتغل؟', text: 'وآخر شي يعطيني فيديو [جاهز] أنزله على طول', visual: 'file', say: [17.11, 20.55]},
+  {from: 20.8, to: 25.05, label: 'أمثلة من شغلي', text: 'وعشان تشوفون بعيونكم، هذي أمثلة أنا [منتجتها] مع Claude', visual: 'grid', say: [21.02, 24.72]},
+  {from: 25.05, to: 27.45, label: 'أمثلة من شغلي', text: 'فيديو ورشة [«معلم] [4.0»]', visual: 'ex:ws_present:p:ورشة «معلم 4.0»', say: [25.32, 27.21]},
+  {from: 27.45, to: 30.5, label: 'أمثلة من شغلي', text: 'وتغطية [المؤتمر] التربوي السادس والأربعين', visual: 'ex:conf:l:تغطية المؤتمر التربوي ٤٦', say: [27.69, 30.21]},
+  {from: 30.5, to: 33.65, label: 'أمثلة من شغلي', text: 'وأبرز توصيات المؤتمر [بموشن] [جرافيك]', visual: 'ex:recs:p:توصيات المؤتمر · موشن جرافيك', say: [30.77, 33.38]},
+  {from: 33.65, to: 36.4, label: 'أمثلة من شغلي', text: 'وفيديو للطلبة قبل [الاختبارات]', visual: 'ex:exam:p:فيديو للطلبة قبل الاختبارات', say: [33.91, 36.1]},
+  {from: 36.4, to: 39.3, label: 'الخطوات', text: 'والطريقة؟ [ثلاث] خطوات بس', visual: 'steps', say: [36.71, 38.77]},
+  {from: 39.3, to: 43.6, label: 'الخطوة ١', text: 'أول شي، فعّلوا ميزة [إنشاء] [الملفات] من الإعدادات', visual: 'settings', say: [39.61, 43.28]},
+  {from: 43.6, to: 50.3, label: 'الخطوة ٢', text: 'ثاني شي، عطوه موادكم: تسجيل [صوتكم]، والصور والمقاطع، وألوان [هويتكم]', visual: 'materials', say: [43.87, 49.79]},
+  {from: 50.3, to: 59.75, label: 'الخطوة ٣', text: 'ثالث شي، قولوا له شنو تبون [بالضبط]: فيديو طولي للريلز، والكتابة تطلع مع الكلام، وستايل واحد من البداية للنهاية', visual: 'request', say: [50.77, 59.51]},
+  {from: 59.75, to: 63.1, label: 'نصيحتي', text: 'ونصيحتي لكم: لا تقبلون [أول] [نسخة]', visual: 'versions', say: [59.97, 62.69]},
+  {from: 63.1, to: 68.8, label: 'نصيحتي', text: 'اطلبوا منه صور من المشاهد قبل ما يطلّع الفيديو، وعدّلوا لين [يعجبكم]', visual: 'previews', say: [63.47, 68.51]},
+  {from: 68.8, to: 75.2, label: 'نصيحتي', text: 'وإذا ضبط الستايل، احفظوه [كـ\u00A0Skill]، وكل فيديو بعدها يطلع بنفس [هويتكم]', visual: 'skill', say: [69.1, 74.53]},
+  {from: 75.2, to: 79.9, label: 'الخلاصة', text: 'شغل كان ياخذ مني [يوم] [كامل]، صار يخلص [بساعة]', visual: 'time', say: [75.61, 79.71]},
+  {from: 79.9, to: 84.6, label: 'الخلاصة', text: 'وإذا حابين أعلمكم الطريقة كاملة، [اكتبوا] [بالتعليقات]', visual: 'comment', say: [80.1, 84.19]},
+  {from: 84.6, to: 87.6, label: '', text: '', visual: 'end'},
 ];
 const BEATS: Beat[] = RAW_BEATS.map((b) => ({...b, from: m(b.from), to: m(b.to), say: b.say ? [b.say[0], b.say[1]] : undefined}));
 
@@ -224,12 +224,12 @@ const Check: React.FC<{size?: number}> = ({size = 40}) => (
 const Hook: React.FC = () => {
   const f = useCurrentFrame();
   const clips = ['ws_present', 'conf', 'recs', 'exam'];
-  const i = Math.min(3, Math.floor(f / 30));
+  const i = Math.min(3, Math.floor(f / 20));
   const s = useSpring(0, 14);
   return (
     <div style={{position: 'absolute', top: 760, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `scale(${0.9 + 0.1 * s})`, opacity: s}}>
       <div style={{background: C.dark, borderRadius: 54, padding: 14, boxShadow: '0 30px 80px rgba(0,0,0,0.3)', transform: 'rotate(-3deg)'}}>
-        <Sequence from={i * 30} durationInFrames={30} layout="none">
+        <Sequence from={i * 20} durationInFrames={20} layout="none">
           <Clip name={clips[i]} w={420} h={746} r={42} />
         </Sequence>
       </div>
@@ -237,11 +237,21 @@ const Hook: React.FC = () => {
   );
 };
 
+// برامج المونتاج المعروفة، وعلى كل واحد خط أحمر: ما استخدمتها
+const APPS = [
+  {name: 'CapCut', mark: 'CC', bg: '#111111', fg: '#ffffff'},
+  {name: 'Premiere Pro', mark: 'Pr', bg: '#1f1450', fg: '#b9a8ff'},
+  {name: 'Final Cut Pro', mark: 'FC', bg: '#2a2d34', fg: '#f2c35b'},
+  {name: 'InShot', mark: 'IS', bg: '#ef4a5a', fg: '#ffffff'},
+  {name: 'VN', mark: 'VN', bg: '#1b1b1b', fg: '#7ee0c3'},
+  {name: 'iMovie', mark: 'iM', bg: '#6a4fd8', fg: '#ffffff'},
+];
+
 const NoApp: React.FC<{b: Beat}> = ({b}) => {
   const f = useCurrentFrame();
-  const stamp = useSpring(at(b, 5.6), 9);
-  const claude = at(b, 6.9);
-  const tracks = [C.accent, '#7a8fd0', '#e3a93c'];
+  const appsIn = at(b, 3.3); // «ما فتحت فيها»
+  const strikeIn = at(b, 3.9); // «ولا برنامج مونتاج»
+  const claude = at(b, 5.3); // «سويتها كلها مع Claude»
   if (f >= claude) {
     return (
       <Window delay={claude} h={560}>
@@ -253,20 +263,23 @@ const NoApp: React.FC<{b: Beat}> = ({b}) => {
     );
   }
   return (
-    <div style={{position: 'absolute', top: 800, left: 120, right: 120}}>
-      <div style={{background: C.dark, borderRadius: 28, padding: 30, opacity: 1 - stamp * 0.4}}>
-        <div style={{height: 260, background: '#2c2a28', borderRadius: 16, marginBottom: 22}} />
-        {tracks.map((c, i) => (
-          <div key={i} style={{display: 'flex', gap: 8, marginBottom: 12}}>
-            {new Array(6).fill(0).map((_, k) => <div key={k} style={{flex: 1 + ((k * 7 + i * 3) % 4), height: 44, borderRadius: 8, background: c, opacity: 0.85}} />)}
+    <div style={{position: 'absolute', top: 780, left: 90, right: 90, display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 34, direction: 'ltr'}}>
+      {APPS.map((a, i) => {
+        const s = spring({frame: f - appsIn - i * 3, fps: FPS, config: {damping: 12}});
+        const line = interpolate(f, [strikeIn + i * 4, strikeIn + i * 4 + 6], [0, 1], clamp);
+        return (
+          <div key={a.name} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, transform: `scale(${s})`, opacity: s}}>
+            <div style={{position: 'relative', width: 230, height: 230}}>
+              <div style={{width: 230, height: 230, borderRadius: 54, background: a.bg, display: 'flex', alignItems: 'center', justifyContent: 'center',
+                fontSize: 96, fontWeight: 900, color: a.fg, boxShadow: '0 18px 40px rgba(0,0,0,0.22)', opacity: 1 - line * 0.45, fontFamily: 'sans-serif'}}>{a.mark}</div>
+              {/* الخط الأحمر */}
+              <div style={{position: 'absolute', left: -14, top: 106, width: line * 258, height: 18, background: '#e02424', borderRadius: 9,
+                transform: 'rotate(-40deg)', transformOrigin: '129px 9px', boxShadow: '0 2px 6px rgba(0,0,0,0.25)'}} />
+            </div>
+            <div style={{fontSize: 32, fontWeight: 800, color: C.text, opacity: 1 - line * 0.4}}>{a.name}</div>
           </div>
-        ))}
-      </div>
-      <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-        <div style={{transform: `scale(${stamp}) rotate(-12deg)`, border: `10px solid ${C.accent}`, color: C.accent, fontSize: 84, fontWeight: 900, padding: '0 40px', borderRadius: 20, background: 'rgba(255,255,255,0.9)'}}>
-          بدون برنامج
-        </div>
-      </div>
+        );
+      })}
     </div>
   );
 };
@@ -309,8 +322,8 @@ const CodeScene: React.FC<{b: Beat}> = ({b}) => {
   const full = lines.join('\n');
   const typed = Math.floor(interpolate(f, [28, 120], [0, full.length], clamp));
   const shown = full.slice(0, typed).split('\n');
-  const scenesIn = at(b, 15.0);
-  const wordsIn = at(b, 17.3);
+  const scenesIn = at(b, 12.6);
+  const wordsIn = at(b, 14.6);
   const words = ['يركّب', 'الكتابة', 'على', 'صوتي', 'كلمة', 'كلمة'];
   return (
     <Window h={900}>
@@ -429,7 +442,7 @@ const Steps: React.FC = () => {
 
 const Settings: React.FC<{b: Beat}> = ({b}) => {
   const f = useCurrentFrame();
-  const on = interpolate(f, [at(b, 42.6), at(b, 42.6) + 8], [0, 1], clamp);
+  const on = interpolate(f, [at(b, 41.3), at(b, 41.3) + 8], [0, 1], clamp);
   const row = (t: string, sub: string, active: boolean, k: number) => (
     <div key={k} style={{display: 'flex', alignItems: 'center', gap: 20, padding: '22px 10px', borderBottom: `2px solid ${C.line}`,
       background: active ? `rgba(196,81,63,${0.07 * on})` : 'transparent', borderRadius: 14, outline: active && on > 0.5 ? `3px solid ${C.accent}` : 'none'}}>
@@ -454,9 +467,9 @@ const Settings: React.FC<{b: Beat}> = ({b}) => {
 const Materials: React.FC<{b: Beat}> = ({b}) => {
   const f = useCurrentFrame();
   const items = [
-    {t: 'تسجيل صوتي.m4a', at: 47.6, icon: 'mic'},
-    {t: 'صور ومقاطع', at: 48.9, icon: 'img'},
-    {t: 'ألوان الهوية', at: 50.2, icon: 'color'},
+    {t: 'تسجيل صوتي.m4a', at: 46.35, icon: 'mic'},
+    {t: 'صور ومقاطع', at: 47.7, icon: 'img'},
+    {t: 'ألوان الهوية', at: 48.9, icon: 'color'},
   ];
   return (
     <Window h={700}>
@@ -484,9 +497,9 @@ const Materials: React.FC<{b: Beat}> = ({b}) => {
 const Request: React.FC<{b: Beat}> = ({b}) => {
   const f = useCurrentFrame();
   const items = [
-    {t: 'فيديو طولي للريلز', at: 54.4},
-    {t: 'الكتابة تطلع مع الكلام', at: 56.6},
-    {t: 'ستايل واحد من البداية للنهاية', at: 58.4},
+    {t: 'فيديو طولي للريلز', at: 53.73},
+    {t: 'الكتابة تطلع مع الكلام', at: 55.22},
+    {t: 'ستايل واحد من البداية للنهاية', at: 57.25},
   ];
   return (
     <Window h={640}>
@@ -507,7 +520,7 @@ const Request: React.FC<{b: Beat}> = ({b}) => {
 
 const Versions: React.FC<{b: Beat}> = ({b}) => {
   const f = useCurrentFrame();
-  const x = useSpring(at(b, 62.8), 9);
+  const x = useSpring(at(b, 61.9), 9);
   return (
     <div style={{position: 'absolute', top: 820, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
       {[2, 1, 0].map((k) => {
@@ -532,8 +545,8 @@ const Versions: React.FC<{b: Beat}> = ({b}) => {
 
 const Previews: React.FC<{b: Beat}> = ({b}) => {
   const f = useCurrentFrame();
-  const fixAt = at(b, 67.4);
-  const okAt = at(b, 69.0);
+  const fixAt = at(b, 65.6);
+  const okAt = at(b, 67.3);
   const items = ['ws_poster', 'ws_honor', 'conf', 'recs'];
   return (
     <Window title="Claude · معاينة المشاهد" h={860}>
@@ -560,9 +573,9 @@ const Previews: React.FC<{b: Beat}> = ({b}) => {
 
 const SkillScene: React.FC<{b: Beat}> = ({b}) => {
   const f = useCurrentFrame();
-  const card = useSpring(at(b, 70.2), 11);
-  const badge = useSpring(at(b, 72.85), 8);
-  const outAt = at(b, 73.2); // الفيديوهات تطلع على طول بعد كلمة Skill
+  const card = useSpring(at(b, 69.1), 11);
+  const badge = useSpring(at(b, 71.1), 8);
+  const outAt = at(b, 71.5); // الفيديوهات تطلع على طول بعد كلمة Skill
   return (
     <>
       <div style={{position: 'absolute', top: 760, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `scale(${card})`}}>
@@ -595,8 +608,8 @@ const SkillScene: React.FC<{b: Beat}> = ({b}) => {
 
 const TimeScene: React.FC<{b: Beat}> = ({b}) => {
   const f = useCurrentFrame();
-  const strike = interpolate(f, [at(b, 79.6), at(b, 79.6) + 10], [0, 1], clamp);
-  const hour = useSpring(at(b, 80.3), 9);
+  const strike = interpolate(f, [at(b, 77.6), at(b, 77.6) + 10], [0, 1], clamp);
+  const hour = useSpring(at(b, 78.45), 9);
   return (
     <div style={{position: 'absolute', top: 820, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 40, direction: 'rtl'}}>
       <svg width={260} height={260} viewBox="0 0 100 100">
@@ -618,7 +631,7 @@ const TimeScene: React.FC<{b: Beat}> = ({b}) => {
 
 const CommentScene: React.FC<{b: Beat}> = ({b}) => {
   const f = useCurrentFrame();
-  const typeAt = at(b, 84.0);
+  const typeAt = at(b, 82.95);
   const msg = 'حابين!';
   const typed = Math.floor(interpolate(f, [typeAt, typeAt + 14], [0, msg.length], clamp));
   const sent = useSpring(typeAt + 20, 10);
@@ -708,9 +721,10 @@ const Sfx: React.FC = () => {
     if (b.visual.startsWith('ex:') || b.visual === 'steps') out.push(<Sequence key={'p' + i} from={st + 4} durationInFrames={20}><Audio src={staticFile('sfx/pop.wav')} volume={0.3} /></Sequence>);
     if (b.visual === 'code') for (let k = 28; k < 120; k += 4) out.push(<Sequence key={`k${k}`} from={st + k} durationInFrames={6}><Audio src={staticFile(`sfx/key${k % 4}.wav`)} volume={0.14} /></Sequence>);
   });
-  out.push(<Sequence key="skill" from={sec(m(72.85))} durationInFrames={20}><Audio src={staticFile('sfx/pop.wav')} volume={0.4} /></Sequence>);
-  out.push(<Sequence key="stamp" from={sec(m(5.6))} durationInFrames={30}><Audio src={staticFile('sfx/impact.wav')} volume={0.3} /></Sequence>);
-  out.push(<Sequence key="end" from={sec(m(86))} durationInFrames={60}><Audio src={staticFile('sfx/shimmer.wav')} volume={0.4} /></Sequence>);
+  out.push(<Sequence key="skill" from={sec(m(71.1))} durationInFrames={20}><Audio src={staticFile('sfx/pop.wav')} volume={0.4} /></Sequence>);
+  // صوت مع كل خط أحمر على برامج المونتاج
+  for (let i = 0; i < 6; i++) out.push(<Sequence key={'x' + i} from={sec(m(3.9)) + i * 4} durationInFrames={10}><Audio src={staticFile('sfx/tick.wav')} volume={0.4} /></Sequence>);
+  out.push(<Sequence key="end" from={sec(m(84.6))} durationInFrames={60}><Audio src={staticFile('sfx/shimmer.wav')} volume={0.4} /></Sequence>);
   return <>{out}</>;
 };
 
@@ -718,7 +732,7 @@ export const ClaudeMontage: React.FC = () => {
   const f = useCurrentFrame();
   const total = totalFrames();
   const cur = BEATS.find((b) => f >= sec(b.from) && f < sec(b.to)) ?? BEATS[0];
-  const musicVol = (fr: number) => interpolate(fr, [0, 10, sec(m(85)), sec(m(86)), total - 25, total], [0, 0.07, 0.07, 0.25, 0.25, 0], clamp);
+  const musicVol = (fr: number) => interpolate(fr, [0, 10, sec(m(84.3)), sec(m(84.6)), total - 25, total], [0, 0.07, 0.07, 0.25, 0.25, 0], clamp);
   return (
     <AbsoluteFill style={{fontFamily, overflow: 'hidden'}}>
       <Background />
