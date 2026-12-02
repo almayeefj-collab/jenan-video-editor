@@ -239,12 +239,12 @@ const Hook: React.FC = () => {
 
 // برامج المونتاج المعروفة، وعلى كل واحد خط أحمر: ما استخدمتها
 const APPS = [
-  {name: 'CapCut', mark: 'CC', bg: '#111111', fg: '#ffffff'},
-  {name: 'Premiere Pro', mark: 'Pr', bg: '#1f1450', fg: '#b9a8ff'},
-  {name: 'Final Cut Pro', mark: 'FC', bg: '#2a2d34', fg: '#f2c35b'},
-  {name: 'InShot', mark: 'IS', bg: '#ef4a5a', fg: '#ffffff'},
-  {name: 'VN', mark: 'VN', bg: '#1b1b1b', fg: '#7ee0c3'},
-  {name: 'iMovie', mark: 'iM', bg: '#6a4fd8', fg: '#ffffff'},
+  {name: 'CapCut', img: 'capcut'},
+  {name: 'InShot', img: 'inshot'},
+  {name: 'Adobe Rush', img: 'rush'},
+  {name: 'VN', img: 'vn'},
+  {name: 'KineMaster', img: 'kinemaster'},
+  {name: 'GoPro Quik', img: 'quik'},
 ];
 
 const NoApp: React.FC<{b: Beat}> = ({b}) => {
@@ -270,8 +270,8 @@ const NoApp: React.FC<{b: Beat}> = ({b}) => {
         return (
           <div key={a.name} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, transform: `scale(${s})`, opacity: s}}>
             <div style={{position: 'relative', width: 230, height: 230}}>
-              <div style={{width: 230, height: 230, borderRadius: 54, background: a.bg, display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontSize: 96, fontWeight: 900, color: a.fg, boxShadow: '0 18px 40px rgba(0,0,0,0.22)', opacity: 1 - line * 0.45, fontFamily: 'sans-serif'}}>{a.mark}</div>
+              <Img src={staticFile(`claudevid/apps/${a.img}.png`)} style={{width: 230, height: 230, borderRadius: 54, display: 'block',
+                boxShadow: '0 18px 40px rgba(0,0,0,0.22)', opacity: 1 - line * 0.45}} />
               {/* الخط الأحمر */}
               <div style={{position: 'absolute', left: -14, top: 106, width: line * 258, height: 18, background: '#e02424', borderRadius: 9,
                 transform: 'rotate(-40deg)', transformOrigin: '129px 9px', boxShadow: '0 2px 6px rgba(0,0,0,0.25)'}} />
