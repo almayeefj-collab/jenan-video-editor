@@ -47,8 +47,16 @@ type Beat = {
   say?: [number, number]; // وقت الجملة بالتسجيل (ثواني)
 };
 
-// التوقيت مأخوذ من تسجيل جنان (الوقفات + تفريغ الكلام)
-const BEATS: Beat[] = [
+// الوقفات اللي قصّرناها من التسجيل (بعد كلمة Skill وقبل الختام)
+const CUTS: [number, number][] = [[73.25, 73.5], [76.95, 77.45]];
+// وقت بالتسجيل الأصلي → وقت بعد القص
+const m = (t: number) => t - CUTS.reduce((acc, [a, b]) => acc + Math.max(0, Math.min(t, b) - a), 0);
+
+// مقاطع الكلام بالتسجيل الأصلي (بين الوقفات) — عشان الكتابة تمشي مع الصوت
+const SPEECH: [number, number][] = [[1.96, 3.78], [4.19, 4.68], [4.85, 6.6], [7.1, 8.44], [9.09, 9.64], [9.94, 10.54], [10.81, 12.49], [12.86, 14.48], [14.89, 16.45], [16.9, 18.68], [18.85, 19.63], [20.02, 20.72], [20.9, 22.07], [22.45, 23.24], [23.86, 25.14], [25.39, 27.37], [27.93, 29.74], [30.2, 32.6], [33.01, 34.42], [34.82, 35.87], [36.36, 37.27], [37.46, 37.84], [37.96, 38.27], [38.87, 39.75], [40.12, 40.76], [41.44, 41.99], [42.39, 44.11], [44.23, 45.0], [45.46, 46.16], [46.49, 47.42], [47.81, 48.72], [49.23, 51.03], [51.15, 51.29], [51.79, 52.44], [52.81, 54.22], [54.79, 56.0], [56.35, 57.92], [58.4, 59.75], [59.98, 60.62], [61.0, 62.03], [62.41, 63.94], [64.47, 67.65], [68.06, 69.43], [70.05, 70.72], [70.85, 71.15], [71.45, 71.93], [72.18, 73.14], [73.58, 74.39], [74.66, 75.21], [75.42, 75.55], [75.67, 76.57], [77.61, 79.72], [80.11, 80.87], [81.02, 81.32], [81.65, 83.59], [83.97, 84.73]];
+
+// التوقيت مأخوذ من تسجيل جنان (الوقفات + تفريغ الكلام)، بالوقت الأصلي — يتحوّل تحت بـ m()
+const RAW_BEATS: Beat[] = [
   {from: 0, to: 4.0, label: 'المونتاج مع Claude', text: 'كل الفيديوهات اللي بتشوفونها الحين…', visual: 'hook', say: [1.82, 3.78]},
   {from: 4.0, to: 9.0, label: 'المونتاج مع Claude', text: 'ما فتحت فيها ولا برنامج مونتاج. سويتها كلها مع [Claude]', visual: 'noapp', say: [4.19, 8.71]},
   {from: 9.0, to: 12.75, label: 'شلون يشتغل؟', text: 'Claude ما يقص ويلصق مثل البرامج العادية', visual: 'nocut', say: [9.09, 12.5]},
@@ -70,12 +78,13 @@ const BEATS: Beat[] = [
   {from: 81.5, to: 86.0, label: 'الخلاصة', text: 'وإذا حابين أعلمكم الطريقة كاملة، [اكتبوا] [بالتعليقات]', visual: 'comment', say: [81.65, 84.92]},
   {from: 86.0, to: 89.0, label: '', text: '', visual: 'end'},
 ];
+const BEATS: Beat[] = RAW_BEATS.map((b) => ({...b, from: m(b.from), to: m(b.to), say: b.say ? [b.say[0], b.say[1]] : undefined}));
 
 const sec = (s: number) => Math.round(s * FPS);
 export const totalFrames = () => sec(BEATS[BEATS.length - 1].to);
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 // وقت بالتسجيل → فريم داخل المشهد
-const at = (b: Beat, t: number) => sec(t - b.from);
+const at = (b: Beat, t: number) => sec(m(t) - b.from);
 
 /* ───────────── عناصر عامة ───────────── */
 
@@ -117,18 +126,37 @@ const Header: React.FC<{label: string}> = ({label}) => {
 };
 
 // الكلام الرئيسي: ينكتب كلمة كلمة مع الصوت
+// وقت ظهور كل كلمة: نوزّع الكلمات على مقاطع الكلام الفعلية (نتخطى الوقفات)
+const wordTimes = (b: Beat, words: {w: string}[]) => {
+  if (!b.say) return words.map((_, i) => i * 4);
+  const [s0, s1] = b.say;
+  const chunks = SPEECH.map(([a, c]) => [Math.max(a, s0 - 0.05), Math.min(c, s1 + 0.05)] as [number, number]).filter(([a, c]) => c - a > 0.05);
+  const total = chunks.reduce((acc, [a, c]) => acc + (c - a), 0);
+  const weights = words.map((w) => w.w.length + 1);
+  const sumW = weights.reduce((x, y) => x + y, 0);
+  let cum = 0;
+  return words.map((_, i) => {
+    let pos = (cum / sumW) * total;
+    cum += weights[i];
+    for (const [a, c] of chunks) {
+      if (pos <= c - a) return at(b, a + pos - 0.12); // تطلع قبل النطق بشوي
+      pos -= c - a;
+    }
+    return at(b, s1);
+  });
+};
+
 const SpokenText: React.FC<{b: Beat}> = ({b}) => {
   const f = useCurrentFrame();
   const words = parseWords(b.text);
-  const [s, e] = b.say ? [at(b, b.say[0]), at(b, b.say[1])] : [0, 20];
-  const shown = interpolate(f, [s, e - 4], [0, words.length], clamp);
+  const times = wordTimes(b, words);
   const n = words.length;
   const size = n > 18 ? 54 : n > 11 ? 64 : n > 6 ? 78 : 92;
   return (
     <div style={{position: 'absolute', top: 230, left: 70, right: 70, height: 470, display: 'flex', alignItems: 'center', justifyContent: 'center', direction: 'rtl'}}>
       <div style={{textAlign: 'center', fontSize: size, fontWeight: 800, lineHeight: 1.5, color: C.text}}>
         {words.map((w, i) => {
-          const o = Math.max(0, Math.min(1, shown - i));
+          const o = interpolate(f, [times[i], times[i] + 4], [0, 1], clamp);
           return (
             <span key={i} style={{display: 'inline-block', margin: '0 8px', opacity: 0.12 + 0.88 * o, transform: `translateY(${(1 - o) * 14}px)`,
               color: w.hi ? C.accent : C.text, position: 'relative'}}>
@@ -532,14 +560,15 @@ const Previews: React.FC<{b: Beat}> = ({b}) => {
 
 const SkillScene: React.FC<{b: Beat}> = ({b}) => {
   const f = useCurrentFrame();
-  const card = useSpring(at(b, 71.8), 11);
+  const card = useSpring(at(b, 70.2), 11);
+  const badge = useSpring(at(b, 72.4), 8);
   const outAt = at(b, 74.0);
   return (
     <>
       <div style={{position: 'absolute', top: 760, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `scale(${card})`}}>
         <div style={{width: 760, background: C.card, border: `3px solid ${C.accent}`, borderRadius: 30, padding: 28, boxShadow: '0 24px 60px rgba(60,40,20,0.18)', direction: 'rtl'}}>
           <div style={{display: 'flex', alignItems: 'center', gap: 14}}>
-            <div style={{background: C.accent, color: '#fff', borderRadius: 12, padding: '2px 16px', fontSize: 26, fontWeight: 900}}>Skill</div>
+            <div style={{background: C.accent, color: '#fff', borderRadius: 12, padding: '2px 16px', fontSize: 26, fontWeight: 900, transform: `scale(${1 + 0.35 * Math.sin(Math.min(1, badge) * Math.PI)})`}}>Skill</div>
             <div style={{fontSize: 40, fontWeight: 900, color: C.text, direction: 'ltr'}}>my-style</div>
           </div>
           <div style={{display: 'flex', gap: 14, marginTop: 20, alignItems: 'center'}}>
@@ -671,12 +700,16 @@ const Sfx: React.FC = () => {
   const out: React.ReactNode[] = [];
   BEATS.forEach((b, i) => {
     const st = sec(b.from);
-    if (i > 0 && BEATS[i - 1].label !== b.label) out.push(<Sequence key={'w' + i} from={Math.max(0, st - 5)} durationInFrames={30}><Audio src={staticFile('sfx/whoosh.wav')} volume={0.22} /></Sequence>);
+    if (i > 0) {
+      const newSection = BEATS[i - 1].label !== b.label;
+      const src = newSection ? 'sfx/whoosh.wav' : i % 2 ? 'sfx/swoosh-up.wav' : 'sfx/swoosh-down.wav';
+      out.push(<Sequence key={'w' + i} from={Math.max(0, st - 6)} durationInFrames={30}><Audio src={staticFile(src)} volume={newSection ? 0.35 : 0.22} /></Sequence>);
+    }
     if (b.visual.startsWith('ex:') || b.visual === 'steps') out.push(<Sequence key={'p' + i} from={st + 4} durationInFrames={20}><Audio src={staticFile('sfx/pop.wav')} volume={0.3} /></Sequence>);
     if (b.visual === 'code') for (let k = 28; k < 120; k += 4) out.push(<Sequence key={`k${k}`} from={st + k} durationInFrames={6}><Audio src={staticFile(`sfx/key${k % 4}.wav`)} volume={0.14} /></Sequence>);
   });
-  out.push(<Sequence key="stamp" from={sec(5.6)} durationInFrames={30}><Audio src={staticFile('sfx/impact.wav')} volume={0.3} /></Sequence>);
-  out.push(<Sequence key="end" from={sec(86)} durationInFrames={60}><Audio src={staticFile('sfx/shimmer.wav')} volume={0.4} /></Sequence>);
+  out.push(<Sequence key="stamp" from={sec(m(5.6))} durationInFrames={30}><Audio src={staticFile('sfx/impact.wav')} volume={0.3} /></Sequence>);
+  out.push(<Sequence key="end" from={sec(m(86))} durationInFrames={60}><Audio src={staticFile('sfx/shimmer.wav')} volume={0.4} /></Sequence>);
   return <>{out}</>;
 };
 
@@ -684,7 +717,7 @@ export const ClaudeMontage: React.FC = () => {
   const f = useCurrentFrame();
   const total = totalFrames();
   const cur = BEATS.find((b) => f >= sec(b.from) && f < sec(b.to)) ?? BEATS[0];
-  const musicVol = (fr: number) => interpolate(fr, [0, 10, sec(85), sec(86), total - 25, total], [0, 0.07, 0.07, 0.25, 0.25, 0], clamp);
+  const musicVol = (fr: number) => interpolate(fr, [0, 10, sec(m(85)), sec(m(86)), total - 25, total], [0, 0.07, 0.07, 0.25, 0.25, 0], clamp);
   return (
     <AbsoluteFill style={{fontFamily, overflow: 'hidden'}}>
       <Background />
