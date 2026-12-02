@@ -3,6 +3,7 @@ import {
   AbsoluteFill,
   Audio,
   Img,
+  OffthreadVideo,
   Sequence,
   interpolate,
   random,
@@ -53,7 +54,7 @@ const THEMES: Record<ThemeName, Theme> = {
   },
 };
 
-type Visual = 'hook' | 'sources' | 'person' | 'chat' | 'sort' | 'phone' | 'nocode' | 'cta' | 'end';
+type Visual = 'hook' | 'sources' | 'person' | 'claude' | 'chat' | 'sort' | 'phone' | 'nocode' | 'cta' | 'end';
 type Scene = {
   from: number;
   to: number;
@@ -71,7 +72,7 @@ const SCENES: Scene[] = [
   {from: 3.7, to: 10.9, say: [4.03, 10.41], kicker: 'والمشكلة', headline: 'الشواهد متفرقة',
     caption: 'صور بالجوال، شهادات بالإيميل، وأوراق بالدرج… وتجمعونها [ليلة] [التسليم]', visual: 'sources'},
   {from: 10.9, to: 15.5, say: [11.36, 15.02], kicker: 'أنا شخصياً', headline: 'غيرت الطريقة كلها',
-    caption: 'أنا غيرت الطريقة كلها، وصار الذكاء الاصطناعي [مساعدي]', visual: 'person'},
+    caption: 'أنا غيرت الطريقة كلها، وصار الذكاء الاصطناعي [مساعدي]', visual: 'claude'},
   {from: 15.5, to: 20.6, say: [15.94, 20.21], kicker: 'الخطوة ١', headline: 'أرفع الشواهد',
     caption: 'أرفع كل الشواهد مرة وحدة، وأقوله [رتبها] على المعايير', visual: 'chat', step: 1},
   {from: 20.6, to: 26.0, say: [20.99, 25.5], kicker: 'الخطوة ٢', headline: 'يصنّف ويكتب الوصف',
@@ -233,27 +234,32 @@ const Clock: React.FC<{t: Theme; local: number}> = ({t, local}) => (
 
 /* ───────────── المشاهد ───────────── */
 
+// مقاطع وصور من فيديوهات جنان الحقيقية (remotion/public/footage/achieve)
+const FOOT = (n: string) => staticFile(`footage/achieve/${n}`);
+const Still: React.FC<{name: string; w: number; h: number; r?: number}> = ({name, w, h, r = 14}) => (
+  <Img src={FOOT(name + '.jpg')} style={{width: w, height: h, objectFit: 'cover', borderRadius: r, display: 'block'}} />
+);
+const Clip: React.FC<{name: string; w: number | string; h: number | string; r?: number}> = ({name, w, h, r = 14}) => (
+  <OffthreadVideo src={FOOT(name + '.mp4')} muted style={{width: w, height: h, objectFit: 'cover', borderRadius: r, display: 'block'}} />
+);
+
 const SourceCard: React.FC<{t: Theme; label: string; kind: 'phone' | 'mail' | 'drawer'}> = ({t, label, kind}) => (
-  <Card t={t} w={290} h={330} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 18}}>
-    <svg width={150} height={150} viewBox="0 0 100 100">
-      {kind === 'phone' && (
-        <>
-          <rect x={26} y={4} width={48} height={92} rx={10} fill={t.text} />
-          <rect x={30} y={12} width={40} height={74} rx={4} fill={t.soft} />
-          <rect x={33} y={16} width={16} height={16} rx={3} fill="#9cd3f0" /><rect x={51} y={16} width={16} height={16} rx={3} fill="#f6b7c5" />
-          <rect x={33} y={34} width={16} height={16} rx={3} fill="#b9e3b0" /><rect x={51} y={34} width={16} height={16} rx={3} fill="#ffd98a" />
-          <rect x={33} y={52} width={16} height={16} rx={3} fill="#c9b7f0" />
-        </>
-      )}
-      {kind === 'mail' && (
-        <>
-          <rect x={22} y={10} width={56} height={46} rx={4} fill="#fffdf4" stroke="#e3c27a" strokeWidth={3} />
-          <circle cx={64} cy={44} r={7} fill="#e9b949" />
-          <rect x={30} y={20} width={30} height={4} rx={2} fill={t.second} />
-          <rect x={8} y={40} width={84} height={54} rx={8} fill={t.accent} />
-          <path d="M8 44 L50 72 L92 44" fill="none" stroke={t.onAccent} strokeWidth={4} />
-        </>
-      )}
+  <Card t={t} w={290} h={330} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14}}>
+    {kind === 'phone' && (
+      <div style={{background: '#111', borderRadius: 22, padding: 6}}>
+        <Clip name="ws_talk" w={112} h={200} r={16} />
+      </div>
+    )}
+    {kind === 'mail' && (
+      <div style={{position: 'relative'}}>
+        <Still name="ws_cert" w={220} h={180} />
+        <svg width={80} height={60} viewBox="0 0 84 58" style={{position: 'absolute', left: -14, bottom: -14}}>
+          <rect x={0} y={2} width={84} height={54} rx={8} fill={t.accent} />
+          <path d="M0 6 L42 34 L84 6" fill="none" stroke={t.onAccent} strokeWidth={5} />
+        </svg>
+      </div>
+    )}
+    <svg width={150} height={150} viewBox="0 0 100 100" style={{display: kind === 'drawer' ? 'block' : 'none'}}>
       {kind === 'drawer' && (
         <>
           <rect x={18} y={8} width={44} height={30} rx={2} fill="#fff" stroke={t.line} strokeWidth={2} transform="rotate(-10 40 23)" />
@@ -286,7 +292,7 @@ const ChatWindow: React.FC<{t: Theme; local: number}> = ({t, local}) => {
           <div style={{display: 'flex', gap: 12, marginBottom: 14}}>
             {[0, 1, 2, 3, 4].map((i) => {
               const s = spring({frame: local - 14 - i * 5, fps, config: {damping: 10}});
-              return <div key={i} style={{transform: `scale(${s})`}}><Thumb hue={i * 45} size={96} /></div>;
+              return <div key={i} style={{transform: `scale(${s})`}}><Still name={['ws_poster', 'ws_present', 'ws_honor', 'ws_cert', 'conf'][i]} w={96} h={96} /></div>;
             })}
           </div>
           <div style={{fontSize: 22, fontWeight: 700, color: t.second, marginBottom: 6}}>+١٢ شاهد</div>
@@ -306,7 +312,7 @@ const ChatWindow: React.FC<{t: Theme; local: number}> = ({t, local}) => {
 const SortBoard: React.FC<{t: Theme; local: number}> = ({t, local}) => {
   const {fps} = useVideoConfig();
   const cols = [t.accent, t.second, '#e3a93c'];
-  const desc = 'شاركت في ورشة «التعلم النشط» وطبقت استراتيجياتها مع طالباتي…';
+  const desc = 'قدّمت ورشة «معلم 4.0» في ثانوية فاطمة الهاشمية بنات، وتم تكريمي في ختامها…';
   const typed = Math.floor(interpolate(local, [55, 120], [0, desc.length], clamp));
   const s = spring({frame: local - 45, fps, config: {damping: 13}});
   return (
@@ -319,7 +325,7 @@ const SortBoard: React.FC<{t: Theme; local: number}> = ({t, local}) => {
             <Card key={i} t={t} w={300} h={330} style={{transform: `translateY(${(1 - sp) * 60}px)`, opacity: sp, padding: 20, boxSizing: 'border-box'}}>
               <div style={{background: c, color: '#fff', borderRadius: 14, textAlign: 'center', fontSize: 32, fontWeight: 900, padding: '6px 0'}}>المعيار {['١', '٢', '٣'][i]}</div>
               <div style={{display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 16, justifyContent: 'center'}}>
-                {new Array(n).fill(0).map((_, k) => <Thumb key={k} hue={i * 60 + k * 25} size={110} />)}
+                {new Array(n).fill(0).map((_, k) => <Still key={k} name={[['ws_present', 'ws_talk', 'ws_poster'], ['ws_honor', 'ws_cert', 'conf'], ['recs', 'exam', 'conf2']][i][k]} w={110} h={110} />)}
               </div>
             </Card>
           );
@@ -328,7 +334,7 @@ const SortBoard: React.FC<{t: Theme; local: number}> = ({t, local}) => {
       <div style={{position: 'absolute', top: 940, left: 90, right: 90, transform: `scale(${s})`, direction: 'rtl'}}>
         <Card t={t} w={900} style={{padding: '26px 34px', boxSizing: 'border-box', border: `3px solid ${t.accent}`}}>
           <div style={{display: 'flex', alignItems: 'center', gap: 16}}>
-            <Thumb hue={20} size={110} />
+            <Still name="ws_honor" w={130} h={130} />
             <div style={{flex: 1}}>
               <div style={{fontSize: 26, fontWeight: 800, color: t.accent}}>وصف الشاهد · بأسلوبج</div>
               <div style={{fontSize: 34, fontWeight: 700, color: t.text, lineHeight: 1.45, minHeight: 100}}>{desc.slice(0, typed)}</div>
@@ -343,7 +349,7 @@ const SortBoard: React.FC<{t: Theme; local: number}> = ({t, local}) => {
 const PhoneSite: React.FC<{t: Theme; local: number}> = ({t, local}) => {
   const {fps} = useVideoConfig();
   const s = spring({frame: local - 4, fps, config: {damping: 14}});
-  const scroll = interpolate(local, [30, 120], [0, -330], clamp);
+  const scroll = interpolate(local, [30, 170], [0, -820], clamp);
   const link = spring({frame: local - 70, fps, config: {damping: 10}});
   const sw = [t.accent, t.second, '#e3a93c'];
   return (
@@ -356,12 +362,15 @@ const PhoneSite: React.FC<{t: Theme; local: number}> = ({t, local}) => {
                 <div style={{width: 130, height: 130, borderRadius: 65, border: '5px solid #fff', background: `url(${staticFile(PHOTO)}) 50% 8% / 230% #fff`}} />
                 <div style={{color: '#fff', fontSize: 30, fontWeight: 900}}>ملف إنجاز {NAME}</div>
               </div>
-              {['المعيار الأول', 'المعيار الثاني', 'المعيار الثالث', 'الشهادات'].map((h, i) => (
-                <div key={h} style={{margin: '22px 22px 0', padding: 18, borderRadius: 20, background: '#f7f3f6'}}>
-                  <div style={{fontSize: 26, fontWeight: 900, color: sw[i % 3]}}>{h}</div>
-                  <div style={{display: 'flex', gap: 10, marginTop: 10}}>
-                    {[0, 1, 2].map((k) => <Thumb key={k} hue={i * 50 + k * 30} size={105} />)}
-                  </div>
+              {[
+                {h: 'ورشة «معلم 4.0»', c: 'ws_present'},
+                {h: 'التكريم', c: 'ws_honor'},
+                {h: 'المؤتمر التربوي ٤٦', c: 'conf'},
+                {h: 'من إنتاجي', c: 'recs'},
+              ].map((it, i) => (
+                <div key={it.h} style={{margin: '22px 22px 0', padding: 16, borderRadius: 20, background: '#f7f3f6'}}>
+                  <div style={{fontSize: 26, fontWeight: 900, color: sw[i % 3], marginBottom: 10}}>{it.h}</div>
+                  <Clip name={it.c} w="100%" h={200} />
                 </div>
               ))}
             </div>
@@ -374,6 +383,24 @@ const PhoneSite: React.FC<{t: Theme; local: number}> = ({t, local}) => {
         </div>
       </div>
     </>
+  );
+};
+
+// جدار من فيديوهات جنان خلفها
+const WorkWall: React.FC<{t: Theme; local: number}> = ({t, local}) => {
+  const {fps} = useVideoConfig();
+  const names = ['ws_present', 'conf', 'recs', 'exam', 'claude', 'ws_honor', 'conf2', 'ws_talk', 'ws_poster'];
+  return (
+    <div style={{position: 'absolute', top: 470, left: 40, right: 40, display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16}}>
+      {names.map((n, i) => {
+        const sp = spring({frame: local - i * 3, fps, config: {damping: 14}});
+        return (
+          <div key={n} style={{opacity: 0.5 * sp, transform: `scale(${0.8 + 0.2 * sp})`}}>
+            <Clip name={n} w="100%" h={330} r={18} />
+          </div>
+        );
+      })}
+    </div>
   );
 };
 
@@ -448,6 +475,18 @@ const SceneVisual: React.FC<{t: Theme; scene: Scene; local: number; dur: number}
       );
     case 'person':
       return <Person t={t} local={local} dur={dur} scale={1.05} />;
+    case 'claude':
+      return (
+        <>
+          <Person t={t} local={local} dur={dur} x={-190} />
+          <Pop delay={18} local={local} x={810} y={960} rot={5}>
+            <div style={{background: '#111', borderRadius: 40, padding: 10, boxShadow: '0 30px 70px rgba(0,0,0,0.35)'}}>
+              <Clip name="claude" w={300} h={533} r={30} />
+            </div>
+            <div style={{marginTop: 14, textAlign: 'center', fontSize: 30, fontWeight: 900, color: t.accent, direction: 'rtl'}}>من شغلي مع Claude</div>
+          </Pop>
+        </>
+      );
     case 'chat':
       return <ChatWindow t={t} local={local} />;
     case 'sort':
@@ -457,6 +496,7 @@ const SceneVisual: React.FC<{t: Theme; scene: Scene; local: number; dur: number}
     case 'nocode':
       return (
         <>
+          <WorkWall t={t} local={local} />
           <Person t={t} local={local} dur={dur} x={-120} />
           <NoCodeBadge t={t} local={local} />
         </>
