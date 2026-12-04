@@ -55,7 +55,7 @@ export const Hook2: React.FC<S> = ({dark}) => {
   const x = prog(f, 8, 14);
   return (
     <>
-      <Headline dark={dark} text="وطلع *شين؟" size={110} at={0} />
+      <Headline dark={dark} text="وطلع *مو *حلو" size={104} at={0} />
       <div style={{position: 'absolute', top: 640, left: 130, transform: 'perspective(1200px) rotateY(16deg)'}}>
         <div style={{position: 'relative'}}>
           {f < 10 ? <VideoCard broken={x} /> : <DarkCard />}
@@ -264,7 +264,7 @@ export const Jump: React.FC<S> = ({dark}) => {
   const d = B(arc);
   return (
     <>
-      <Headline dark={dark} text="قاعدين *تنطّون كل المراحل" />
+      <Headline dark={dark} text="قاعدين ما تمشون *على *الترتيب" size={66} />
       <div style={{position: 'absolute', top: y0 + 30, left: 140, right: 140, height: 3, background: t.line, transform: `scaleX(${prog(f, 6, 20)})`}} />
       {steps.map((s, i) => (
         <Rise key={s} at={12 + i * 4} style={{position: 'absolute', top: y0 - 70, left: xs[i] - 90, width: 180, textAlign: 'center', opacity: 1 - gray * 0.6}}>
@@ -363,7 +363,7 @@ export const Dir2: React.FC<S> = ({dark}) => {
 export const Step1a: React.FC<S> = ({dark}) => {
   const t = theme(dark);
   const f = useCurrentFrame();
-  const qs = ['مين الجمهور ووش الهدف من الفيديو؟', 'وش الستايل والألوان المعتمدة؟', 'وش الإيقاع وطريقة الخاتمة؟'];
+  const qs = ['منو الجمهور؟ وشنو الهدف من الفيديو؟', 'شنو الستايل والألوان المعتمدة؟', 'شنو الإيقاع؟ وشلون تبون الخاتمة؟'];
   return (
     <>
       <BigNum dark={dark} n="01" top={300} />
@@ -434,7 +434,7 @@ export const Step2: React.FC<S> = ({dark}) => {
     <>
       <BigNum dark={dark} n="02" top={300} />
       <Tag dark={dark} ar="ثانياً" en="STEP 02" at={0} top={340} />
-      <Headline dark={dark} text="وصّفوا له *بالكلام وش عاجبكم" top={410} size={60} />
+      <Headline dark={dark} text="وصّفوا له *بالكلام شنو عاجبكم" top={410} size={60} />
       <svg width={1080} height={1920} style={{position: 'absolute', top: 0, left: 0}}>
         <path d="M 120 1060 Q 540 640 960 1060" fill="none" stroke={t.red} strokeOpacity={0.35} strokeWidth={3} />
       </svg>
