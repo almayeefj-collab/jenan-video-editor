@@ -117,6 +117,22 @@ export const SESSIONS = {
       salwa: {name: 'أ. سلوى الطراروة', role: 'رئيسة اللجنة المنظمة للمؤتمر', postRole: 'رئيسة اللجنة المنظمة', side: 'left', pos: '50% 25%'},
     },
   },
+  // ورشة عمل أ. أحمد الملا «سمات واضطرابات النفسية» (كما على شاشة القاعة) — 09.mp4 مع كلمة أ. سلوى والتكريم
+  mulla: {
+    kicker: 'ورشة عمل',
+    title: 'سمات واضطرابات النفسية',
+    titleLines: ['سمات', 'واضطرابات النفسية'],
+    event: EVENT,
+    dir: 'footage/panel/mulla',
+    postBg: 'footage/panel/mulla/bg09.jpg',
+    logos: [TARARWA],
+    host: 'mulla',
+    guests: [],
+    people: {
+      mulla: {name: 'أ. أحمد الملا', role: 'معالج سلوكي', postRole: 'معالج سلوكي', side: 'right', pos: '50% 25%'},
+      salwa: {name: 'أ. سلوى الطراروة', role: 'رئيسة اللجنة المنظمة للمؤتمر', postRole: 'رئيسة اللجنة المنظمة', side: 'left', pos: '50% 25%'},
+    },
+  },
 } satisfies Record<string, Session>;
 
 export type SessionKey = keyof typeof SESSIONS;
