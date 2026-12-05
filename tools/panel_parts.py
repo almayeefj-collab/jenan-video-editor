@@ -212,18 +212,25 @@ def hook_filters(hk, hook, A, F, D):
     fmt = 'aformat=sample_rates=48000:channel_layouts=stereo'
     w = K  # الصدى ياخذ الكلمة المفتاحية من بدايتها لآخر المقطع
     s1, s2, s3 = hk + 2, hk + 3, hk + 4
+    echo = hook.get('echo', True)  # "echo": false يشيل الصدى (يتلخبط إذا الجملة طويلة بعد الكلمة المفتاحية)
     a = [
-        f"[{hk}:a]{fmt},atrim=duration={A:.2f},asetpts=PTS-STARTPTS,asplit=2[hm][hw]",
+        f"[{hk}:a]{fmt},atrim=duration={A:.2f},asetpts=PTS-STARTPTS,asplit=2[hm][hw]" if echo else
+        f"[{hk}:a]{fmt},atrim=duration={A:.2f},asetpts=PTS-STARTPTS[hm]",
         f"[hm]afade=in:st=0:d=0.08,afade=out:st={A - 0.08:.2f}:d=0.08,apad=whole_dur={D:.2f}[hmain]",
         # الكلمة المفتاحية تتكرر 3 مرات بعدها وتخفت (صدى)، مع شوي تصفية عشان يبين بعيد
+    ]
+    if echo:
+        a += [
         f"[hw]atrim=start={w:.2f},asetpts=PTS-STARTPTS,highpass=f=250,lowpass=f=5000,asplit=3[e1][e2][e3]",
         f"[e1]volume=0.75,adelay={int((A - 0.05) * 1000)}|{int((A - 0.05) * 1000)}[d1]",
         f"[e2]volume=0.48,adelay={int((A + 0.35) * 1000)}|{int((A + 0.35) * 1000)}[d2]",
         f"[e3]volume=0.26,adelay={int((A + 0.75) * 1000)}|{int((A + 0.75) * 1000)}[d3]",
+        ]
+    a += [
         f"[{s1}:a]{fmt},volume=0.55[x1]",
         f"[{s2}:a]{fmt},volume=0.45,adelay={int(K * 1000)}|{int(K * 1000)}[x2]",
         f"[{s3}:a]{fmt},volume=0.55,adelay={int(max(0, D - 0.45) * 1000)}|{int(max(0, D - 0.45) * 1000)}[x3]",
-        f"[hmain][d1][d2][d3][x1][x2][x3]amix=inputs=7:normalize=0:duration=first,atrim=duration={D:.2f},afade=out:st={D - 0.2:.2f}:d=0.2[ha]",
+        f"[hmain]{'[d1][d2][d3]' if echo else ''}[x1][x2][x3]amix=inputs={7 if echo else 4}:normalize=0:duration=first,atrim=duration={D:.2f},afade=out:st={D - 0.2:.2f}:d=0.2[ha]",
     ]
     return v + a
 
