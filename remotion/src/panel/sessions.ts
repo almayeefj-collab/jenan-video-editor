@@ -133,6 +133,22 @@ export const SESSIONS = {
       salwa: {name: 'أ. سلوى الطراروة', role: 'رئيسة اللجنة المنظمة للمؤتمر', postRole: 'رئيسة اللجنة المنظمة', side: 'left', pos: '50% 25%'},
     },
   },
+  // ورشة أ. عبير فاضل الصباح «كيف تحمي بياناتك الرقمية» — أول 03.mp4 مع التكريم
+  abeer: {
+    kicker: 'ورشة عمل',
+    title: 'كيف تحمي بياناتك الرقمية',
+    titleLines: ['كيف تحمي', 'بياناتك الرقمية'],
+    event: EVENT,
+    dir: 'footage/panel/abeer',
+    postBg: 'footage/panel/abeer/bg03.jpg',
+    logos: [TARARWA],
+    host: 'abeer',
+    guests: [],
+    people: {
+      abeer: {name: 'أ. عبير فاضل الصباح', role: 'خبيرة أمن سيبراني', postRole: 'خبيرة أمن سيبراني', side: 'right', pos: '50% 25%'},
+      salwa: {name: 'أ. سلوى الطراروة', role: 'رئيسة اللجنة المنظمة للمؤتمر', postRole: 'رئيسة اللجنة المنظمة', side: 'left', pos: '50% 25%'},
+    },
+  },
 } satisfies Record<string, Session>;
 
 export type SessionKey = keyof typeof SESSIONS;
