@@ -138,11 +138,11 @@ export const PostPeople: React.FC<PostProps> = ({logo, session, theme}) => {
     <Background seed="people" bg={ss.postBg} />
     <AbsoluteFill style={{alignItems: 'center', paddingTop: logo ? 78 : 100}}>
       <div style={{fontSize: 36, fontWeight: 700, color: CREAM}}>{ss.kicker}</div>
-      <div style={{marginTop: 28}}><Label text="رئيسة الجلسة" /></div>
+      <div style={{marginTop: 28}}><Label text={ss.hostLabel ?? 'رئيسة الجلسة'} /></div>
       <div style={{marginTop: 22}}>
         <Person who={ss.host} session={session} size={three ? 230 : 250} nameSize={46} width={400} />
       </div>
-      <div style={{marginTop: 36}}><Label text="المحاورون" /></div>
+      <div style={{marginTop: 36}}><Label text={ss.guestsLabel ?? 'المحاورون'} /></div>
       <div style={{marginTop: 22, display: 'flex', gap: 10, justifyContent: 'center'}}>
         {ss.guests.map((g) => (
           <Person key={g} who={g} session={session} size={three ? 168 : 196} nameSize={three ? 32 : 38} width={three ? 310 : 400} />

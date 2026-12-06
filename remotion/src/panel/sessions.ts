@@ -19,6 +19,8 @@ export type Session = {
   host: string;
   guests: string[]; // بالترتيب من يمين البوست
   people: Record<string, Person>;
+  hostLabel?: string;   // فوق صورة رئيس الجلسة في البوست اليسار (الافتراضي «رئيسة الجلسة»)
+  guestsLabel?: string; // فوق الضيوف (الافتراضي «المحاورون»)
 };
 
 const EVENT = 'مؤتمر الكويت الدولي الأول للتدريب والتطوير';
@@ -147,6 +149,27 @@ export const SESSIONS = {
     people: {
       abeer: {name: 'أ. عبير فاضل الصباح', role: 'خبيرة أمن سيبراني', postRole: 'خبيرة أمن سيبراني', side: 'right', pos: '50% 25%'},
       salwa: {name: 'أ. سلوى الطراروة', role: 'رئيسة اللجنة المنظمة للمؤتمر', postRole: 'رئيسة اللجنة المنظمة', side: 'left', pos: '50% 25%'},
+    },
+  },
+  // «قانون العنف الأسري ما بين الواقع والتطبيق» — 03.mp4 بعد ورشة أ. عبير، مع التكريم
+  osra: {
+    kicker: 'الجلسة الحوارية',
+    title: 'قانون العنف الأسري ما بين الواقع والتطبيق',
+    titleLines: ['قانون العنف الأسري', 'ما بين الواقع والتطبيق'],
+    event: EVENT,
+    dir: 'footage/panel/osra',
+    postBg: 'footage/panel/osra/bg03.jpg',
+    logos: [TARARWA],
+    host: 'waleed',
+    hostLabel: 'محاور الجلسة',
+    guestsLabel: 'ضيوف الجلسة',
+    guests: ['ali', 'nadia', 'ahmed'],
+    people: {
+      waleed: {name: 'د. وليد الطراروة', role: 'محاور الجلسة — مستشار التخطيط الاستراتيجي والاستثمار البشري', postRole: 'مستشار التخطيط الاستراتيجي\nوالاستثمار البشري', side: 'right', pos: '50% 30%'},
+      ali: {name: 'أ. علي العلي', role: 'رئيس الجمعية الكويتية ضد العنف', postRole: 'رئيس الجمعية الكويتية\nضد العنف', side: 'right', pos: '50% 30%'},
+      nadia: {name: 'أ. ناديا آل بن علي', role: 'أخصائية اجتماعية في مجال العلاقات الزوجية', postRole: 'أخصائية اجتماعية\nفي العلاقات الزوجية', side: 'left', pos: '50% 30%'},
+      ahmed: {name: 'أ. أحمد القحطاني', role: 'محامٍ أمام المحكمة الدستورية ومحكمة التمييز', postRole: 'محامٍ أمام المحكمة\nالدستورية والتمييز', side: 'left', pos: '50% 30%'},
+      salwa: {name: 'أ. سلوى الطراروة', role: 'رئيسة اللجنة المنظمة للمؤتمر', postRole: 'رئيسة اللجنة المنظمة', side: 'right', pos: '50% 25%'},
     },
   },
 } satisfies Record<string, Session>;
