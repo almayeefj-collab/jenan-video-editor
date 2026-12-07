@@ -22,11 +22,11 @@ type Shot = {src: string; dur: number; from?: number; photo?: boolean; zoom?: [n
 
 // المدد بالثواني بعد التبطيء
 const SHOTS: Shot[] = [
-  {src: 's1_hug.mp4', dur: 18.2, zoom: [1, 1.18], origin: '50% 40%'},
-  {src: 's2_smile.mp4', dur: 2.8, zoom: [1.04, 1.16], origin: '50% 30%'},
-  {src: 's3_card.mp4', dur: 13.2, zoom: [1, 1.2], origin: '45% 45%'},
-  {src: 's4_box.mp4', dur: 16.6, zoom: [1, 1.15], origin: '55% 50%'},
-  {src: 's5_heart.mp4', dur: 4.1, zoom: [1.02, 1.16], origin: '50% 35%'},
+  {src: 's1_hug.mp4', dur: 18.1, zoom: [1, 1.18], origin: '50% 40%'},
+  {src: 's2_smile.mp4', dur: 2.7, zoom: [1.04, 1.16], origin: '50% 30%'},
+  {src: 's3_card.mp4', dur: 13.1, zoom: [1, 1.2], origin: '45% 45%'},
+  {src: 's4_box.mp4', dur: 16.5, zoom: [1, 1.15], origin: '55% 50%'},
+  {src: 's5_heart.mp4', dur: 4.0, zoom: [1.02, 1.16], origin: '50% 35%'},
   {src: 's6_ribbon.mp4', dur: 6.6, zoom: [1, 1.14], origin: '50% 35%'},
   {src: 'p1.jpg', dur: 5, photo: true, zoom: [1, 1.12], origin: '52% 38%'},
   {src: 'p2.jpg', dur: 0, photo: true, zoom: [1, 1.14], origin: '45% 40%'}, // تكمل لين آخر الموسيقى
