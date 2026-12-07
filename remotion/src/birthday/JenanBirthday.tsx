@@ -1,7 +1,6 @@
 // عيد ميلاد جنان — لقطات سلو موشن مع زوم إن بطيء، كروس فيد، وأغنية عيد ميلاد (بدون أصوات المقاطع)
-// الترتيب: لحظة المفاجأة والحضن ← الابتسامة ← البطاقة ← بوكس HBD JENAN ← يدها على قلبها ← الشريطة ← الصور
-// اللقطات المبطأة (0.5x بـ minterpolate) في public/footage/bday/ (ما ترفع للمستودع)
-// الأغنية: مقطع «عسى الله يجمل ناظره» (11 ثانية) مكرر بكروس فيد → public/footage/bday/song.wav (ما يرفع)
+// فيديوين: JenanBirthday (المفاجأة الأولى) و JenanBirthday2 (مفاجأة الكيكة) — الترتيب في CUTS تحت
+// اللقطات المبطأة (0.5x بـ minterpolate، ولقطات 60fps مبطأة بدون interpolation) والأغاني في public/footage/bday*/ (ما ترفع)
 // بديل بدون حقوق: tools/compose_birthday.py → public/music/birthday.wav
 import {fade} from '@remotion/transitions/fade';
 import {linearTiming, TransitionSeries} from '@remotion/transitions';
@@ -13,38 +12,64 @@ export const FPS = 30;
 export const WIDTH = 1080;
 export const HEIGHT = 1920;
 const XFADE = 15;
-const DIR = 'footage/bday/';
-const MUSIC_SECONDS = 72.89;
+// hard: قطع مباشر من اللقطة اللي قبلها بدل الكروس فيد
+type Shot = {src: string; dur: number; photo?: boolean; zoom?: [number, number]; origin?: string; hard?: boolean};
+type Cut = {dir: string; seconds: number; accent: string; glow: string; shots: Shot[]};
 
-const LILAC = '#D9C3F5';
-const PURPLE = '#7B4FC9';
-
-type Shot = {src: string; dur: number; from?: number; photo?: boolean; zoom?: [number, number]; origin?: string};
-
-// المدد بالثواني بعد التبطيء
-const SHOTS: Shot[] = [
-  {src: 's1_hug.mp4', dur: 18.1, zoom: [1, 1.18], origin: '50% 40%'},
-  {src: 's2_smile.mp4', dur: 2.7, zoom: [1.04, 1.16], origin: '50% 30%'},
-  {src: 's3_card.mp4', dur: 13.1, zoom: [1, 1.2], origin: '45% 45%'},
-  {src: 's4_box.mp4', dur: 16.5, zoom: [1, 1.15], origin: '55% 50%'},
-  {src: 's5_heart.mp4', dur: 4.0, zoom: [1.02, 1.16], origin: '50% 35%'},
-  {src: 's6_ribbon.mp4', dur: 6.6, zoom: [1, 1.14], origin: '50% 35%'},
-  {src: 'p1.jpg', dur: 5, photo: true, zoom: [1, 1.12], origin: '52% 38%'},
-  {src: 'p2.jpg', dur: 0, photo: true, zoom: [1, 1.14], origin: '45% 40%'}, // تكمل لين آخر الموسيقى
-];
-
-const shotFrames = (s: Shot, i: number) => {
-  if (i < SHOTS.length - 1) return Math.round(s.dur * FPS);
-  const used = SHOTS.slice(0, -1).reduce((a, x) => a + Math.round(x.dur * FPS) - XFADE, 0);
-  return Math.round(MUSIC_SECONDS * FPS) - used;
+// المدد بالثواني بعد التبطيء؛ آخر لقطة تكمل لين آخر الموسيقى
+export const CUTS: Record<1 | 2, Cut> = {
+  // الفيديو الأول: المفاجأة (سرعة عادية) ← الحضن بالسلو موشن بس ← الابتسامة ← البطاقة ← بوكس HBD JENAN ← يدها على قلبها ← الشريطة ← الصور
+  // الأغنية: مقطع حسين الجسمي (13.7 ثانية) مكرر بكروس فيد → footage/bday/song.wav
+  1: {
+    dir: 'footage/bday/',
+    seconds: 40.6,
+    accent: '#D9C3F5',
+    glow: '0 0 30px rgba(123,79,201,0.85), 0 4px 24px rgba(0,0,0,0.55)',
+    shots: [
+      {src: 'n1_surprise.mp4', dur: 3.9, zoom: [1, 1.05], origin: '50% 40%'},
+      // نفس اللقطة تكمل بالسلو موشن بقطع مباشر (speed ramp)
+      {src: 's1b_hug_slow.mp4', dur: 9.9, zoom: [1.05, 1.2], origin: '50% 40%', hard: true},
+      {src: 'n2_smile.mp4', dur: 1.4, zoom: [1.04, 1.1], origin: '50% 30%'},
+      {src: 'n3_card.mp4', dur: 6.6, zoom: [1, 1.15], origin: '45% 45%'},
+      {src: 'n4_box.mp4', dur: 8.3, zoom: [1, 1.12], origin: '55% 50%'},
+      {src: 'n5_heart.mp4', dur: 2.06, zoom: [1.02, 1.1], origin: '50% 35%'},
+      {src: 'n6_ribbon.mp4', dur: 3.33, zoom: [1, 1.08], origin: '50% 35%'},
+      {src: 'p1.jpg', dur: 4, photo: true, zoom: [1, 1.1], origin: '52% 38%'},
+      {src: 'p2.jpg', dur: 0, photo: true, zoom: [1, 1.12], origin: '45% 40%'},
+    ],
+  },
+  // الفيديو الثاني: مفاجأة الكيكة — ردة فعلها ← الكيكة ← يدها على قلبها ← ترقص ← تاخذ الكيكة ← لقطتين 60fps ← الصورة
+  // الأغنية: صوت مقطع التيك توك (8.5 ثانية) مكرر → footage/bday2/song.wav
+  2: {
+    dir: 'footage/bday2/',
+    seconds: 57,
+    accent: '#FFC9D6',
+    glow: '0 0 30px rgba(214,40,90,0.8), 0 4px 24px rgba(0,0,0,0.55)',
+    shots: [
+      {src: 'a_surprise.mp4', dur: 11.9, zoom: [1, 1.16], origin: '55% 35%'},
+      {src: 'b_cake.mp4', dur: 4.9, zoom: [1.02, 1.2], origin: '45% 60%'},
+      {src: 'c_heart.mp4', dur: 4.9, zoom: [1, 1.16], origin: '50% 35%'},
+      {src: 'd_dance.mp4', dur: 7.1, zoom: [1, 1.14], origin: '50% 35%'},
+      {src: 'e_take.mp4', dur: 8.3, zoom: [1, 1.15], origin: '50% 45%'},
+      {src: 'f_hold.mp4', dur: 8.9, zoom: [1, 1.15], origin: '50% 40%'},
+      {src: 'g_sit.mp4', dur: 7.5, zoom: [1, 1.14], origin: '50% 40%'},
+      {src: 'p1.jpg', dur: 0, photo: true, zoom: [1, 1.12], origin: '40% 45%'},
+    ],
+  },
 };
-export const totalFrames = () => Math.round(MUSIC_SECONDS * FPS);
+
+const shotFrames = (cut: Cut, i: number) => {
+  const {shots} = cut;
+  if (i < shots.length - 1) return Math.round(shots[i].dur * FPS);
+  const used = shots.slice(0, -1).reduce((a, x, j) => a + Math.round(x.dur * FPS) - (shots[j + 1].hard ? 0 : XFADE), 0);
+  return Math.round(cut.seconds * FPS) - used;
+};
+export const totalFrames = (part: 1 | 2 = 1) => Math.round(CUTS[part].seconds * FPS);
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const ease = Easing.bezier(0.33, 0, 0.2, 1);
-const glow = '0 0 30px rgba(123,79,201,0.85), 0 4px 24px rgba(0,0,0,0.55)';
 
-const ZoomShot: React.FC<{shot: Shot; frames: number}> = ({shot, frames}) => {
+const ZoomShot: React.FC<{shot: Shot; frames: number; dir: string}> = ({shot, frames, dir}) => {
   const frame = useCurrentFrame();
   const [z0, z1] = shot.zoom ?? [1, 1.15];
   const p = interpolate(frame, [0, frames], [0, 1], {...clamp, easing: Easing.bezier(0.4, 0, 0.6, 1)});
@@ -58,13 +83,13 @@ const ZoomShot: React.FC<{shot: Shot; frames: number}> = ({shot, frames}) => {
   };
   return (
     <AbsoluteFill style={{backgroundColor: 'black', overflow: 'hidden'}}>
-      {shot.photo ? <Img src={staticFile(DIR + shot.src)} style={style} /> : <OffthreadVideo src={staticFile(DIR + shot.src)} muted style={style} />}
+      {shot.photo ? <Img src={staticFile(dir + shot.src)} style={style} /> : <OffthreadVideo src={staticFile(dir + shot.src)} muted style={style} />}
     </AbsoluteFill>
   );
 };
 
 // لمعات تطفو لفوق بلون بنفسجي فاتح
-const Sparkles: React.FC<{count?: number}> = ({count = 26}) => {
+const Sparkles: React.FC<{count?: number; accent: string}> = ({count = 26, accent}) => {
   const frame = useCurrentFrame();
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
@@ -85,9 +110,9 @@ const Sparkles: React.FC<{count?: number}> = ({count = 26}) => {
               width: r,
               height: r,
               borderRadius: '50%',
-              background: i % 3 === 0 ? '#fff' : LILAC,
+              background: i % 3 === 0 ? '#fff' : accent,
               opacity: 0.55 * tw,
-              boxShadow: `0 0 ${r * 3}px ${r}px rgba(217,195,245,${0.5 * tw})`,
+              boxShadow: `0 0 ${r * 3}px ${r}px ${accent}${Math.round(0.5 * tw * 255).toString(16).padStart(2, '0')}`,
             }}
           />
         );
@@ -108,42 +133,44 @@ const reveal = (frame: number, start: number, end: number, d = 20) => {
 };
 
 // الختام فوق آخر صورة: «Happy Birthday» بس، بدون أي كتابة ثانية
-const Ending: React.FC<{start: number}> = ({start}) => {
+const Ending: React.FC<{start: number; cut: Cut}> = ({start, cut}) => {
   const frame = useCurrentFrame() - start;
   const end = 999999;
   return (
     <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 230}}>
       <AbsoluteFill style={{background: 'linear-gradient(to top, rgba(30,10,60,0.7), rgba(0,0,0,0) 50%)', opacity: interpolate(frame, [0, 30], [0, 1], clamp)}} />
-      <div style={{fontFamily: numberFamily, fontStyle: 'italic', fontSize: 118, color: '#fff', textShadow: glow, ...reveal(frame, 12, end, 28)}}>
+      <div style={{fontFamily: numberFamily, fontStyle: 'italic', fontSize: 118, color: '#fff', textShadow: cut.glow, ...reveal(frame, 12, end, 28)}}>
         Happy Birthday
       </div>
-      <div style={{width: interpolate(frame, [45, 80], [0, 420], {...clamp, easing: ease}), height: 3, marginTop: 26, background: `linear-gradient(90deg, transparent, ${LILAC}, transparent)`}} />
+      <div style={{width: interpolate(frame, [45, 80], [0, 420], {...clamp, easing: ease}), height: 3, marginTop: 26, background: `linear-gradient(90deg, transparent, ${cut.accent}, transparent)`}} />
     </AbsoluteFill>
   );
 };
 
-export const JenanBirthday: React.FC = () => {
+export const JenanBirthday: React.FC<{part: 1 | 2}> = ({part}) => {
   const frame = useCurrentFrame();
-  const total = totalFrames();
-  const lastStart = total - shotFrames(SHOTS[SHOTS.length - 1], SHOTS.length - 1);
+  const cut = CUTS[part];
+  const SHOTS = cut.shots;
+  const total = totalFrames(part);
+  const lastStart = total - shotFrames(cut, SHOTS.length - 1);
   return (
     <AbsoluteFill style={{backgroundColor: 'black'}}>
       <TransitionSeries>
         {SHOTS.map((s, i) => (
           <Fragment key={s.src}>
-            {i > 0 && <TransitionSeries.Transition presentation={fade()} timing={linearTiming({durationInFrames: XFADE})} />}
-            <TransitionSeries.Sequence durationInFrames={shotFrames(s, i)}>
-              <ZoomShot shot={s} frames={shotFrames(s, i)} />
+            {i > 0 && !s.hard && <TransitionSeries.Transition presentation={fade()} timing={linearTiming({durationInFrames: XFADE})} />}
+            <TransitionSeries.Sequence durationInFrames={shotFrames(cut, i)}>
+              <ZoomShot shot={s} frames={shotFrames(cut, i)} dir={cut.dir} />
             </TransitionSeries.Sequence>
           </Fragment>
         ))}
       </TransitionSeries>
       <Vignette />
-      <Sparkles />
-      {frame >= lastStart && <Ending start={lastStart} />}
+      <Sparkles accent={cut.accent} />
+      {frame >= lastStart && <Ending start={lastStart} cut={cut} />}
       {/* فيد من الأسود في البداية وللأسود في النهاية */}
       <AbsoluteFill style={{backgroundColor: 'black', opacity: interpolate(frame, [0, 12, total - 45, total], [1, 0, 0, 1], clamp)}} />
-      <Audio src={staticFile(DIR + 'song.wav')} />
+      <Audio src={staticFile(cut.dir + 'song.wav')} />
     </AbsoluteFill>
   );
 };

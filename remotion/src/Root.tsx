@@ -17,7 +17,8 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       {/* عيد ميلاد جنان — سلو موشن وزوم مع أغنية عيد ميلاد */}
-      <Composition id="JenanBirthday" component={JenanBirthday} durationInFrames={jbFrames()} fps={JB_FPS} width={JB_W} height={JB_H} />
+      <Composition id="JenanBirthday" component={JenanBirthday} durationInFrames={jbFrames(1)} fps={JB_FPS} width={JB_W} height={JB_H} defaultProps={{part: 1 as const}} />
+      <Composition id="JenanBirthday2" component={JenanBirthday} durationInFrames={jbFrames(2)} fps={JB_FPS} width={JB_W} height={JB_H} defaultProps={{part: 2 as const}} />
       {/* فريق العلاقات العامة — فاطمة الهاشمية، نسخة رسمية */}
       <Composition id="PRTeam" component={PRTeam} durationInFrames={prFrames()} fps={PR_FPS} width={PR_W} height={PR_H} />
       {/* ريل مستقبل التعليم بكلمة — جمعية المعلمين الكويتية */}
