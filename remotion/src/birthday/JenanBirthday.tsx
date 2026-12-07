@@ -14,7 +14,7 @@ export const HEIGHT = 1920;
 const XFADE = 15;
 // hard: قطع مباشر من اللقطة اللي قبلها بدل الكروس فيد
 type Shot = {src: string; dur: number; photo?: boolean; zoom?: [number, number]; origin?: string; hard?: boolean};
-type Cut = {dir: string; seconds: number; accent: string; glow: string; shots: Shot[]};
+type Cut = {dir: string; seconds: number; accent: string; glow: string; thanks: string; textBottom: number; textTopRight?: boolean; shots: Shot[]};
 
 // المدد بالثواني بعد التبطيء؛ آخر لقطة تكمل لين آخر الموسيقى
 export const CUTS: Record<1 | 2, Cut> = {
@@ -22,9 +22,11 @@ export const CUTS: Record<1 | 2, Cut> = {
   // الأغنية: مقطع حسين الجسمي (13.7 ثانية) مكرر بكروس فيد → footage/bday/song.wav
   1: {
     dir: 'footage/bday/',
-    seconds: 40.6,
+    seconds: 43,
     accent: '#D9C3F5',
     glow: '0 0 30px rgba(123,79,201,0.85), 0 4px 24px rgba(0,0,0,0.55)',
+    thanks: 'نورة وأم خالد',
+    textBottom: 200,
     shots: [
       {src: 'n1_surprise.mp4', dur: 3.9, zoom: [1, 1.05], origin: '50% 40%'},
       // نفس اللقطة تكمل بالسلو موشن بقطع مباشر (speed ramp)
@@ -45,6 +47,9 @@ export const CUTS: Record<1 | 2, Cut> = {
     seconds: 57,
     accent: '#FFC9D6',
     glow: '0 0 30px rgba(214,40,90,0.8), 0 4px 24px rgba(0,0,0,0.55)',
+    thanks: 'غصوني',
+    textBottom: 0,
+    textTopRight: true, // على الجدار فوق يمين عشان ما تغطي الكيكة ووجهها
     shots: [
       {src: 'a_surprise.mp4', dur: 11.9, zoom: [1, 1.16], origin: '55% 35%'},
       {src: 'b_cake.mp4', dur: 4.9, zoom: [1.02, 1.2], origin: '45% 60%'},
@@ -53,7 +58,7 @@ export const CUTS: Record<1 | 2, Cut> = {
       {src: 'e_take.mp4', dur: 8.3, zoom: [1, 1.15], origin: '50% 45%'},
       {src: 'f_hold.mp4', dur: 8.9, zoom: [1, 1.15], origin: '50% 40%'},
       {src: 'g_sit.mp4', dur: 7.5, zoom: [1, 1.14], origin: '50% 40%'},
-      {src: 'p1.jpg', dur: 0, photo: true, zoom: [1, 1.12], origin: '40% 45%'},
+      {src: 'p1.jpg', dur: 0, photo: true, zoom: [1, 1.06], origin: '40% 30%'},
     ],
   },
 };
@@ -132,17 +137,30 @@ const reveal = (frame: number, start: number, end: number, d = 20) => {
   return {opacity: p, filter: `blur(${(1 - p) * 10}px)`, transform: `translateY(${(1 - inP) * 30}px)`};
 };
 
-// الختام فوق آخر صورة: «Happy Birthday» بس، بدون أي كتابة ثانية
+// الختام فوق آخر صورة: «Happy Birthday» ثم «Thank you» واسم اللي سوت المفاجأة
 const Ending: React.FC<{start: number; cut: Cut}> = ({start, cut}) => {
   const frame = useCurrentFrame() - start;
   const end = 999999;
   return (
-    <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 230}}>
-      <AbsoluteFill style={{background: 'linear-gradient(to top, rgba(30,10,60,0.7), rgba(0,0,0,0) 50%)', opacity: interpolate(frame, [0, 30], [0, 1], clamp)}} />
-      <div style={{fontFamily: numberFamily, fontStyle: 'italic', fontSize: 118, color: '#fff', textShadow: cut.glow, ...reveal(frame, 12, end, 28)}}>
+    <AbsoluteFill style={cut.textTopRight ? {justifyContent: 'flex-start', alignItems: 'center', paddingTop: 170, paddingLeft: 380} : {justifyContent: 'flex-end', alignItems: 'center', paddingBottom: cut.textBottom}}>
+      <AbsoluteFill
+        style={{
+          background: cut.textTopRight
+            ? 'radial-gradient(ellipse at 72% 18%, rgba(60,10,30,0.55), rgba(0,0,0,0) 45%)'
+            : 'linear-gradient(to top, rgba(30,10,60,0.75), rgba(0,0,0,0) 55%)',
+          opacity: interpolate(frame, [0, 30], [0, 1], clamp),
+        }}
+      />
+      <div style={{fontFamily: numberFamily, fontStyle: 'italic', fontSize: cut.textTopRight ? 86 : 118, color: '#fff', textShadow: cut.glow, ...reveal(frame, 12, end, 28)}}>
         Happy Birthday
       </div>
-      <div style={{width: interpolate(frame, [45, 80], [0, 420], {...clamp, easing: ease}), height: 3, marginTop: 26, background: `linear-gradient(90deg, transparent, ${cut.accent}, transparent)`}} />
+      <div style={{width: interpolate(frame, [40, 75], [0, 420], {...clamp, easing: ease}), height: 3, marginTop: 22, background: `linear-gradient(90deg, transparent, ${cut.accent}, transparent)`}} />
+      <div style={{fontFamily: numberFamily, fontStyle: 'italic', fontSize: 68, color: cut.accent, textShadow: cut.glow, marginTop: 26, ...reveal(frame, 55, end, 26)}}>
+        Thank you
+      </div>
+      <div style={{fontFamily, fontWeight: 700, fontSize: 76, color: '#fff', textShadow: cut.glow, direction: 'rtl', marginTop: -4, ...reveal(frame, 68, end, 26)}}>
+        {cut.thanks}
+      </div>
     </AbsoluteFill>
   );
 };
