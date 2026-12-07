@@ -25,7 +25,7 @@ export const CUTS: Record<1 | 2, Cut> = {
     seconds: 43,
     accent: '#D9C3F5',
     glow: '0 0 30px rgba(123,79,201,0.85), 0 4px 24px rgba(0,0,0,0.55)',
-    thanks: 'نورة وأم خالد',
+    thanks: 'نورا وخلودي',
     textBottom: 200,
     shots: [
       {src: 'n1_surprise.mp4', dur: 3.9, zoom: [1, 1.05], origin: '50% 40%'},
