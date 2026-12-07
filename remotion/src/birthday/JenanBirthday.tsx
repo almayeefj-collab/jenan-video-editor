@@ -1,7 +1,8 @@
 // عيد ميلاد جنان — لقطات سلو موشن مع زوم إن بطيء، كروس فيد، وأغنية عيد ميلاد (بدون أصوات المقاطع)
 // الترتيب: لحظة المفاجأة والحضن ← الابتسامة ← البطاقة ← بوكس HBD JENAN ← يدها على قلبها ← الشريطة ← الصور
 // اللقطات المبطأة (0.5x بـ minterpolate) في public/footage/bday/ (ما ترفع للمستودع)
-// الموسيقى: tools/compose_birthday.py → public/music/birthday.wav
+// الأغنية: مقطع «عسى الله يجمل ناظره» (11 ثانية) مكرر بكروس فيد → public/footage/bday/song.wav (ما يرفع)
+// بديل بدون حقوق: tools/compose_birthday.py → public/music/birthday.wav
 import {fade} from '@remotion/transitions/fade';
 import {linearTiming, TransitionSeries} from '@remotion/transitions';
 import {Fragment} from 'react';
@@ -106,29 +107,15 @@ const reveal = (frame: number, start: number, end: number, d = 20) => {
   return {opacity: p, filter: `blur(${(1 - p) * 10}px)`, transform: `translateY(${(1 - inP) * 30}px)`};
 };
 
-// عنوان البداية فوق لقطة المفاجأة
-const Opening: React.FC = () => {
-  const frame = useCurrentFrame();
-  const end = 5.2 * FPS;
-  return (
-    <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 260}}>
-      <AbsoluteFill style={{background: 'linear-gradient(to top, rgba(30,10,60,0.55), rgba(0,0,0,0) 45%)', opacity: interpolate(frame, [0, 15, end - 20, end], [0, 1, 1, 0], clamp)}} />
-      <div style={{fontFamily: numberFamily, fontStyle: 'italic', fontSize: 104, color: '#fff', textShadow: glow, ...reveal(frame, 8, end)}}>Happy Birthday</div>
-      <div style={{fontFamily, fontWeight: 800, fontSize: 150, color: LILAC, textShadow: glow, marginTop: -10, ...reveal(frame, 22, end)}}>جنان</div>
-    </AbsoluteFill>
-  );
-};
-
-// الختام فوق آخر صورة
+// الختام فوق آخر صورة: «Happy Birthday» بس، بدون أي كتابة ثانية
 const Ending: React.FC<{start: number}> = ({start}) => {
   const frame = useCurrentFrame() - start;
   const end = 999999;
   return (
     <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 230}}>
       <AbsoluteFill style={{background: 'linear-gradient(to top, rgba(30,10,60,0.7), rgba(0,0,0,0) 50%)', opacity: interpolate(frame, [0, 30], [0, 1], clamp)}} />
-      <div style={{fontFamily, fontWeight: 800, fontSize: 96, color: '#fff', textShadow: glow, direction: 'rtl', ...reveal(frame, 10, end, 26)}}>كل عام وأنتِ بخير</div>
-      <div style={{fontFamily: numberFamily, fontStyle: 'italic', fontSize: 78, color: LILAC, textShadow: glow, marginTop: 6, ...reveal(frame, 30, end, 26)}}>
-        Happy Birthday Jenan
+      <div style={{fontFamily: numberFamily, fontStyle: 'italic', fontSize: 118, color: '#fff', textShadow: glow, ...reveal(frame, 12, end, 28)}}>
+        Happy Birthday
       </div>
       <div style={{width: interpolate(frame, [45, 80], [0, 420], {...clamp, easing: ease}), height: 3, marginTop: 26, background: `linear-gradient(90deg, transparent, ${LILAC}, transparent)`}} />
     </AbsoluteFill>
@@ -153,11 +140,10 @@ export const JenanBirthday: React.FC = () => {
       </TransitionSeries>
       <Vignette />
       <Sparkles />
-      {frame < 6 * FPS && <Opening />}
       {frame >= lastStart && <Ending start={lastStart} />}
       {/* فيد من الأسود في البداية وللأسود في النهاية */}
       <AbsoluteFill style={{backgroundColor: 'black', opacity: interpolate(frame, [0, 12, total - 45, total], [1, 0, 0, 1], clamp)}} />
-      <Audio src={staticFile('music/birthday.wav')} />
+      <Audio src={staticFile(DIR + 'song.wav')} />
     </AbsoluteFill>
   );
 };
