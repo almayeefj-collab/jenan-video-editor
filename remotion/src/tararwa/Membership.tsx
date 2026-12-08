@@ -14,7 +14,7 @@ export const totalFrames = () => Math.round(DURATION * FPS);
 const NAVY = '#0B1838';
 const BLUE = '#2C64A3';
 const SKY = '#7FB5E6';
-const GOLD = '#E3C06A';
+const GOLD = '#0E2A66'; // كان ذهبي — صار كحلي حسب طلب العميل
 const CREAM = '#FFF6E2';
 const CONF_LOGO = 'brand/kicd-2026-logo.png';
 const TAR_LOGO = 'brand/tararwa-logo.png';
@@ -67,7 +67,7 @@ const IntroAndCornerLogo: React.FC = () => {
         <AbsoluteFill style={{opacity: gradOpacity, background: `linear-gradient(165deg, ${SKY} 0%, ${BLUE} 45%, ${NAVY} 100%)`}}>
           {/* لمعة متحركة على التدرّج */}
           <AbsoluteFill style={{background: `radial-gradient(circle at ${30 + t * 18}% ${25 + t * 6}%, rgba(255,255,255,0.35), transparent 45%)`}} />
-          <AbsoluteFill style={{background: `radial-gradient(circle at 80% 90%, rgba(227,192,106,0.28), transparent 50%)`}} />
+          <AbsoluteFill style={{background: `radial-gradient(circle at 80% 90%, rgba(127,181,230,0.28), transparent 50%)`}} />
           {Array.from({length: 26}).map((_, i) => {
             const x = (i * 137) % 100, y0 = (i * 61) % 100;
             const y = (y0 - t * (6 + (i % 5) * 2) + 100) % 100;
@@ -76,7 +76,7 @@ const IntroAndCornerLogo: React.FC = () => {
         </AbsoluteFill>
       ) : null}
       <div style={{position: 'absolute', left: cx - size / 2, top: cy - size / 2, width: size, height: size, borderRadius: '50%',
-        boxShadow: `0 0 ${interpolate(p, [0, 1], [60 + 40 * glow, 18])}px rgba(227,192,106,${interpolate(p, [0, 1], [0.75, 0.45])}), 0 10px 30px rgba(0,0,0,0.35)`}}>
+        boxShadow: `0 0 ${interpolate(p, [0, 1], [60 + 40 * glow, 18])}px rgba(127,181,230,${interpolate(p, [0, 1], [0.75, 0.45])}), 0 10px 30px rgba(0,0,0,0.35)`}}>
         <Img src={staticFile(CONF_LOGO)} style={{width: '100%', height: '100%', borderRadius: '50%'}} />
       </div>
     </AbsoluteFill>
@@ -99,7 +99,7 @@ const Captions: React.FC = () => {
   const inP = interpolate(t, [start, start + 0.18], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
   return (
     <div style={{position: 'absolute', left: 0, right: 0, bottom: 70, display: 'flex', justifyContent: 'center', direction: 'rtl', fontFamily}}>
-      <div style={{maxWidth: 940, padding: '18px 34px 22px', borderRadius: 30, background: 'rgba(11,24,56,0.78)', border: `2px solid rgba(227,192,106,0.55)`,
+      <div style={{maxWidth: 940, padding: '18px 34px 22px', borderRadius: 30, background: 'rgba(11,24,56,0.78)', border: `2px solid rgba(127,181,230,0.55)`,
         boxShadow: '0 12px 40px rgba(0,0,0,0.35)', textAlign: 'center', lineHeight: 1.35,
         opacity: inP, transform: `translateY(${(1 - inP) * 24}px) scale(${0.96 + 0.04 * inP})`}}>
         {WORDS.slice(a, b + 1).map(([s, e, w], k) => {
@@ -108,8 +108,8 @@ const Captions: React.FC = () => {
           const pop = active ? interpolate(t, [s, s + 0.12], [1.12, 1.06], {extrapolateRight: 'clamp'}) : 1;
           return (
             <span key={k} style={{display: 'inline-block', margin: '0 8px', fontSize: 54, fontWeight: 800,
-              color: active ? GOLD : said ? '#FFFFFF' : 'rgba(255,255,255,0.55)', transform: `scale(${pop})`,
-              textShadow: active ? '0 0 18px rgba(227,192,106,0.55)' : '0 2px 8px rgba(0,0,0,0.5)'}}>{w}</span>
+              color: active ? SKY : said ? '#FFFFFF' : 'rgba(255,255,255,0.55)', transform: `scale(${pop})`,
+              textShadow: active ? '0 0 18px rgba(127,181,230,0.55)' : '0 2px 8px rgba(0,0,0,0.5)'}}>{w}</span>
           );
         })}
       </div>
@@ -150,7 +150,7 @@ const Pop: React.FC<{at: number; children: React.ReactNode; style?: React.CSSPro
 
 const SHADOW = '0 4px 14px rgba(0,0,0,0.75), 0 0 30px rgba(0,0,0,0.45)';
 const H: React.FC<{children: React.ReactNode; size?: number; color?: string}> = ({children, size = 72, color = '#fff'}) => (
-  <div style={{fontSize: size, fontWeight: 900, color, lineHeight: 1.25, textShadow: SHADOW}}>{children}</div>
+  <div style={{fontSize: size, fontWeight: 900, color, lineHeight: 1.25, textShadow: color === GOLD ? '0 0 3px #fff, 0 0 18px rgba(255,255,255,0.95), 0 0 34px rgba(255,255,255,0.7)' : SHADOW}}>{children}</div>
 );
 const GoldLine: React.FC<{at: number}> = ({at}) => {
   const s = useIn(at);
@@ -168,7 +168,7 @@ const MemberCard: React.FC<{at: number; width?: number}> = ({at, width = 760}) =
   return (
     <div style={{perspective: 1400, display: 'flex', justifyContent: 'center'}}>
       <div style={{position: 'relative', width, borderRadius: 34, overflow: 'hidden', transform: `rotateY(${(1 - s) * -85}deg) rotateX(${(1 - s) * 12}deg) translateY(${float}px) scale(${0.8 + 0.2 * s})`,
-        opacity: Math.min(1, s * 1.5), boxShadow: '0 30px 70px rgba(0,0,0,0.6), 0 0 0 3px rgba(227,192,106,0.8)'}}>
+        opacity: Math.min(1, s * 1.5), boxShadow: '0 30px 70px rgba(0,0,0,0.6), 0 0 0 3px rgba(127,181,230,0.8)'}}>
         <Img src={staticFile(MEMBER_CARD)} style={{width: '100%', display: 'block'}} />
         <div style={{position: 'absolute', top: -60, bottom: -60, left: `${shine}%`, width: '18%', transform: 'skewX(-20deg)', background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent)'}} />
       </div>
@@ -183,7 +183,7 @@ const Counter: React.FC<{at: number; to: number}> = ({at, to}) => {
   const s = useIn(at - 0.3);
   return (
     <div style={{fontSize: 260, fontWeight: 1000, lineHeight: 1, color: GOLD, direction: 'ltr', transform: `scale(${0.5 + 0.5 * s}) rotate(${(1 - s) * -8}deg)`,
-      textShadow: '0 6px 0 #9A7A2C, 0 12px 30px rgba(0,0,0,0.6), 0 0 60px rgba(227,192,106,0.5)'}}>
+      textShadow: '0 0 3px #fff, 0 0 26px rgba(255,255,255,0.95), 0 10px 26px rgba(0,0,0,0.35)'}}>
       {v}<span style={{fontSize: 190}}>%</span>
     </div>
   );
@@ -206,8 +206,8 @@ const PrioritySeal: React.FC<{at: number}> = ({at}) => {
         <circle cx="100" cy="100" r="90" fill={GOLD} />
       </svg>
       <svg viewBox="0 0 200 200" width="260" height="260" style={{position: 'absolute', inset: 0}}>
-        <circle cx="100" cy="100" r="74" fill={NAVY} stroke={CREAM} strokeWidth="3" strokeDasharray="6 6" />
-        <path d="M100 42 l9 19 21 3 -15 15 4 21 -19 -10 -19 10 4 -21 -15 -15 21 -3z" fill={GOLD} />
+        <circle cx="100" cy="100" r="74" fill={BLUE} stroke={CREAM} strokeWidth="3" strokeDasharray="6 6" />
+        <path d="M100 42 l9 19 21 3 -15 15 4 21 -19 -10 -19 10 4 -21 -15 -15 21 -3z" fill="#fff" />
         <text x="100" y="140" textAnchor="middle" fontFamily={fontFamily} fontWeight="900" fontSize="34" fill="#fff">أولوية</text>
       </svg>
     </div>
@@ -271,7 +271,7 @@ const HallPhoto: React.FC<{at: number}> = ({at}) => {
   const zoom = 1 + Math.max(0, t - at) * 0.02;
   return (
     <div style={{width: 760, height: 430, margin: '0 auto', borderRadius: 30, overflow: 'hidden', opacity: s, transform: `scale(${0.8 + 0.2 * s})`,
-      boxShadow: '0 26px 60px rgba(0,0,0,0.6), 0 0 0 3px rgba(227,192,106,0.85)'}}>
+      boxShadow: '0 26px 60px rgba(0,0,0,0.6), 0 0 0 3px rgba(127,181,230,0.85)'}}>
       <Img src={staticFile(HALL)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${zoom})`}} />
     </div>
   );
@@ -279,7 +279,7 @@ const HallPhoto: React.FC<{at: number}> = ({at}) => {
 
 const Phone: React.FC = () => (
   <svg width="96" height="96" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill={GOLD} />
-    <path d="M23 16c2 0 3 1 4 3l2 5c0 2-1 3-2 4 1 4 5 8 9 9 1-1 2-2 4-2l5 2c2 1 3 2 3 4 0 3-3 6-6 6-14 0-25-11-25-25 0-3 3-6 6-6z" fill={NAVY} />
+    <path d="M23 16c2 0 3 1 4 3l2 5c0 2-1 3-2 4 1 4 5 8 9 9 1-1 2-2 4-2l5 2c2 1 3 2 3 4 0 3-3 6-6 6-14 0-25-11-25-25 0-3 3-6 6-6z" fill="#fff" />
   </svg>
 );
 
@@ -303,12 +303,12 @@ const HandNumber: React.FC = () => {
   const bob = Math.sin((t - NUM_FROM) * 3) * 8;
   return (
     <div style={{position: 'absolute', left: 690, top: 1610 + bob, transform: `translate(-50%, -50%) scale(${0.3 + 0.7 * s})`, opacity: Math.min(1, s * 1.6) * out, fontFamily}}>
-      <div style={{position: 'absolute', inset: -50, borderRadius: 99, background: 'radial-gradient(ellipse, rgba(227,192,106,0.55), transparent 70%)', filter: 'blur(10px)'}} />
+      <div style={{position: 'absolute', inset: -50, borderRadius: 99, background: 'radial-gradient(ellipse, rgba(127,181,230,0.55), transparent 70%)', filter: 'blur(10px)'}} />
       <div style={{position: 'relative', display: 'flex', alignItems: 'center', gap: 18, padding: '16px 34px 18px 22px', borderRadius: 99,
-        background: `linear-gradient(135deg, #F6DD95, ${GOLD} 55%, #B8913A)`, boxShadow: '0 16px 40px rgba(0,0,0,0.55)', border: '3px solid #FFF3CC'}}>
-        <svg width="70" height="70" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill={NAVY} />
-          <path d="M23 16c2 0 3 1 4 3l2 5c0 2-1 3-2 4 1 4 5 8 9 9 1-1 2-2 4-2l5 2c2 1 3 2 3 4 0 3-3 6-6 6-14 0-25-11-25-25 0-3 3-6 6-6z" fill={GOLD} /></svg>
-        <div style={{fontSize: 56, fontWeight: 900, color: NAVY, direction: 'ltr', letterSpacing: 1, whiteSpace: 'nowrap'}}>{PHONE}</div>
+        background: `linear-gradient(135deg, ${BLUE}, ${NAVY})`, boxShadow: '0 16px 40px rgba(0,0,0,0.55)', border: `3px solid ${SKY}`}}>
+        <svg width="70" height="70" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#fff" />
+          <path d="M23 16c2 0 3 1 4 3l2 5c0 2-1 3-2 4 1 4 5 8 9 9 1-1 2-2 4-2l5 2c2 1 3 2 3 4 0 3-3 6-6 6-14 0-25-11-25-25 0-3 3-6 6-6z" fill={NAVY} /></svg>
+        <div style={{fontSize: 56, fontWeight: 900, color: '#fff', direction: 'ltr', letterSpacing: 1, whiteSpace: 'nowrap'}}>{PHONE}</div>
       </div>
     </div>
   );
@@ -354,7 +354,7 @@ const Graphics: React.FC = () => (
     </Group>
     {/* ٧ — كل هذا وأكثر + تواصلوا */}
     <Group from={29.8} to={33.15} top={1080}>
-      <H size={88}>كل هذا <span style={{color: GOLD}}>وأكثر</span></H>
+      <H size={88}>كل هذا <span style={{color: SKY}}>وأكثر</span></H>
       <Pop at={31.54} style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 24, marginTop: 22}}>
         <Phone /><H size={70}>تواصلوا معنا</H>
       </Pop>
