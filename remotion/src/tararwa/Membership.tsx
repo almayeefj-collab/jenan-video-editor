@@ -433,7 +433,7 @@ const SFX: React.FC = () => {
   );
 };
 
-export const Membership: React.FC<{introVariant?: IntroVariant}> = ({introVariant = 'navy'}) => {
+export const Membership: React.FC<{introVariant?: IntroVariant}> = ({introVariant = 'studio'}) => {
   const f = useCurrentFrame();
   const {fps, durationInFrames} = useVideoConfig();
   const endFade = interpolate(f, [durationInFrames - FADE * fps, durationInFrames - 1], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
