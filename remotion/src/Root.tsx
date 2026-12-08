@@ -13,6 +13,7 @@ import {Badge, HookCard, NEXT_FRAMES, PanelNext, FPS as PN_FPS, HEIGHT as PN_H, 
 import {POST_H, POST_W, PostPeople, PostTitle} from './panel/PanelPosts';
 import {COVER_H, COVER_W, ReelCover} from './panel/ReelCover';
 import {LightCover, LightPostProfile, LightPostQuote} from './panel/LightSet';
+import {FPS as TM_FPS, HEIGHT as TM_H, Membership, totalFrames as tmFrames, WIDTH as TM_W} from './tararwa/Membership';
 import {FPS as PR_FPS, HEIGHT as PR_H, PRTeam, totalFrames as prFrames, WIDTH as PR_W} from './pr/PRTeam';
 
 export const RemotionRoot: React.FC = () => {
@@ -33,6 +34,8 @@ export const RemotionRoot: React.FC = () => {
       <Still id="LightPostQuote" component={LightPostQuote} width={1080} height={1350} defaultProps={{session: 'zawaya_training' as const, who: 'salwa', photo: 'footage/panel/zawaya/cover-t1.jpg', palette: {bg: '#FBF5EE', bg2: '#F1E1DC', ink: '#3B1F24', accent: '#8E2F45'}}} />
       <Still id="LightPostProfile" component={LightPostProfile} width={1080} height={1350} defaultProps={{session: 'zawaya_training' as const, who: 'salwa', photo: 'footage/panel/zawaya/cover-t1.jpg', palette: {bg: '#FBF5EE', bg2: '#F1E1DC', ink: '#3B1F24', accent: '#8E2F45'}}} />
       <Still id="PanelBadge" component={Badge} width={PN_W} height={PN_H} defaultProps={{part: 1, parts: 16}} />
+      {/* عضوية الطراروة — فيديو مصوّر + موشن جرافيك */}
+      <Composition id="TararwaMembership" component={Membership} durationInFrames={tmFrames()} fps={TM_FPS} width={TM_W} height={TM_H} />
       {/* فريق العلاقات العامة — فاطمة الهاشمية، نسخة رسمية */}
       <Composition id="PRTeam" component={PRTeam} durationInFrames={prFrames()} fps={PR_FPS} width={PR_W} height={PR_H} />
       {/* ريل مستقبل التعليم بكلمة — جمعية المعلمين الكويتية */}
