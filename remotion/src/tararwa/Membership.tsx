@@ -93,7 +93,7 @@ const Captions: React.FC = () => {
     const e = i + 1 < LINES.length ? WORDS[LINES[i + 1][0]][0] : WORDS[b][1] + 0.6;
     return t >= s && t < e;
   });
-  if (idx < 0) return null;
+  if (idx < 0 || (t >= 33.2 && t < 35.94)) return null;
   const [a, b] = LINES[idx];
   const start = WORDS[a][0];
   const inP = interpolate(t, [start, start + 0.18], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
@@ -291,8 +291,32 @@ const Cap: React.FC = () => (
   </svg>
 );
 
+export const PHONE = '+965 0000 0000'; // رقم التواصل — يتحدّث لما يوصل
+const NUM_FROM = 33.2, NUM_TO = 35.94;
+const HandNumber: React.FC = () => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const t = sec(f, fps);
+  const s = spring({frame: f - Math.round(NUM_FROM * fps), fps, config: {damping: 10, mass: 0.6}});
+  const out = interpolate(t, [NUM_TO - 0.3, NUM_TO], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  if (t < NUM_FROM - 0.05 || t > NUM_TO + 0.05) return null;
+  const bob = Math.sin((t - NUM_FROM) * 3) * 8;
+  return (
+    <div style={{position: 'absolute', left: 690, top: 1610 + bob, transform: `translate(-50%, -50%) scale(${0.3 + 0.7 * s})`, opacity: Math.min(1, s * 1.6) * out, fontFamily}}>
+      <div style={{position: 'absolute', inset: -50, borderRadius: 99, background: 'radial-gradient(ellipse, rgba(227,192,106,0.55), transparent 70%)', filter: 'blur(10px)'}} />
+      <div style={{position: 'relative', display: 'flex', alignItems: 'center', gap: 18, padding: '16px 34px 18px 22px', borderRadius: 99,
+        background: `linear-gradient(135deg, #F6DD95, ${GOLD} 55%, #B8913A)`, boxShadow: '0 16px 40px rgba(0,0,0,0.55)', border: '3px solid #FFF3CC'}}>
+        <svg width="70" height="70" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill={NAVY} />
+          <path d="M23 16c2 0 3 1 4 3l2 5c0 2-1 3-2 4 1 4 5 8 9 9 1-1 2-2 4-2l5 2c2 1 3 2 3 4 0 3-3 6-6 6-14 0-25-11-25-25 0-3 3-6 6-6z" fill={GOLD} /></svg>
+        <div style={{fontSize: 56, fontWeight: 900, color: NAVY, direction: 'ltr', letterSpacing: 1, whiteSpace: 'nowrap'}}>{PHONE}</div>
+      </div>
+    </div>
+  );
+};
+
 const Graphics: React.FC = () => (
   <>
+    <HandNumber />
     {/* ١ — بطاقة عضوية الطراروة */}
     <Group from={INTRO_HOLD + 0.4} to={5.75} top={1010}>
       <MemberCard at={INTRO_HOLD + 0.4} width={660} />
@@ -329,12 +353,11 @@ const Graphics: React.FC = () => (
       <Pop at={27.1} style={{marginTop: 14}}><H size={66}>قاعة خاصة لك</H></Pop>
     </Group>
     {/* ٧ — كل هذا وأكثر + تواصلوا */}
-    <Group from={29.8} to={35.95} top={1080}>
+    <Group from={29.8} to={33.15} top={1080}>
       <H size={88}>كل هذا <span style={{color: GOLD}}>وأكثر</span></H>
       <Pop at={31.54} style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 24, marginTop: 22}}>
         <Phone /><H size={70}>تواصلوا معنا</H>
       </Pop>
-      <Pop at={33.98} style={{marginTop: 18}}><H size={60} color={GOLD}>واستمتعوا بالمميزات</H></Pop>
     </Group>
     {/* ٨ — ننتظركم */}
     <Group from={35.96} to={DURATION + 1} top={1060}>
@@ -352,7 +375,7 @@ const SFX: React.FC = () => {
     <>
       <Sequence from={0}><Audio src={staticFile('sfx/shimmer.wav')} volume={0.35} /></Sequence>
       <Sequence from={at(INTRO_HOLD)}><Audio src={staticFile('sfx/whoosh.wav')} volume={0.3} /></Sequence>
-      {[7.6, 13.4, 20.1, 23.78, 29.8, 35.96].map((s) => (
+      {[7.6, 13.4, 20.1, 23.78, 29.8, 33.2, 35.96].map((s) => (
         <Sequence key={s} from={at(s)}><Audio src={staticFile('sfx/swoosh-up.wav')} volume={0.18} /></Sequence>
       ))}
       <Sequence from={at(8.46)}><Audio src={staticFile('sfx/pop.wav')} volume={0.3} /></Sequence>
