@@ -47,8 +47,65 @@ const FADE = 1.0;       // فيد أوت النهاية
 const sec = (f: number, fps: number) => f / fps;
 const ease = Easing.bezier(0.22, 1, 0.36, 1);
 
+// خلفية البداية — ثلاث خيارات رسمية
+export type IntroVariant = 'navy' | 'studio' | 'marble';
+const IntroBg: React.FC<{variant: IntroVariant; t: number; opacity: number}> = ({variant, t, opacity}) => {
+  const pattern = (color: string, op: number) => (
+    <svg width="100%" height="100%" style={{position: 'absolute', inset: 0, opacity: op}}>
+      <defs>
+        <pattern id={`geo-${variant}`} width="120" height="120" patternUnits="userSpaceOnUse">
+          <path d="M60 6 L74 46 L114 60 L74 74 L60 114 L46 74 L6 60 L46 46 Z" fill="none" stroke={color} strokeWidth="2" />
+          <rect x="38" y="38" width="44" height="44" transform="rotate(45 60 60)" fill="none" stroke={color} strokeWidth="1.5" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill={`url(#geo-${variant})`} transform={`translate(0 ${-t * 12})`} />
+    </svg>
+  );
+  const frame = (color: string) => (
+    <>
+      <div style={{position: 'absolute', inset: 46, border: `2px solid ${color}`, opacity: 0.7}} />
+      <div style={{position: 'absolute', inset: 60, border: `1px solid ${color}`, opacity: 0.4}} />
+    </>
+  );
+  const sweep = <AbsoluteFill style={{background: `linear-gradient(115deg, transparent ${20 + t * 25}%, rgba(255,255,255,0.12) ${30 + t * 25}%, transparent ${40 + t * 25}%)`}} />;
+  if (variant === 'studio') {
+    // نفس الاستوديو مضبّب مع طبقة كحلية شفافة
+    return (
+      <AbsoluteFill style={{opacity}}>
+        <OffthreadVideo src={staticFile(VIDEO)} muted style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(28px) brightness(0.75)', transform: 'scale(1.15)'}} />
+        <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(10,22,48,0.55), rgba(10,22,48,0.85))'}} />
+        {sweep}
+        {frame('#C9D6EA')}
+      </AbsoluteFill>
+    );
+  }
+  if (variant === 'marble') {
+    // رخام كحلي داكن بعروق فضية
+    return (
+      <AbsoluteFill style={{opacity, background: 'radial-gradient(ellipse at 50% 40%, #1E3566 0%, #0C1A3A 55%, #050B1C 100%)'}}>
+        <svg width="100%" height="100%" style={{position: 'absolute', inset: 0, opacity: 0.35}} viewBox="0 0 1080 1920" preserveAspectRatio="none">
+          {[[-80, 300, 1200, 900], [-100, 1100, 1180, 600], [200, -50, 900, 1980], [-50, 1700, 1150, 1300], [700, -40, 300, 1960]].map(([x1, y1, x2, y2], i) => (
+            <path key={i} d={`M${x1} ${y1} C ${x1 + 300} ${y1 + 140 * (i % 2 ? 1 : -1)}, ${x2 - 300} ${y2 - 160}, ${x2} ${y2}`} stroke="#B9C7E0" strokeWidth={1 + (i % 3)} fill="none" style={{filter: 'blur(1.2px)'}} />
+          ))}
+        </svg>
+        {sweep}
+        {frame('#B9C7E0')}
+      </AbsoluteFill>
+    );
+  }
+  // navy: كحلي داكن فاخر بنقشة هندسية خفيفة
+  return (
+    <AbsoluteFill style={{opacity, background: 'radial-gradient(ellipse at 50% 42%, #1F3A78 0%, #0E2350 45%, #060F26 100%)'}}>
+      {pattern('#8FA8D6', 0.12)}
+      <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 44%, rgba(143,168,214,0.35), transparent 38%)'}} />
+      {sweep}
+      {frame('#8FA8D6')}
+    </AbsoluteFill>
+  );
+};
+
 // ---------- البداية: التدرّج + شعار المؤتمر اللي ينتقل للزاوية ----------
-const IntroAndCornerLogo: React.FC = () => {
+const IntroAndCornerLogo: React.FC<{variant: IntroVariant}> = ({variant}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = sec(f, fps);
@@ -64,19 +121,10 @@ const IntroAndCornerLogo: React.FC = () => {
   return (
     <AbsoluteFill>
       {gradOpacity > 0 ? (
-        <AbsoluteFill style={{opacity: gradOpacity, background: `linear-gradient(165deg, ${SKY} 0%, ${BLUE} 45%, ${NAVY} 100%)`}}>
-          {/* لمعة متحركة على التدرّج */}
-          <AbsoluteFill style={{background: `radial-gradient(circle at ${30 + t * 18}% ${25 + t * 6}%, rgba(255,255,255,0.35), transparent 45%)`}} />
-          <AbsoluteFill style={{background: `radial-gradient(circle at 80% 90%, rgba(127,181,230,0.28), transparent 50%)`}} />
-          {Array.from({length: 26}).map((_, i) => {
-            const x = (i * 137) % 100, y0 = (i * 61) % 100;
-            const y = (y0 - t * (6 + (i % 5) * 2) + 100) % 100;
-            return <div key={i} style={{position: 'absolute', left: `${x}%`, top: `${y}%`, width: 6 + (i % 3) * 4, height: 6 + (i % 3) * 4, borderRadius: 99, background: i % 4 === 0 ? GOLD : 'rgba(255,255,255,0.7)', opacity: 0.25 + (i % 5) * 0.08, filter: 'blur(1px)'}} />;
-          })}
-        </AbsoluteFill>
+        <IntroBg variant={variant} t={t} opacity={gradOpacity} />
       ) : null}
       <div style={{position: 'absolute', left: cx - size / 2, top: cy - size / 2, width: size, height: size, borderRadius: '50%',
-        boxShadow: `0 0 ${interpolate(p, [0, 1], [60 + 40 * glow, 18])}px rgba(127,181,230,${interpolate(p, [0, 1], [0.75, 0.45])}), 0 10px 30px rgba(0,0,0,0.35)`}}>
+        boxShadow: `0 0 ${interpolate(p, [0, 1], [40 + 20 * glow, 14])}px rgba(14,42,102,${interpolate(p, [0, 1], [0.35, 0.3])}), 0 14px 36px rgba(14,42,102,0.35)`}}>
         <Img src={staticFile(CONF_LOGO)} style={{width: '100%', height: '100%', borderRadius: '50%'}} />
       </div>
     </AbsoluteFill>
@@ -291,7 +339,7 @@ const Cap: React.FC = () => (
   </svg>
 );
 
-export const PHONE = '+965 0000 0000'; // رقم التواصل — يتحدّث لما يوصل
+export const PHONE = '+965 99306888'; // رقم التواصل
 const NUM_FROM = 33.2, NUM_TO = 35.94;
 const HandNumber: React.FC = () => {
   const f = useCurrentFrame();
@@ -385,7 +433,7 @@ const SFX: React.FC = () => {
   );
 };
 
-export const Membership: React.FC = () => {
+export const Membership: React.FC<{introVariant?: IntroVariant}> = ({introVariant = 'navy'}) => {
   const f = useCurrentFrame();
   const {fps, durationInFrames} = useVideoConfig();
   const endFade = interpolate(f, [durationInFrames - FADE * fps, durationInFrames - 1], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
@@ -396,10 +444,16 @@ export const Membership: React.FC = () => {
         {/* تظليل خفيف تحت عشان الكابشن يبين */}
         <AbsoluteFill style={{background: 'linear-gradient(180deg, transparent 60%, rgba(11,24,56,0.45) 100%)'}} />
         <Graphics />
-        <IntroAndCornerLogo />
-        <Captions />
+        <IntroAndCornerLogo variant={introVariant} />
       </AbsoluteFill>
       <SFX />
+      {/* موسيقى خفيفة (strings + بيانو) تحت الكلام */}
+      <Audio src={staticFile('music/tararwa-soft.wav')} volume={(fr) => {
+        const t = fr / fps;
+        const fadeIn = interpolate(t, [0, 1.2], [0, 1], {extrapolateRight: 'clamp'});
+        const out = interpolate(fr, [durationInFrames - FADE * fps * 1.5, durationInFrames - 1], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+        return 0.09 * fadeIn * out;
+      }} />
     </AbsoluteFill>
   );
 };
