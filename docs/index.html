@@ -826,7 +826,7 @@ function layout(){
 function zorder(){ leaves.forEach((l,i)=>{ l.style.zIndex = i<k ? (i+1) : (leaves.length*2 - i); }); }
 function bookShift(){
   let x=0; if(mode==='spread'){ if(k===0) x=pw/2; else if(k===leaves.length) x=-pw/2; }
-  book.style.transform=`translateX(${x}px) rotateX(${mode==='spread'?6:3}deg)`;
+  book.style.transform=`translateX(${x}px) rotateX(0deg)`;
 }
 function currentPages(){ if(!leaves.length) return [0];
   if(mode==='spread'){ const r=[]; if(k>0) r.push(2*k-1); if(k<leaves.length) r.push(2*k); return r.filter(p=>p<N); }
