@@ -19,6 +19,7 @@ const CREAM = '#FFF6E2';
 const CONF_LOGO = 'brand/kicd-2026-logo.png';
 const TAR_LOGO = 'brand/tararwa-logo.png';
 const VIDEO = 'footage/tararwa/membership.mp4';
+const MUSIC: string | null = null; // موسيقى العميل — تنحط لما توصل
 
 // توقيت الكلام (ثواني) من التفريغ — الكلمات مصحّحة إملائياً
 const WORDS: [number, number, string][] = [
@@ -125,7 +126,7 @@ const IntroAndCornerLogo: React.FC<{variant: IntroVariant}> = ({variant}) => {
       ) : null}
       <div style={{position: 'absolute', left: cx - size / 2, top: cy - size / 2, width: size, height: size, borderRadius: '50%',
         boxShadow: `0 0 ${interpolate(p, [0, 1], [40 + 20 * glow, 14])}px rgba(14,42,102,${interpolate(p, [0, 1], [0.35, 0.3])}), 0 14px 36px rgba(14,42,102,0.35)`}}>
-        <Img src={staticFile(CONF_LOGO)} style={{width: '100%', height: '100%', borderRadius: '50%'}} />
+        <Img src={staticFile(TAR_LOGO)} style={{width: '100%', height: '100%', borderRadius: '50%'}} />
       </div>
     </AbsoluteFill>
   );
@@ -366,49 +367,49 @@ const Graphics: React.FC = () => (
   <>
     <HandNumber />
     {/* ١ — بطاقة عضوية الطراروة */}
-    <Group from={INTRO_HOLD + 0.4} to={5.75} top={1010}>
+    <Group from={INTRO_HOLD + 0.4} to={5.75} top={1180}>
       <MemberCard at={INTRO_HOLD + 0.4} width={660} />
       <Pop at={3.76} style={{marginTop: 34}}><H size={70} color={GOLD}>سارع وانضم إلينا</H></Pop>
     </Group>
     {/* ٢ — خصم ١٥٪ (رقم حرّ بدون مربع) */}
-    <Group from={7.6} to={12.3} top={1030}>
+    <Group from={7.6} to={12.3} top={1200}>
       <H size={80}>خصم</H>
       <Counter at={8.46} to={15} />
       <Pop at={9.74}><H size={56} color={CREAM}>في إقامة الدورات والمعارض</H></Pop>
     </Group>
     {/* ٣ — عضوية شخصية: البطاقة مرة ثانية */}
-    <Group from={13.4} to={15.8} top={1030}>
+    <Group from={13.4} to={15.8} top={1200}>
       <MemberCard at={13.4} width={580} />
       <Pop at={13.6} style={{marginTop: 26}}><H size={66}>عضوية شخصية</H></Pop>
     </Group>
     {/* ٤ — أولوية التسجيل: ختم */}
-    <Group from={15.85} to={20.08} top={1020}>
+    <Group from={15.85} to={20.08} top={1190}>
       <PrioritySeal at={15.9} />
       <Pop at={17.08} style={{marginTop: 20}}><H size={70} color={GOLD}>تسجيل أولوية</H></Pop>
       <Pop at={17.78}><H size={48}>في المؤتمر الدولي السنوي</H></Pop>
     </Group>
     {/* ٥ — الخبراء والأكاديميين */}
-    <Group from={20.1} to={23.74} top={1080}>
+    <Group from={20.1} to={23.74} top={1250}>
       <Pop at={20.15}><Cap /></Pop>
       <H size={56}>تلتقي بمجموعة من</H>
       <Pop at={22.06}><H size={78} color={GOLD}>الخبراء والأكاديميين</H></Pop>
     </Group>
     {/* ٦ — للمدربين: قاعة خاصة */}
-    <Group from={23.78} to={29.78} top={1000}>
+    <Group from={23.78} to={29.78} top={1170}>
       <Pop at={23.8}><H size={60} color={GOLD}>إذا كنت مدرّباً</H></Pop>
       <GoldLine at={24.0} />
       <HallPhoto at={25.6} />
       <Pop at={27.1} style={{marginTop: 14}}><H size={66}>قاعة خاصة لك</H></Pop>
     </Group>
     {/* ٧ — كل هذا وأكثر + تواصلوا */}
-    <Group from={29.8} to={33.15} top={1080}>
+    <Group from={29.8} to={33.15} top={1250}>
       <H size={88}>كل هذا <span style={{color: SKY}}>وأكثر</span></H>
       <Pop at={31.54} style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 24, marginTop: 22}}>
         <Phone /><H size={70}>تواصلوا معنا</H>
       </Pop>
     </Group>
     {/* ٨ — ننتظركم */}
-    <Group from={35.96} to={DURATION + 1} top={1060}>
+    <Group from={35.96} to={DURATION + 1} top={1230}>
       <Pop at={36.0}><Img src={staticFile(TAR_LOGO)} style={{width: 170, height: 170, borderRadius: '50%', border: `4px solid ${GOLD}`, marginBottom: 10}} /></Pop>
       <H size={120} color={GOLD}>ننتظركم</H>
     </Group>
@@ -448,12 +449,12 @@ export const Membership: React.FC<{introVariant?: IntroVariant}> = ({introVarian
       </AbsoluteFill>
       <SFX />
       {/* موسيقى خفيفة (strings + بيانو) تحت الكلام */}
-      <Audio src={staticFile('music/tararwa-soft.wav')} volume={(fr) => {
+      {MUSIC ? <Audio src={staticFile(MUSIC)} volume={(fr) => {
         const t = fr / fps;
         const fadeIn = interpolate(t, [0, 1.2], [0, 1], {extrapolateRight: 'clamp'});
         const out = interpolate(fr, [durationInFrames - FADE * fps * 1.5, durationInFrames - 1], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
         return 0.09 * fadeIn * out;
-      }} />
+      }} /> : null}
     </AbsoluteFill>
   );
 };
