@@ -19,7 +19,7 @@ const CREAM = '#FFF6E2';
 const CONF_LOGO = 'brand/kicd-2026-logo.png';
 const TAR_LOGO = 'brand/tararwa-logo.png';
 const VIDEO = 'footage/tararwa/membership.mp4';
-const MUSIC: string | null = null; // موسيقى العميل — تنحط لما توصل
+const MUSIC: string | null = 'music/tararwa-client.wav'; // موسيقى أرسلها العميل
 
 // توقيت الكلام (ثواني) من التفريغ — الكلمات مصحّحة إملائياً
 const WORDS: [number, number, string][] = [
@@ -453,7 +453,7 @@ export const Membership: React.FC<{introVariant?: IntroVariant}> = ({introVarian
         const t = fr / fps;
         const fadeIn = interpolate(t, [0, 1.2], [0, 1], {extrapolateRight: 'clamp'});
         const out = interpolate(fr, [durationInFrames - FADE * fps * 1.5, durationInFrames - 1], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-        return 0.09 * fadeIn * out;
+        return 0.015 * fadeIn * out; // صوتها الأصلي واطي، فالموسيقى أوطى منه بحوالي ١٠ ديسيبل
       }} /> : null}
     </AbsoluteFill>
   );
