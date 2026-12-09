@@ -10,6 +10,7 @@ import {FPS as C46_FPS, HEIGHT as C46_H, totalFrames as c46Frames, WIDTH as C46_
 import {Recommendations46} from './conference46/Recommendations';
 import {FPS as C46B_FPS, HEIGHT as C46B_H, Recommendations46V2, totalFrames as c46bFrames, WIDTH as C46B_W} from './conference46/v2/Recommendations2';
 
+import {Cover as MGCover} from './motion/Cover';
 import {FPS as MG_FPS, HEIGHT as MG_H, MotionGuide, totalFrames as mgFrames, WIDTH as MG_W} from './motion/MotionGuide';
 import {FPS as PR_FPS, HEIGHT as PR_H, PRTeam, totalFrames as prFrames, WIDTH as PR_W} from './pr/PRTeam';
 
@@ -18,6 +19,7 @@ export const RemotionRoot: React.FC = () => {
     <>
       {/* ليش الوكيل ما يطلع لك الفيديو اللي تبيه؟ — موشن كريمي/داكن + أحمر */}
       <Composition id="MotionGuide" component={MotionGuide} durationInFrames={mgFrames()} fps={MG_FPS} width={MG_W} height={MG_H} />
+      <Composition id="MotionGuideCover" component={MGCover} durationInFrames={1} fps={MG_FPS} width={MG_W} height={MG_H} />
       {/* فريق العلاقات العامة — فاطمة الهاشمية، نسخة رسمية */}
       <Composition id="PRTeam" component={PRTeam} durationInFrames={prFrames()} fps={PR_FPS} width={PR_W} height={PR_H} />
       {/* ريل مستقبل التعليم بكلمة — جمعية المعلمين الكويتية */}
