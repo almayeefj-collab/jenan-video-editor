@@ -34,13 +34,12 @@ export const SCENES: Scene[] = [
   {C: Sc.Step3, dark: false, num: '11', label: 'الخطوة ٣', sec: 5.2},
   {C: Sc.Skill, dark: true, num: '12', label: 'نصيحتي', sec: 3.8},
   {C: Sc.Save, dark: false, num: '13', label: 'الخلاصة', sec: 2.8},
-  {C: Sc.Comment, dark: false, num: '13', label: 'الخلاصة', sec: 3.8, pace: 0.5},
   {C: Sc.End, dark: false, num: '13', label: 'الخلاصة', sec: 2.6},
 ];
 
 // بداية كل مشهد (ثانية) على تسجيل أ. جنان — مقاسة من الوقفات في public/motion/vo.mp3
 // المشهد الأخير (الخاتمة) يبدأ بعد آخر كلمة ويطول END_SEC
-const STARTS = [0, 5.62, 8.65, 14.64, 18.79, 21.3, 26.1, 32.24, 42.73, 45.88, 48.91, 58.81, 63.17, 66.33, 69.26, 74.48, 80.78, 90.82, 95.23, 100.9, 105.7];
+const STARTS = [0, 5.62, 8.65, 14.64, 18.79, 21.3, 26.1, 32.24, 42.73, 45.88, 48.91, 58.81, 63.17, 66.33, 69.26, 74.48, 80.78, 90.82, 95.23, 101.2];
 const END_SEC = 3.5;
 
 export const timeline = () =>

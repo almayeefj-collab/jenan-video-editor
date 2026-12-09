@@ -714,51 +714,6 @@ export const Save: React.FC<S> = ({dark}) => {
   );
 };
 
-export const Comment: React.FC<S> = ({dark}) => {
-  const t = theme(dark);
-  const f = useF();
-  const typed = 'موشن'.slice(0, Math.max(0, Math.min(4, Math.floor((f - 14) / 4))));
-  const sent = f > 44;
-  return (
-    <>
-      <Headline dark={dark} text="علّقوا *موشن" size={110} />
-      <Rise at={8} style={abs(620)}>
-        <div style={{width: 820, height: 110, borderRadius: 55, background: '#fff', border: '3px solid #141414', display: 'flex', direction: 'rtl', alignItems: 'center', padding: '0 20px 0 20px', boxSizing: 'border-box', boxShadow: '0 20px 30px -18px rgba(0,0,0,0.3)'}}>
-          <Text dark={false} size={40} weight={900} style={{marginRight: 24, flex: 1}}>
-            {typed}
-            {!sent && <span style={{opacity: Math.floor(f / 8) % 2 ? 0 : 1, color: RED}}>|</span>}
-          </Text>
-          <div style={{background: sent ? BRAND.ink : RED, borderRadius: 34, padding: '8px 30px', transform: `scale(${f > 40 && f < 48 ? 0.9 : 1})`}}>
-            <Text dark size={28} weight={800} color="#fff">
-              {sent ? 'تم ✓' : 'إرسال'}
-            </Text>
-          </div>
-        </div>
-      </Rise>
-      {sent && (
-        <Rise at={50} dy={-30} style={abs(780)}>
-          <div style={{width: 820, borderRadius: 24, background: INK, border: `3px solid ${RED}`, padding: '26px 34px', boxSizing: 'border-box', direction: 'rtl', boxShadow: '0 30px 40px -20px rgba(0,0,0,0.5)'}}>
-            <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
-              <div style={{display: 'flex', alignItems: 'center', gap: 14}}>
-                <BrandMark size={28} color="#fff" />
-                <Text dark size={26} weight={800}>
-                  رسالة خاصة
-                </Text>
-              </div>
-              <Mono color="rgba(255,255,255,0.5)" size={16}>
-                DM · الحين
-              </Mono>
-            </div>
-            <Text dark size={30} weight={800} color={t.red} style={{marginTop: 16}}>
-              أرسلت لك الطريقة كاملة على الخاص ↗
-            </Text>
-          </div>
-        </Rise>
-      )}
-    </>
-  );
-};
-
 export const End: React.FC<S> = ({dark}) => {
   const t = theme(dark);
   const f = useF();
@@ -785,7 +740,7 @@ export const End: React.FC<S> = ({dark}) => {
       </Rise>
       <Rise at={22} style={{marginTop: 40}}>
         <Text dark={dark} size={36} weight={600} color={t.sub}>
-          علّقوا «موشن»… وأرسل لكم الطريقة كاملة
+          احفظوا الفيديو… ترجعون له
         </Text>
       </Rise>
     </div>
