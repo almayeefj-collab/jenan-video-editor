@@ -11,9 +11,9 @@ cd remotion
 npx remotion render src/index.ts MotionGuide out/motion-guide.mp4
 ```
 
-**التعليق الصوتي:** سجّلي السكربت تحت بصوتج على نفس التوقيت، احفظيه في
-`remotion/public/motion/vo.mp3`، وغيّري `HAS_VO` إلى `true` في `MotionGuide.tsx`
-(الموسيقى توطى تلقائياً تحته).
+**التعليق الصوتي:** تسجيل أ. جنان في `remotion/public/motion/vo.mp3` (مقصوص 1.3 ث من البداية ومضبوط على ‎-16 LUFS).
+بداية كل مشهد مضبوطة على وقفات التسجيل في `STARTS` داخل `MotionGuide.tsx` — إذا سجّلتي من جديد، عدّلي الأوقات هناك.
+الفيديو بعد التركيب ~109 ثانية، فالأوقات في الجدول تحت تقريبية (كانت للنسخة بدون صوت).
 
 ---
 

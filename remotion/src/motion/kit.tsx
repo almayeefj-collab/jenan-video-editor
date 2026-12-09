@@ -1,6 +1,7 @@
 // عدّة الستايل: خلفيات (كريمي/داكن)، HUD، عناوين متحركة، وأدوات حركة
 import React from 'react';
 import {AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {useF} from './pace';
 import {fontFamily} from '../reel/font';
 
 export const FPS = 30;
@@ -47,7 +48,7 @@ export const Rise: React.FC<{
   style?: React.CSSProperties;
   children: React.ReactNode;
 }> = ({at, dur = 14, dy = 34, dx = 0, blur = 14, scale = 1, style, children}) => {
-  const f = useCurrentFrame();
+  const f = useF();
   const p = prog(f, at, dur);
   return (
     <div
@@ -73,7 +74,7 @@ export const Headline: React.FC<{
   top?: number;
   stagger?: number;
 }> = ({text, dark, at = 4, size = 74, top = 340, stagger = 4}) => {
-  const f = useCurrentFrame();
+  const f = useF();
   const t = theme(dark);
   const words = text.split(' ');
   const enter = prog(f, at - 4, 12);
@@ -168,7 +169,7 @@ export const Tag: React.FC<{dark: boolean; ar: string; en: string; at: number; t
 
 /** رقم الخطوة الكبير الباهت خلف العنوان */
 export const BigNum: React.FC<{dark: boolean; n: string; top: number}> = ({dark, n, top}) => {
-  const f = useCurrentFrame();
+  const f = useF();
   const p = prog(f, 0, 24);
   return (
     <div
@@ -194,7 +195,7 @@ export const BigNum: React.FC<{dark: boolean; n: string; top: number}> = ({dark,
 
 /** خلفية ورقية بشبكة نقاط (هوية جنان) + لمسات حركة المرجع */
 export const Backdrop: React.FC<{dark: boolean}> = ({dark}) => {
-  const f = useCurrentFrame();
+  const f = useF();
   const t = theme(dark);
   const drift = Math.sin(f / 60) * 12;
   return (
@@ -221,7 +222,7 @@ const tc = (frame: number) => {
 
 /** الهيدر: عنوان القسم (يمين) + صورة واسم جنان (يسار) + خط، وتايم كود صغير تحت */
 export const Hud: React.FC<{dark: boolean; num: string; label: string; globalFrom: number}> = ({dark, label, globalFrom}) => {
-  const f = useCurrentFrame();
+  const f = useF();
   const t = theme(dark);
   const line = prog(f, 0, 20);
   return (

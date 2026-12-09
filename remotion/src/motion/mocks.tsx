@@ -1,6 +1,7 @@
 // رسومات الواجهة: كرت الفيديو، أيقونة الوكيل، العين، البورد، الكتاب…
 import React from 'react';
 import {Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {useF} from './pace';
 import {ACC, clamp, CREAM, FONT, INK, MONO, prog, RED, Wave} from './kit';
 import {BRAND as B} from './brand';
 
@@ -18,7 +19,7 @@ export const BrandMark: React.FC<{size?: number; color?: string}> = ({size = 40,
 
 /** أيقونة وكيل الذكاء الاصطناعي (نجمة عامّة) */
 export const AgentIcon: React.FC<{size?: number}> = ({size = 110}) => {
-  const f = useCurrentFrame();
+  const f = useF();
   return (
     <div
       style={{
@@ -171,7 +172,7 @@ export const BigX: React.FC<{w: number; h: number; p: number; stroke?: number}> 
 
 /** العين */
 export const Eye: React.FC<{w?: number; color: string; slash?: number}> = ({w = 440, color, slash = 0}) => {
-  const f = useCurrentFrame();
+  const f = useF();
   const look = Math.sin(f / 14) * 12;
   const h = w * 0.42;
   return (
@@ -233,7 +234,7 @@ const Mono8: React.FC<{n: number; dark: boolean}> = ({n, dark}) => (
 
 /** كتاب/دليل المهارة */
 export const Book: React.FC<{w?: number}> = ({w = 300}) => {
-  const f = useCurrentFrame();
+  const f = useF();
   const p = prog(f, 4, 30);
   return (
     <div

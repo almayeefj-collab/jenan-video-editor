@@ -1,6 +1,7 @@
 // المشاهد — كل مشهد يطابق سطر من السكربت (scripts/motion-guide-script.md)
 import React from 'react';
 import {Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {useF} from './pace';
 import {ACC, BigNum, clamp, CREAM, EIO, Headline, INK, Mark, Mono, prog, RED, RED_D, Rise, Tag, Text, theme, Wave} from './kit';
 import {BRAND} from './brand';
 import {AgentIcon, BigX, Board, Book, BrandMark, DarkCard, Eye, SitePage, VideoCard} from './mocks';
@@ -10,7 +11,7 @@ const abs = (top: number, extra: React.CSSProperties = {}): React.CSSProperties 
 
 const Quote: React.FC<S & {at: number; a: string; b: string}> = ({dark, at, a, b}) => {
   const t = theme(dark);
-  const f = useCurrentFrame();
+  const f = useF();
   return (
     <Rise at={at} dx={-30} dy={0}>
       <div style={{display: 'flex', direction: 'rtl', alignItems: 'stretch', gap: 18}}>
@@ -26,7 +27,7 @@ const Quote: React.FC<S & {at: number; a: string; b: string}> = ({dark, at, a, b
 
 // 01 — الهوك
 export const Hook1: React.FC<S> = ({dark}) => {
-  const f = useCurrentFrame();
+  const f = useF();
   return (
     <>
       <Headline dark={dark} text="طرّشت فيديو حق *Claude" />
@@ -51,7 +52,7 @@ export const Hook1: React.FC<S> = ({dark}) => {
 };
 
 export const Hook2: React.FC<S> = ({dark}) => {
-  const f = useCurrentFrame();
+  const f = useF();
   const x = prog(f, 8, 14);
   return (
     <>
@@ -76,7 +77,7 @@ export const Hook2: React.FC<S> = ({dark}) => {
 // 02 — قصة حقيقية
 export const Case1: React.FC<S> = ({dark}) => {
   const t = theme(dark);
-  const f = useCurrentFrame();
+  const f = useF();
   return (
     <>
       <Rise at={0} style={abs(330, {gap: 12, alignItems: 'center'})}>
@@ -108,7 +109,7 @@ export const Case1: React.FC<S> = ({dark}) => {
 
 export const Case2: React.FC<S> = ({dark}) => {
   const t = theme(dark);
-  const f = useCurrentFrame();
+  const f = useF();
   const sw = prog(f, 22, 22, EIO);
   const bar = prog(f, 26, 40, EIO);
   return (
@@ -142,7 +143,7 @@ export const Case2: React.FC<S> = ({dark}) => {
 
 export const Case3: React.FC<S> = ({dark}) => {
   const t = theme(dark);
-  const f = useCurrentFrame();
+  const f = useF();
   const sl = prog(f, 26, 14);
   return (
     <>
@@ -178,7 +179,7 @@ export const Case3: React.FC<S> = ({dark}) => {
 
 // 03 — ليش؟
 export const Why1: React.FC<S> = ({dark}) => {
-  const f = useCurrentFrame();
+  const f = useF();
   const sl = prog(f, 26, 14);
   return (
     <>
@@ -203,7 +204,7 @@ export const Why1: React.FC<S> = ({dark}) => {
 
 export const Why2: React.FC<S> = ({dark}) => {
   const t = theme(dark);
-  const f = useCurrentFrame();
+  const f = useF();
   const m = prog(f, 10, 50, EIO);
   const x = interpolate(m, [0, 1], [821, 336]);
   const y = interpolate(m, [0, 1], [882, 712]);
@@ -248,7 +249,7 @@ export const Why2: React.FC<S> = ({dark}) => {
 // 04 — القفزة
 export const Jump: React.FC<S> = ({dark}) => {
   const t = theme(dark);
-  const f = useCurrentFrame();
+  const f = useF();
   const steps = ['الأسئلة', 'البورد', 'البناء', 'المراجعة'];
   const xs = [870, 650, 430, 210]; // 01 يمين ← 04 يسار
   const y0 = 1080;
@@ -301,7 +302,7 @@ export const Jump: React.FC<S> = ({dark}) => {
 
 // 05 — التوجيه
 export const Dir1: React.FC<S> = ({dark}) => {
-  const f = useCurrentFrame();
+  const f = useF();
   const strike = prog(f, 44, 14);
   return (
     <>
@@ -362,7 +363,7 @@ export const Dir2: React.FC<S> = ({dark}) => {
 // 06 — الخطوة الأولى
 export const Step1a: React.FC<S> = ({dark}) => {
   const t = theme(dark);
-  const f = useCurrentFrame();
+  const f = useF();
   const qs = ['منو الجمهور؟ وشنو الهدف من الفيديو؟', 'شنو الستايل والألوان المعتمدة؟', 'شنو الإيقاع؟ وشلون تبون الخاتمة؟'];
   return (
     <>
@@ -389,7 +390,7 @@ export const Step1a: React.FC<S> = ({dark}) => {
 
 export const Step1b: React.FC<S> = ({dark}) => {
   const t = theme(dark);
-  const f = useCurrentFrame();
+  const f = useF();
   const scan = prog(f, 20, 40, EIO);
   const unlocked = f > 70;
   return (
@@ -455,7 +456,7 @@ export const Step2: React.FC<S> = ({dark}) => {
 
 const Row: React.FC<S & {ok: boolean; at: number; label: string; top: number}> = ({dark, ok, at, label, top}) => {
   const t = theme(dark);
-  const f = useCurrentFrame();
+  const f = useF();
   return (
     <Rise at={at} dx={-30} dy={0} style={{position: 'absolute', top, right: 130, display: 'flex', direction: 'rtl', gap: 10, alignItems: 'center'}}>
       <Mark ok={ok} color={ok ? t.fg : t.red} size={24} p={prog(f, at + 4, 10)} />
@@ -489,7 +490,7 @@ const Chip: React.FC<S & {active?: boolean}> = ({dark, active}) => (
 // 08 — الكاميرا
 export const Camera: React.FC<S> = ({dark}) => {
   const t = theme(dark);
-  const f = useCurrentFrame();
+  const f = useF();
   const hard = Math.floor(f / 20) % 2; // قطع ناشف: يتنقل فجأة
   const smooth = (Math.sin(f / 14 - Math.PI / 2) + 1) / 2;
   const v = Math.cos(f / 14 - Math.PI / 2);
@@ -518,7 +519,7 @@ export const Camera: React.FC<S> = ({dark}) => {
 // 09 — وزن الحركة
 export const Weight: React.FC<S> = ({dark}) => {
   const t = theme(dark);
-  const f = useCurrentFrame();
+  const f = useF();
   const bounce = Math.abs(Math.sin(f / 8)) * 60;
   const cycle = (f % 60) / 60;
   const e = prog(cycle * 60, 0, 30);
@@ -554,7 +555,7 @@ export const Weight: React.FC<S> = ({dark}) => {
 // 10 — الصوت
 export const AudioFx: React.FC<S> = ({dark}) => {
   const t = theme(dark);
-  const f = useCurrentFrame();
+  const f = useF();
   const duck = prog(f, 30, 16, EIO);
   return (
     <>
@@ -595,7 +596,7 @@ export const AudioFx: React.FC<S> = ({dark}) => {
 // 11 — الخطوة الثالثة
 export const Step3: React.FC<S> = ({dark}) => {
   const t = theme(dark);
-  const f = useCurrentFrame();
+  const f = useF();
   const sw: [string, string][] = BRAND.palette.map((c) => [c, c]);
   const stages = ['النص', 'البورد', 'البناء', 'الصوت'];
   return (
@@ -649,7 +650,7 @@ export const Step3: React.FC<S> = ({dark}) => {
 // 12 — المهارة
 export const Skill: React.FC<S> = ({dark}) => {
   const t = theme(dark);
-  const f = useCurrentFrame();
+  const f = useF();
   const tools = ['Claude Code', 'Codex', 'Cursor', 'Gemini CLI'];
   const glyph = ['✳', '◎', '▲', '✦'];
   return (
@@ -688,7 +689,7 @@ export const Skill: React.FC<S> = ({dark}) => {
 // 13 — الأكشن
 export const Save: React.FC<S> = ({dark}) => {
   const t = theme(dark);
-  const f = useCurrentFrame();
+  const f = useF();
   const fill = prog(f, 26, 8);
   const pop = 1 + Math.sin(Math.min(1, prog(f, 26, 12)) * Math.PI) * 0.15;
   return (
@@ -715,7 +716,7 @@ export const Save: React.FC<S> = ({dark}) => {
 
 export const Comment: React.FC<S> = ({dark}) => {
   const t = theme(dark);
-  const f = useCurrentFrame();
+  const f = useF();
   const typed = 'موشن'.slice(0, Math.max(0, Math.min(4, Math.floor((f - 14) / 4))));
   const sent = f > 44;
   return (
@@ -760,7 +761,7 @@ export const Comment: React.FC<S> = ({dark}) => {
 
 export const End: React.FC<S> = ({dark}) => {
   const t = theme(dark);
-  const f = useCurrentFrame();
+  const f = useF();
   const ring = prog(f, 2, 26, EIO);
   return (
     <div style={abs(560, {flexDirection: 'column', alignItems: 'center'})}>
