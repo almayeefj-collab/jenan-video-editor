@@ -53,13 +53,15 @@ export const Hook1: React.FC<S> = ({dark}) => {
 
 export const Hook2: React.FC<S> = ({dark}) => {
   const f = useF();
-  const x = prog(f, 8, 14);
+  const X_AT = 53; // «مو حلو» في التسجيل
+  const x = prog(f, X_AT, 12);
+  const shake = f > X_AT && f < X_AT + 14 ? Math.sin(f * 2.2) * 10 * (1 - (f - X_AT) / 14) : 0;
   return (
     <>
-      <Headline dark={dark} text="وطلع *مو *حلو" size={104} at={0} />
-      <div style={{position: 'absolute', top: 640, left: 130, transform: 'perspective(1200px) rotateY(16deg)'}}>
+      <Headline dark={dark} text="وطلع *مو *حلو" size={104} at={14} stagger={20} />
+      <div style={{position: 'absolute', top: 640, left: 130, transform: `perspective(1200px) rotateY(16deg) translateX(${shake}px)`}}>
         <div style={{position: 'relative'}}>
-          {f < 10 ? <VideoCard broken={x} /> : <DarkCard />}
+          {f < X_AT + 2 ? <VideoCard broken={x} /> : <DarkCard />}
           <div style={{position: 'absolute', inset: 0, background: `rgba(${ACC},${0.18 * x})`, borderRadius: 26}} />
           <BigX w={300} h={504} p={x} />
         </div>
@@ -364,25 +366,37 @@ export const Dir2: React.FC<S> = ({dark}) => {
 export const Step1a: React.FC<S> = ({dark}) => {
   const t = theme(dark);
   const f = useF();
-  const qs = ['منو الجمهور؟ وشنو الهدف من الفيديو؟', 'شنو الستايل والألوان المعتمدة؟', 'شنو الإيقاع؟ وشلون تبون الخاتمة؟'];
+  // [السؤال، يطلع (فريم)، «؟» تنط (فريم)] — على توقيت التسجيل
+  const qs: [string, number, number][] = [
+    ['منو الجمهور؟', 128, 159],
+    ['شنو الستايل والألوان؟', 166, 207],
+    ['شنو الإيقاع؟', 214, 241],
+    ['وشلون تبون تكون الخاتمة؟', 242, 288],
+  ];
   return (
     <>
       <BigNum dark={dark} n="01" top={300} />
-      <Tag dark={dark} ar="أولاً" en="STEP 01" at={0} top={340} />
-      <Headline dark={dark} text="خلّوا الوكيل *يسألكم أول" top={410} size={64} />
-      <div style={{position: 'absolute', top: 640, right: 130, left: 130, display: 'flex', flexDirection: 'column', gap: 50}}>
-        {qs.map((q, i) => (
-          <Rise key={q} at={16 + i * 14} dx={-40} dy={0}>
-            <div style={{display: 'flex', direction: 'rtl', alignItems: 'center', justifyContent: 'space-between'}}>
-              <Text dark={dark} size={34} weight={700}>
-                {q}
-              </Text>
-              <div style={{width: 46, height: 46, borderRadius: 23, background: prog(f, 26 + i * 14, 8) > 0.5 ? t.red : 'transparent', border: `3px solid ${t.red}`, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-                <Mark ok color="#fff" size={26} p={prog(f, 28 + i * 14, 10)} />
+      <Tag dark={dark} ar="أولاً" en="STEP 01" at={30} top={340} />
+      <Headline dark={dark} text="خلّوا الوكيل *يسألكم أول" top={410} size={64} at={42} stagger={14} />
+      <div style={{position: 'absolute', top: 620, right: 130, left: 130, display: 'flex', flexDirection: 'column', gap: 40}}>
+        {qs.map(([q, at, pop]) => {
+          const p = prog(f, pop, 10);
+          const bounce = p > 0 ? 1 + Math.sin(Math.min(1, prog(f, pop, 14)) * Math.PI) * 0.35 : 0;
+          return (
+            <Rise key={q} at={at} dx={-40} dy={0}>
+              <div style={{display: 'flex', direction: 'rtl', alignItems: 'center', justifyContent: 'space-between'}}>
+                <Text dark={dark} size={40} weight={800}>
+                  {q}
+                </Text>
+                <div style={{width: 64, height: 64, borderRadius: 32, background: t.red, transform: `scale(${bounce}) rotate(${(1 - p) * -40}deg)`, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: `0 10px 20px rgba(${ACC},0.35)`}}>
+                  <Text dark size={40} weight={900} color="#fff" style={{lineHeight: 1}}>
+                    ؟
+                  </Text>
+                </div>
               </div>
-            </div>
-          </Rise>
-        ))}
+            </Rise>
+          );
+        })}
       </div>
     </>
   );
