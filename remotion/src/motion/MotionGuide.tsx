@@ -18,9 +18,9 @@ export const SCENES: Scene[] = [
   {C: Sc.Hook1, dark: false, num: '01', label: 'المونتاج مع Claude', sec: 3.6},
   {C: Sc.Hook2, dark: false, num: '01', label: 'المونتاج مع Claude', sec: 2.4, pace: 1},
   {C: Sc.Case1, dark: true, num: '02', label: 'قصة حقيقية', sec: 4.5},
-  {C: Sc.Case2, dark: true, num: '02', label: 'قصة حقيقية', sec: 3.6},
+  {C: Sc.Case2, dark: true, num: '02', label: 'قصة حقيقية', sec: 3.6, pace: 1},
   {C: Sc.Case3, dark: true, num: '02', label: 'قصة حقيقية', sec: 3.4},
-  {C: Sc.Why1, dark: true, num: '03', label: 'ليش؟', sec: 3.8},
+  {C: Sc.Why1, dark: true, num: '03', label: 'ليش؟', sec: 3.8, pace: 1},
   {C: Sc.Why2, dark: true, num: '03', label: 'ليش؟', sec: 3.6},
   {C: Sc.Jump, dark: false, num: '04', label: 'الغلطة', sec: 4.8},
   {C: Sc.Dir1, dark: true, num: '05', label: 'الحل', sec: 3.4},
@@ -37,21 +37,20 @@ export const SCENES: Scene[] = [
   {C: Sc.End, dark: false, num: '13', label: 'الخلاصة', sec: 2.6},
 ];
 
-// بداية كل مشهد (ثانية) على تسجيل أ. جنان — مقاسة من الوقفات في public/motion/vo.mp3
+// بداية كل مشهد (ثانية) على تسجيل أ. جنان — من توقيت الكلمات (تفريغ faster-whisper لـ public/motion/vo.mp3)
 // المشهد الأخير (الخاتمة) يبدأ بعد آخر كلمة ويطول END_SEC
-const STARTS = [0, 5.62, 8.65, 14.64, 18.79, 21.3, 26.1, 32.24, 42.73, 45.88, 48.91, 58.81, 63.17, 66.33, 69.26, 74.48, 80.78, 90.82, 95.23, 101.2];
+const STARTS = [0, 4.05, 5.6, 14.3, 18.3, 21.0, 26.0, 31.8, 42.7, 45.45, 48.7, 58.75, 61.9, 65.85, 68.8, 74.0, 80.85, 90.4, 96.5, 101.2];
 const END_SEC = 3.5;
 
 // مؤثرات على الكلام (ثانية على الفيديو): [وقت، ملف، علو]
 const CUES: [number, string, number][] = [
-  [7.38, 'sfx/fail.wav', 0.55], // «طلع مو حلو»
-  [15.45, 'sfx/impact.wav', 0.45], // MAX
-  [19.4, 'sfx/cinematic-riser.wav', 0.35], // يشد قبل «ليش؟»
-  [21.62, 'sfx/cinematic-boom.wav', 0.6], // «ليش؟»
-  [54.2, 'sfx/question.wav', 0.5], // منو الجمهور؟
-  [55.8, 'sfx/question.wav', 0.5], // شنو الستايل والألوان؟
-  [56.95, 'sfx/question.wav', 0.5], // شنو الإيقاع؟
-  [58.5, 'sfx/question.wav', 0.5], // وشلون تبون تكون الخاتمة؟
+  [5.15, 'sfx/es-fail.mp3', 0.5], // بعد «طلع مو حلو» — بزر الإجابة الغلط
+  [17.3, 'sfx/impact.wav', 0.45], // «لأقوى باقة» مع MAX
+  [20.05, 'sfx/es-why.mp3', 0.6], // يشد ويضرب على «ليش؟» (الضربة بعد 1.2 ث من بداية الملف)
+  [53.95, 'sfx/es-pop.mp3', 0.8], // منو الجمهور؟
+  [55.7, 'sfx/es-pop.mp3', 0.8], // شنو الستايل والألوان؟
+  [56.75, 'sfx/es-pop.mp3', 0.8], // شنو الإيقاع؟
+  [58.35, 'sfx/es-pop.mp3', 0.8], // وشلون تبون تكون الخاتمة؟
 ];
 
 export const timeline = () =>
@@ -119,12 +118,7 @@ export const MotionGuide: React.FC = () => {
       ))}
       {tl.slice(1).map((s, i) => (
         <Sequence key={`w${i}`} from={s.start - 4} durationInFrames={30}>
-          <Audio src={staticFile(s.dark !== tl[i].dark ? 'sfx/whoosh.wav' : 'sfx/swoosh-up.wav')} volume={0.25} />
-        </Sequence>
-      ))}
-      {tl.map((s, i) => (
-        <Sequence key={`p${i}`} from={s.start + 14} durationInFrames={20}>
-          <Audio src={staticFile('sfx/pop.wav')} volume={0.12} />
+          <Audio src={staticFile(s.dark !== tl[i].dark ? 'sfx/whoosh.wav' : 'sfx/swoosh-up.wav')} volume={0.18} />
         </Sequence>
       ))}
     </AbsoluteFill>

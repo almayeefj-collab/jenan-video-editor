@@ -53,12 +53,12 @@ export const Hook1: React.FC<S> = ({dark}) => {
 
 export const Hook2: React.FC<S> = ({dark}) => {
   const f = useF();
-  const X_AT = 53; // «مو حلو» في التسجيل
+  const X_AT = 33; // بعد «مو حلو» مباشرة
   const x = prog(f, X_AT, 12);
   const shake = f > X_AT && f < X_AT + 14 ? Math.sin(f * 2.2) * 10 * (1 - (f - X_AT) / 14) : 0;
   return (
     <>
-      <Headline dark={dark} text="وطلع *مو *حلو" size={104} at={14} stagger={20} />
+      <Headline dark={dark} text="وطلع *مو *حلو" size={104} at={5} stagger={14} />
       <div style={{position: 'absolute', top: 640, left: 130, transform: `perspective(1200px) rotateY(16deg) translateX(${shake}px)`}}>
         <div style={{position: 'relative'}}>
           {f < X_AT + 2 ? <VideoCard broken={x} /> : <DarkCard />}
@@ -112,22 +112,22 @@ export const Case1: React.FC<S> = ({dark}) => {
 export const Case2: React.FC<S> = ({dark}) => {
   const t = theme(dark);
   const f = useF();
-  const sw = prog(f, 22, 22, EIO);
-  const bar = prog(f, 26, 40, EIO);
+  const sw = prog(f, 90, 18, EIO); // «لأقوى»
+  const bar = prog(f, 94, 30, EIO);
   return (
     <>
-      <Headline dark={dark} text="رفّعت اشتراكها *لأقوى باقة" size={68} />
+      <Headline dark={dark} text="رفّعت اشتراكها *لأقوى باقة" size={68} at={48} stagger={14} />
       <div style={{position: 'absolute', top: 790, left: 90, fontFamily: 'Arial Black, Arial', fontWeight: 900, fontSize: 96, color: 'rgba(255,255,255,0.28)', transform: `translateX(${-sw * 40}px) scale(${1 - sw * 0.2})`, opacity: 1 - sw * 0.4, filter: `blur(${sw * 2}px)`}}>
         PRO
       </div>
       <div style={{position: 'absolute', top: 720, right: 80, width: 560, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-        <Rise at={22} scale={0.6}>
+        <Rise at={86} scale={0.6}>
           <AgentIcon size={76} />
         </Rise>
         <div style={{fontFamily: 'Arial Black, Arial', fontWeight: 900, fontSize: 70 + 90 * sw, color: '#fff', lineHeight: 1.05, opacity: interpolate(sw, [0, 0.3], [0, 1], clamp), filter: `blur(${(1 - sw) * 10}px)`}}>
           MAX
         </div>
-        <Rise at={36}>
+        <Rise at={104}>
           <Text dark={dark} size={34} weight={800} color={t.red}>
             أقوى نموذج · أعلى تفكير
           </Text>
@@ -181,19 +181,38 @@ export const Case3: React.FC<S> = ({dark}) => {
 
 // 03 — ليش؟
 export const Why1: React.FC<S> = ({dark}) => {
+  const t = theme(dark);
   const f = useF();
-  const sl = prog(f, 26, 14);
+  // توقيت التسجيل (المشهد يبدأ 21.0 ث): «ليش؟» فريم 7، «مثلنا» 104، «ولا يسمعه» 121
+  const HIT = 7;
+  const hit = prog(f, HIT, 8);
+  const bigOut = prog(f, 44, 10);
+  const shake = f >= HIT && f < HIT + 12 ? Math.sin(f * 2.5) * 14 * (1 - (f - HIT) / 12) : 0;
+  const sl = prog(f, 104, 12);
   return (
     <>
-      <Headline dark={dark} text="ما يشوف الفيديو *مثلنا" />
-      <Rise at={8} scale={0.8} style={abs(760)}>
+      <div
+        style={{
+          ...abs(640),
+          opacity: hit * (1 - bigOut),
+          transform: `translateX(${shake}px) scale(${1.6 - 0.6 * hit + bigOut * 0.3})`,
+          filter: `blur(${(1 - hit) * 14 + bigOut * 16}px)`,
+        }}
+      >
+        <Text dark={dark} size={260} weight={900} color={t.red} style={{lineHeight: 1}}>
+          ليش؟
+        </Text>
+      </div>
+      <div style={{position: 'absolute', inset: 0, background: '#fff', opacity: f >= HIT && f < HIT + 6 ? 0.18 * (1 - (f - HIT) / 6) : 0}} />
+      <Headline dark={dark} text="ما يشوف الفيديو *مثلنا" at={72} stagger={9} />
+      <Rise at={66} scale={0.8} style={abs(760)}>
         <Eye color="#fff" slash={sl} />
       </Rise>
-      <Rise at={50} style={abs(1060, {flexDirection: 'column', alignItems: 'center', gap: 14})}>
+      <Rise at={116} style={abs(1060, {flexDirection: 'column', alignItems: 'center', gap: 14})}>
         <div style={{position: 'relative'}}>
           <Wave w={460} h={110} color="rgba(255,255,255,0.85)" live={f} />
           <svg width={460} height={110} style={{position: 'absolute', top: 0, left: 0}}>
-            <line x1={60} y1={0} x2={60 + 340 * prog(f, 62, 12)} y2={110 * prog(f, 62, 12)} stroke={RED} strokeWidth={6} strokeLinecap="round" />
+            <line x1={60} y1={0} x2={60 + 340 * prog(f, 128, 10)} y2={110 * prog(f, 128, 10)} stroke={RED} strokeWidth={6} strokeLinecap="round" />
           </svg>
         </div>
         <Text dark={dark} size={38} weight={800}>
@@ -368,16 +387,16 @@ export const Step1a: React.FC<S> = ({dark}) => {
   const f = useF();
   // [السؤال، يطلع (فريم)، «؟» تنط (فريم)] — على توقيت التسجيل
   const qs: [string, number, number][] = [
-    ['منو الجمهور؟', 128, 159],
-    ['شنو الستايل والألوان؟', 166, 207],
-    ['شنو الإيقاع؟', 214, 241],
-    ['وشلون تبون تكون الخاتمة؟', 242, 288],
+    ['منو الجمهور؟', 132, 158],
+    ['شنو الستايل والألوان؟', 164, 210],
+    ['شنو الإيقاع؟', 212, 242],
+    ['وشلون تبون تكون الخاتمة؟', 246, 290],
   ];
   return (
     <>
       <BigNum dark={dark} n="01" top={300} />
       <Tag dark={dark} ar="أولاً" en="STEP 01" at={30} top={340} />
-      <Headline dark={dark} text="خلّوا الوكيل *يسألكم أول" top={410} size={64} at={42} stagger={14} />
+      <Headline dark={dark} text="خلّوا الوكيل *يسألكم أول" top={410} size={64} at={32} stagger={14} />
       <div style={{position: 'absolute', top: 620, right: 130, left: 130, display: 'flex', flexDirection: 'column', gap: 40}}>
         {qs.map(([q, at, pop]) => {
           const p = prog(f, pop, 10);
