@@ -1,7 +1,8 @@
 // «Muse» — وكيل الذكاء الاصطناعي الجديد في إنستقرام
 // بهوية إنستقرام أ. جنان المعيبف: مشاهد ورقية كريمية وداكنة بالتناوب، تيراكوتا، هيدر بصورتها واسمها (src/motion/kit)
 // المعلومات من فيديو مرجعي، والختام: صار متوفر + علامته في إنستقرام + تطبيق تنزله
-// التعليق الصوتي: public/muse/vo/vo00..vo07 (ElevenLabs · Brooks عبر Higgsfield)
+// التعليق الصوتي: بصوت أ. جنان (السكربت: scripts/muse-voiceover.md) — لين يوصل التسجيل الفيديو بالموسيقى بس
+// HAS_VO = true يرجّع المقاطع في public/muse/vo
 import React from 'react';
 import {AbsoluteFill, Audio, Img, interpolate, random, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {Backdrop, BigNum, clamp, EIO, FPS, Headline, Hud, Mark, Mono, prog, Rise, Tag, Text, theme} from '../motion/kit';
@@ -391,6 +392,7 @@ const End: React.FC<S> = ({dark}) => {
 // ===== الخط الزمني: كل مشهد = مقطع صوتي + هامش =====
 const VO_SEC = [3.32, 4.99, 4.75, 6.53, 4.52, 7.31, 5.56, 10.03];
 const VO_AT = 8;
+const HAS_VO = false;
 const OV = 8;
 type Sc = {C: React.FC<S>; dark: boolean; label: string; vo: number | null; sec?: number};
 const SCENES: Sc[] = [
@@ -456,13 +458,13 @@ export const Muse: React.FC = () => {
         );
       })}
       {tl.map((s, i) =>
-        s.vo === null ? null : (
+        s.vo === null || !HAS_VO ? null : (
           <Sequence key={`v${i}`} from={s.start + VO_AT} durationInFrames={Math.ceil(VO_SEC[s.vo] * FPS) + 6}>
             <Audio src={staticFile(`muse/vo/vo${String(s.vo).padStart(2, '0')}.mp3`)} />
           </Sequence>
         ),
       )}
-      <Audio src={staticFile('motion/bed.mp3')} volume={(f) => 0.26 * interpolate(f, [0, 15, total - 45, total], [0, 1, 1, 0], clamp)} />
+      <Audio src={staticFile('motion/bed.mp3')} volume={(f) => (HAS_VO ? 0.26 : 0.7) * interpolate(f, [0, 15, total - 45, total], [0, 1, 1, 0], clamp)} />
       {POPS.map(([sc, at], i) => (
         <Sequence key={`p${i}`} from={tl[sc].start + at} durationInFrames={20}>
           <Audio src={staticFile('sfx/es-pop.mp3')} volume={0.55} />
