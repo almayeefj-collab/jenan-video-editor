@@ -187,7 +187,7 @@ export const SESSIONS = {
     guests: ['raed'],
     people: {
       heba: {name: 'د. هبة النكاس', role: 'مدير نمو الأندية العربية للقطاع 20 — توستماسترز', postRole: 'مدير نمو الأندية العربية\nللقطاع 20 — توستماسترز', side: 'left', pos: '50% 30%'},
-      raed: {name: 'أ. رائد السليم', role: 'مدير قسم F — توستماسترز', postRole: 'مدير قسم F\nتوستماسترز', side: 'right', pos: '50% 30%'},
+      raed: {name: 'أ. رائد السليم', role: 'مدير قسم F — توستماسترز', postRole: 'مدير قسم F — توستماسترز', side: 'right', pos: '50% 30%'},
       salwa: {name: 'أ. سلوى الطراروة', role: 'رئيسة اللجنة المنظمة للمؤتمر', postRole: 'رئيسة اللجنة المنظمة', side: 'right', pos: '50% 25%'},
     },
   },
