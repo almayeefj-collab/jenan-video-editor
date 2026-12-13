@@ -1,8 +1,7 @@
 // «Muse» — وكيل الذكاء الاصطناعي الجديد في إنستقرام
 // بهوية إنستقرام أ. جنان المعيبف: مشاهد ورقية كريمية وداكنة بالتناوب، تيراكوتا، هيدر بصورتها واسمها (src/motion/kit)
 // المعلومات من فيديو مرجعي، والختام: صار متوفر + علامته في إنستقرام + تطبيق تنزله
-// التعليق الصوتي: بصوت أ. جنان (السكربت: scripts/muse-voiceover.md) — لين يوصل التسجيل الفيديو بالموسيقى بس
-// HAS_VO = true يرجّع المقاطع في public/muse/vo
+// التعليق الصوتي: بصوت أ. جنان (السكربت: scripts/muse-voiceover.md)، مقصوص جملة جملة في public/muse/jenan
 import React from 'react';
 import {AbsoluteFill, Audio, Img, interpolate, random, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {Backdrop, BigNum, clamp, EIO, FPS, Headline, Hud, Mark, Mono, prog, Rise, Tag, Text, theme} from '../motion/kit';
@@ -138,7 +137,7 @@ const Share: React.FC<S> = ({dark}) => {
   const k = W / 1152;
   return (
     <>
-      <Headline dark={dark} text="اضغط سهم *المشاركة… وبتلقى خيار جديد اسمه *Muse" size={62} top={250} at={8} stagger={4} />
+      <Headline dark={dark} text="اضغطوا سهم *المشاركة… وبتلقون خيار جديد اسمه *Muse" size={62} top={250} at={8} stagger={4} />
       <Rise at={0} dy={80} style={abs(560)}>
         <div style={{width: W, height: 900 * k + 150, overflow: 'hidden', borderRadius: 48, position: 'relative', boxShadow: '0 30px 70px rgba(0,0,0,0.45)'}}>
           <div style={{position: 'absolute', left: 0, top: -300 * k, width: W, transformOrigin: `${536 * k}px ${972 * k}px`, transform: `scale(${1 + zoom * 0.35})`}}>
@@ -179,12 +178,12 @@ const What: React.FC<S> = ({dark}) => {
 // 04 — أوامر وينفذها (ديمو رسمي: نموذج + تسوّق)
 const Does: React.FC<S> = ({dark}) => {
   const f = useF();
-  const sw = prog(f, 95, 24, EIO);
+  const sw = prog(f, 86, 24, EIO);
   return (
     <>
       <BigNum dark={dark} n="01" top={250} />
       <Tag dark={dark} ar="أولاً" en="AGENT" at={0} top={290} />
-      <Headline dark={dark} text="تعطيه *أوامر من أي جهاز… وهو *ينفذها بدون ما تتدخل" size={58} top={360} at={10} stagger={4} />
+      <Headline dark={dark} text="تعطونه *أوامر من أي جهاز… وهو *ينفذها بدون ما تتدخلون" size={58} top={360} at={10} stagger={4} />
       <Rise at={14} dy={90} style={{position: 'absolute', top: 640, left: 110 + sw * 0}}>
         <div style={{transform: `rotate(${-5 + sw * -2}deg) scale(${1 - sw * 0.12}) translateX(${-sw * 40}px)`, opacity: 1 - sw * 0.25}}>
           <Shot src="task" w={410} r={54} />
@@ -194,8 +193,8 @@ const Does: React.FC<S> = ({dark}) => {
         <Shot src="shop2" w={410} r={54} />
       </div>
       <Caption dark={dark} at={30} top={1535}>ديمو رسمي · تعبئة نماذج وتسوّق</Caption>
-      <Rise at={130} scale={0.7} style={abs(1600)}>
-        <Chip dark={dark} red>الشراء والإرسال يحتاجون موافقتك</Chip>
+      <Rise at={178} scale={0.7} style={abs(1600)}>
+        <Chip dark={dark} red>الشراء والإرسال يحتاجون موافقتكم</Chip>
       </Rise>
     </>
   );
@@ -211,7 +210,7 @@ const Saved: React.FC<S> = ({dark}) => {
     <>
       <BigNum dark={dark} n="02" top={250} />
       <Tag dark={dark} ar="ثانياً" en="SAVED" at={0} top={290} />
-      <Headline dark={dark} text="وداخل إنستقرام يرتب لك *المحفوظات" size={64} top={360} at={8} stagger={4} />
+      <Headline dark={dark} text="وداخل إنستقرام يرتب لكم *المحفوظات" size={64} top={360} at={8} stagger={4} />
       <div style={{position: 'absolute', top: 640, left: 0, width: 1080, height: 800}}>
         {['أفكار', 'وصفات'].map((n, k) => (
           <Rise key={n} at={28 + k * 6} style={{position: 'absolute', left: 120 + k * 450, top: 420, width: 390}}>
@@ -254,7 +253,7 @@ const Analyze: React.FC<S> = ({dark}) => {
     <>
       <BigNum dark={dark} n="03" top={250} />
       <Tag dark={dark} ar="ثالثاً" en="INSIGHTS" at={0} top={290} />
-      <Headline dark={dark} text="يحلل حسابك… يشوف *أنجح فيديوهاتك ويقترح عليك *أفكار أكثر منها" size={54} top={360} at={8} stagger={3} />
+      <Headline dark={dark} text="يحلل حسابكم… يشوف *أنجح فيديوهاتكم ويقترح عليكم *أفكار أكثر منها" size={54} top={360} at={8} stagger={3} />
       <Rise at={12} dy={60} style={abs(660)}>
         <div style={{width: 900, height: 700, borderRadius: 36, overflow: 'hidden', boxShadow: '0 30px 70px rgba(0,0,0,0.4)', background: '#fff'}}>
           <Img src={staticFile('muse/ui/insight.png')} style={{width: 900, transformOrigin: '50% 60%', transform: `scale(${1 + z * 0.45})`}} />
@@ -263,7 +262,7 @@ const Analyze: React.FC<S> = ({dark}) => {
       <Caption dark={dark} at={24} top={1385}>ديمو رسمي · بعد ربط الحساب الاحترافي</Caption>
       <div style={abs(1450, {gap: 18})}>
         {['فكرة ١', 'فكرة ٢', 'فكرة ٣'].map((x, k) => (
-          <Rise key={x} at={110 + k * 12} scale={0.6}>
+          <Rise key={x} at={110 + k * 10} scale={0.6}>
             <Chip dark={dark} red={k === 0}>✳ {x}</Chip>
           </Rise>
         ))}
@@ -281,7 +280,7 @@ const Followers: React.FC<S> = ({dark}) => {
     <>
       <BigNum dark={dark} n="04" top={250} />
       <Tag dark={dark} ar="رابعاً" en="AUDIENCE" at={0} top={290} />
-      <Headline dark={dark} text="يعرف شنو يبون *متابعينك بالضبط… ويقترح لك شنو تسوي لهم" size={56} top={360} at={8} stagger={3} />
+      <Headline dark={dark} text="يعرف شنو يبون *متابعينكم بالضبط… ويقترح لكم شنو تسوون لهم" size={56} top={360} at={8} stagger={3} />
       <div style={{position: 'absolute', top: 700, left: 140, width: 800, height: 640}}>
         <svg width={800} height={640} style={{position: 'absolute'}}>
           <circle cx={400} cy={320} r={250} fill="none" stroke={t.line} strokeWidth={2} strokeDasharray="4 10" />
@@ -310,7 +309,7 @@ const Followers: React.FC<S> = ({dark}) => {
           );
         })}
       </div>
-      <Rise at={105} scale={0.7} style={abs(1400)}>
+      <Rise at={88} scale={0.7} style={abs(1400)}>
         <Chip dark={dark} red>✳ اقتراح: محتوى يناسبهم</Chip>
       </Rise>
     </>
@@ -321,19 +320,19 @@ const Followers: React.FC<S> = ({dark}) => {
 const Available: React.FC<S> = ({dark}) => {
   const f = useF();
   const t = theme(dark);
-  const markAt = 70; // «بتشوف علامته موجودة في إنستقرام»
-  const appAt = 175; // «وتقدر تنزّل التطبيق»
+  const markAt = 76; // «بتشوف علامته موجودة في إنستقرام»
+  const appAt = 146; // «وتقدر تنزّل التطبيق»
   const bob = Math.sin(f / 6) * 8;
   return (
     <>
       <Headline dark={dark} text="والحين *Muse صار *متوفر!" size={92} top={290} at={6} stagger={6} />
       <div style={abs(1290)}>
-        <Mascot at={240} w={300} hello="جرّبوني!" />
+        <Mascot at={180} w={300} hello="جرّبوني!" />
       </div>
       <div style={{position: 'absolute', top: 620, left: 60, right: 60, display: 'flex', direction: 'rtl', gap: 30}}>
         {[
-          {at: markAt, t: 'بتشوف علامته في إنستقرام', s: 'INSTAGRAM'},
-          {at: appAt, t: 'نزّل التطبيق وجرّبه', s: 'DOWNLOAD'},
+          {at: markAt, t: 'بتشوفون علامته في إنستقرام', s: 'INSTAGRAM'},
+          {at: appAt, t: 'نزّلوا التطبيق وجرّبوه', s: 'DOWNLOAD'},
         ].map((c, k) => (
           <Rise key={k} at={c.at} dy={90} scale={0.8} style={{flex: 1, display: 'flex', flexDirection: 'column'}}>
             <div style={{height: '100%', boxSizing: 'border-box', borderRadius: 34, background: t.card, border: `2px solid ${k ? t.red : t.line}`, padding: '40px 20px 36px', display: 'flex', flexDirection: 'column', alignItems: 'center', boxShadow: '0 30px 60px rgba(0,0,0,0.3)'}}>
@@ -390,9 +389,10 @@ const End: React.FC<S> = ({dark}) => {
 };
 
 // ===== الخط الزمني: كل مشهد = مقطع صوتي + هامش =====
-const VO_SEC = [3.32, 4.99, 4.75, 6.53, 4.52, 7.31, 5.56, 10.03];
+// مدة كل جملة من تسجيل أ. جنان (public/muse/jenan/vo00..vo08)
+const VO_SEC = [2.95, 4.06, 3.62, 8.95, 3.43, 6.0, 4.78, 7.75, 2.5];
 const VO_AT = 8;
-const HAS_VO = false;
+const HAS_VO = true;
 const OV = 8;
 type Sc = {C: React.FC<S>; dark: boolean; label: string; vo: number | null; sec?: number};
 const SCENES: Sc[] = [
@@ -404,12 +404,12 @@ const SCENES: Sc[] = [
   {C: Analyze, dark: true, label: 'شنو يسوي؟', vo: 5},
   {C: Followers, dark: false, label: 'شنو يسوي؟', vo: 6},
   {C: Available, dark: true, label: 'الحين متوفر', vo: 7},
-  {C: End, dark: false, label: 'تابعوني', vo: null, sec: 4},
+  {C: End, dark: false, label: 'تابعوني', vo: 8, sec: 4},
 ];
 const timeline = () => {
   let at = 0;
   return SCENES.map((s) => {
-    const frames = s.vo === null ? Math.round((s.sec ?? 3) * FPS) : VO_AT + Math.ceil(VO_SEC[s.vo] * FPS) + 18;
+    const frames = Math.max(Math.round((s.sec ?? 0) * FPS), s.vo === null ? 0 : VO_AT + Math.ceil(VO_SEC[s.vo] * FPS) + 18);
     const r = {...s, start: at, frames};
     at += frames;
     return r;
@@ -434,7 +434,7 @@ const Shell: React.FC<{frames: number; first: boolean; last: boolean; children: 
 
 // [مشهد، فريم داخل المشهد] لصوت «بوب»
 const POPS: [number, number][] = [
-  [0, 10], [0, 28], [1, 36], [1, 70], [2, 26], [2, 50], [3, 95], [3, 130], [4, 46], [5, 110], [5, 122], [5, 134], [7, 240], [6, 105], [7, 70], [7, 175],
+  [0, 10], [0, 28], [1, 36], [1, 70], [2, 26], [2, 50], [3, 86], [3, 178], [4, 46], [5, 110], [5, 120], [5, 130], [7, 180], [6, 88], [7, 76], [7, 146],
 ];
 
 export const Muse: React.FC = () => {
@@ -460,7 +460,7 @@ export const Muse: React.FC = () => {
       {tl.map((s, i) =>
         s.vo === null || !HAS_VO ? null : (
           <Sequence key={`v${i}`} from={s.start + VO_AT} durationInFrames={Math.ceil(VO_SEC[s.vo] * FPS) + 6}>
-            <Audio src={staticFile(`muse/vo/vo${String(s.vo).padStart(2, '0')}.mp3`)} />
+            <Audio src={staticFile(`muse/jenan/vo${String(s.vo).padStart(2, '0')}.mp3`)} />
           </Sequence>
         ),
       )}
