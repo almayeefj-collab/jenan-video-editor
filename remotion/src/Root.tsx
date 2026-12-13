@@ -10,6 +10,8 @@ import {FPS as C46_FPS, HEIGHT as C46_H, totalFrames as c46Frames, WIDTH as C46_
 import {Recommendations46} from './conference46/Recommendations';
 import {FPS as C46B_FPS, HEIGHT as C46B_H, Recommendations46V2, totalFrames as c46bFrames, WIDTH as C46B_W} from './conference46/v2/Recommendations2';
 
+import {Still} from 'remotion';
+import {MuseCover} from './muse/Cover';
 import {FPS as MU_FPS, HEIGHT as MU_H, Muse, totalFrames as muFrames, WIDTH as MU_W} from './muse/Muse';
 import {FPS as PR_FPS, HEIGHT as PR_H, PRTeam, totalFrames as prFrames, WIDTH as PR_W} from './pr/PRTeam';
 
@@ -18,6 +20,7 @@ export const RemotionRoot: React.FC = () => {
     <>
       {/* Muse — وكيل الذكاء الاصطناعي الجديد في إنستقرام */}
       <Composition id="Muse" component={Muse} durationInFrames={muFrames()} fps={MU_FPS} width={MU_W} height={MU_H} />
+      <Still id="MuseCover" component={MuseCover} width={1080} height={1920} />
       {/* فريق العلاقات العامة — فاطمة الهاشمية، نسخة رسمية */}
       <Composition id="PRTeam" component={PRTeam} durationInFrames={prFrames()} fps={PR_FPS} width={PR_W} height={PR_H} />
       {/* ريل مستقبل التعليم بكلمة — جمعية المعلمين الكويتية */}
