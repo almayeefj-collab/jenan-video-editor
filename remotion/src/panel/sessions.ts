@@ -172,6 +172,25 @@ export const SESSIONS = {
       salwa: {name: 'أ. سلوى الطراروة', role: 'رئيسة اللجنة المنظمة للمؤتمر', postRole: 'رئيسة اللجنة المنظمة', side: 'right', pos: '50% 25%'},
     },
   },
+  // الجلسة التفاعلية «أكثر من مجرد مهارة» (توستماسترز) — 09.mp4 بعد ورشة أ. أحمد الملا، مع التكريم
+  toast: {
+    kicker: 'الجلسة التفاعلية',
+    title: 'أكثر من مجرد مهارة',
+    titleLines: ['أكثر من', 'مجرد مهارة'],
+    event: EVENT,
+    dir: 'footage/panel/toast',
+    postBg: 'footage/panel/toast/bg02.jpg',
+    logos: [TARARWA],
+    host: 'heba',
+    hostLabel: 'تقديم',
+    guestsLabel: 'بالمشاركة مع',
+    guests: ['raed'],
+    people: {
+      heba: {name: 'د. هبة النكاس', role: 'مدير نمو الأندية العربية للقطاع 20 — توستماسترز', postRole: 'مدير نمو الأندية العربية\nللقطاع 20 — توستماسترز', side: 'left', pos: '50% 30%'},
+      raed: {name: 'أ. رائد السليم', role: 'مدير قسم F — توستماسترز', postRole: 'مدير قسم F\nتوستماسترز', side: 'right', pos: '50% 30%'},
+      salwa: {name: 'أ. سلوى الطراروة', role: 'رئيسة اللجنة المنظمة للمؤتمر', postRole: 'رئيسة اللجنة المنظمة', side: 'right', pos: '50% 25%'},
+    },
+  },
 } satisfies Record<string, Session>;
 
 export type SessionKey = keyof typeof SESSIONS;
