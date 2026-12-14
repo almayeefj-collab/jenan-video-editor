@@ -88,7 +88,7 @@ const Hook: React.FC<S> = ({dark}) => {
   return (
     <>
       <Headline dark={dark} text="*Muse ولا *Claude Duet؟" size={92} top={300} at={6} stagger={6} />
-      <Rise at={30} style={abs(470)}>
+      <Rise at={150} style={abs(470)}>
         <Text dark={dark} size={46} weight={700} color={t.sub}>منو يناسبكم أكثر؟</Text>
       </Rise>
       <div style={{position: 'absolute', top: 700, left: 0, right: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 70, direction: 'rtl'}}>
@@ -103,7 +103,7 @@ const Hook: React.FC<S> = ({dark}) => {
         </Rise>
       </div>
       <div style={{position: 'absolute', top: 1110, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
-        <Mascot at={50} w={300} hello="Hi!" />
+        <Mascot at={78} w={300} hello="Hi!" />
       </div>
     </>
   );
@@ -115,8 +115,8 @@ const Brain: React.FC<S> = ({dark}) => (
     dark={dark}
     title="أول شي: *منو وراه؟"
     h={700}
-    muse={{who: 'muse', at: 20, lines: ['من شركة Meta', 'ذكاء Muse Spark', 'نزل سبتمبر ٢٠٢٦'], gap: 14}}
-    duet={{who: 'duet', at: 70, lines: ['من شركة Anthropic', 'ذكاء Claude Opus 5.5', 'نزل أكتوبر ٢٠٢٦'], gap: 14}}
+    muse={{who: 'muse', at: 40, lines: ['من شركة Meta', 'ذكاء Muse Spark', 'نزل سبتمبر ٢٠٢٦'], gap: 12}}
+    duet={{who: 'duet', at: 110, lines: ['من شركة Anthropic', 'ذكاء Claude Opus 5.5', 'نزل أكتوبر ٢٠٢٦'], gap: 14}}
   />
 );
 
@@ -126,12 +126,12 @@ const Where: React.FC<S> = ({dark}) => (
     dark={dark}
     title="وين *تلقونه؟"
     muse={{
-      who: 'muse', at: 20, gap: 14,
+      who: 'muse', at: 10, gap: 40,
       big: <Img src={staticFile('muse/ui/share.png')} style={{width: 380, height: 220, objectFit: 'cover', objectPosition: '50% 78%', borderRadius: 20}} />,
       lines: ['داخل إنستقرام من سهم المشاركة', 'وله تطبيق خاص… وللماك'],
     }}
     duet={{
-      who: 'duet', at: 90, gap: 14,
+      who: 'duet', at: 155, gap: 30,
       big: <Img src={staticFile('duet/morning.png')} style={{width: 380, height: 220, objectFit: 'cover', objectPosition: '50% 8%', borderRadius: 20}} />,
       lines: ['تطبيق خاص: آيفون، أندرويد، ويب', 'ومربوط بحسابكم في Claude'],
     }}
@@ -152,8 +152,8 @@ const Who: React.FC<S> = ({dark}) => {
     );
   };
   const rows = [
-    {at: 30, icon: <MuseTile size={120} />, name: 'Muse', txt: 'انتو تعطونه المهمة', c: BLUE, rev: false},
-    {at: 100, icon: <DuetIcon size={120} />, name: 'Duet', txt: 'اهو يبادر ويدز لكم', c: ORANGE, rev: true},
+    {at: 60, icon: <MuseTile size={120} />, name: 'Muse', txt: 'انتو تعطونه المهمة', c: BLUE, rev: false},
+    {at: 118, icon: <DuetIcon size={120} />, name: 'Duet', txt: 'اهو يبادر ويدز لكم', c: ORANGE, rev: true},
   ];
   return (
     <>
@@ -175,7 +175,7 @@ const Who: React.FC<S> = ({dark}) => {
           </Rise>
         ))}
       </div>
-      <Rise at={170} style={abs(1360)}>
+      <Rise at={215} style={abs(1360)}>
         <Text dark={dark} size={36} weight={700} color={t.sub}>Duet يدز لكم ملخص كل صباح ويشيّك كل كم ساعة</Text>
       </Rise>
     </>
@@ -187,8 +187,8 @@ const Strong: React.FC<S> = ({dark}) => (
   <Compare
     dark={dark}
     title="كل واحد *شاطر في شي"
-    muse={{who: 'muse', at: 20, gap: 16, lines: ['يرتب محفوظات إنستقرام', 'خطط سفر من البوستات', 'الوصفة ← قائمة مشتريات', 'يدوّر لكم خصومات']}}
-    duet={{who: 'duet', at: 110, gap: 16, lines: ['الإيميل والمواعيد والشغل', 'أكثر من ٦٠٠٠ أداة', 'جداول وداشبوردات', 'يكمّل وجهازكم طافي']}}
+    muse={{who: 'muse', at: 18, gap: 42, lines: ['يرتب محفوظات إنستقرام', 'خطط سفر من البوستات', 'الوصفة ← قائمة مشتريات', 'يدوّر لكم خصومات']}}
+    duet={{who: 'duet', at: 236, gap: 22, lines: ['الإيميل والمواعيد والشغل', 'أكثر من ٦٠٠٠ أداة', 'جداول وداشبوردات', 'يكمّل وجهازكم طافي']}}
   />
 );
 
@@ -202,10 +202,10 @@ const Safe: React.FC<S> = ({dark}) => {
       title="الثنين *ما يسوون شي إلا بموافقتكم"
       h={640}
       top={600}
-      muse={{who: 'muse', at: 40, gap: 16, lines: ['ما ينشر ولا يرسل بدون إذنكم', 'تقدرون تخلونه ينسى أو يتراجع']}}
-      duet={{who: 'duet', at: 110, gap: 16, lines: ['ما يشوف كلمات المرور', 'ولا يتداول أسهم أو يحوّل فلوس']}}
+      muse={{who: 'muse', at: 98, gap: 30, lines: ['ما ينشر ولا يرسل بدون إذنكم', 'تقدرون تخلونه ينسى أو يتراجع']}}
+      duet={{who: 'duet', at: 202, gap: 40, lines: ['ما يشوف كلمات المرور', 'ولا يتداول أسهم أو يحوّل فلوس']}}
       foot={
-        <Rise at={20} scale={0.6} style={abs(1300)}>
+        <Rise at={48} scale={0.6} style={abs(1300)}>
           <div style={{display: 'flex', alignItems: 'center', gap: 18, padding: '16px 34px', borderRadius: 40, background: t.card, border: `2px solid ${t.line}`}}>
             <Mark ok color="#3BA55C" size={40} p={prog(f, 24, 12)} />
             <Text dark={dark} size={36} weight={900}>إرسال، دفع، حذف… كله يستأذن</Text>
@@ -225,10 +225,10 @@ const Price: React.FC<S> = ({dark}) => {
       dark={dark}
       title="وكم *سعره؟"
       h={760}
-      muse={{who: 'muse', at: 20, gap: 14, big: big('Free', dark ? '#7FA8F0' : BLUE), lines: ['فيه نسخة مجانية', 'والمدفوع ٢٠ أو ١٠٠ دولار بالشهر']}}
-      duet={{who: 'duet', at: 100, gap: 14, big: big('$20+', ORANGE), lines: ['ما فيه مجاني', 'يي مع اشتراك Claude', 'Pro أو Max']}}
+      muse={{who: 'muse', at: 45, gap: 60, big: big('Free', dark ? '#7FA8F0' : BLUE), lines: ['فيه نسخة مجانية', 'والمدفوع ٢٠ أو ١٠٠ دولار بالشهر']}}
+      duet={{who: 'duet', at: 200, gap: 40, big: big('$20+', ORANGE), lines: ['ما فيه مجاني', 'يي مع اشتراك Claude', 'Pro أو Max']}}
       foot={
-        <Rise at={170} style={abs(1360)}>
+        <Rise at={290} style={abs(1360)}>
           <Text dark={dark} size={34} weight={700} color={t.sub}>Duet يصرف من حدود اشتراككم في Claude</Text>
         </Rise>
       }
@@ -242,8 +242,8 @@ const Where2: React.FC<S> = ({dark}) => (
     dark={dark}
     title="والثنين *متوفرين الحين *بالكويت!"
     h={680}
-    muse={{who: 'muse', at: 20, gap: 14, lines: ['متوفر الحين بالكويت ✓', 'داخل إنستقرام وبتطبيقه']}}
-    duet={{who: 'duet', at: 100, gap: 14, lines: ['متوفر الحين بالكويت ✓', 'لمشتركين Claude Pro أو Max']}}
+    muse={{who: 'muse', at: 72, gap: 20, lines: ['متوفر الحين بالكويت ✓', 'داخل إنستقرام وبتطبيقه']}}
+    duet={{who: 'duet', at: 150, gap: 20, lines: ['متوفر الحين بالكويت ✓', 'لمشتركين Claude Pro أو Max']}}
   />
 );
 
@@ -251,8 +251,8 @@ const Where2: React.FC<S> = ({dark}) => (
 const Verdict: React.FC<S> = ({dark}) => {
   const t = theme(dark);
   const rows = [
-    {at: 30, icon: <MuseTile size={130} />, k: 'حياتكم وإنستقرام', v: 'Muse', c: BLUE},
-    {at: 90, icon: <DuetIcon size={130} />, k: 'شغلكم وتنظيم يومكم', v: 'Duet', c: ORANGE},
+    {at: 60, icon: <MuseTile size={130} />, k: 'حياتكم وإنستقرام', v: 'Muse', c: BLUE},
+    {at: 160, icon: <DuetIcon size={130} />, k: 'شغلكم وتنظيم يومكم', v: 'Duet', c: ORANGE},
   ];
   return (
     <>
@@ -273,7 +273,7 @@ const Verdict: React.FC<S> = ({dark}) => {
           </Rise>
         ))}
       </div>
-      <Rise at={160} style={abs(1310)}>
+      <Rise at={250} style={abs(1310)}>
         <div style={{display: 'flex', alignItems: 'center', gap: 20, direction: 'ltr'}}>
           <ClaudeTile size={70} />
           <Text dark={dark} size={36} weight={800} color={t.sub}>وإذا عندكم Claude… Duet يعرفكم من البداية</Text>
@@ -314,9 +314,9 @@ const End: React.FC<S> = ({dark}) => {
 };
 
 // ===== الخط الزمني =====
-const VO_SEC = [5.0, 7.0, 8.0, 7.5, 10.0, 8.5, 8.0, 7.5, 6.5, 3.0];
+const VO_SEC = [6.55, 8.74, 8.98, 8.66, 12.98, 10.01, 12.72, 7.32, 8.42, 2.76];
 const VO_AT = 8;
-const HAS_VO = false;
+const HAS_VO = true;
 const OV = 8;
 type Sc = {C: React.FC<S>; dark: boolean; label: string; vo: number; sec?: number};
 const SCENES: Sc[] = [
@@ -358,8 +358,8 @@ const Shell: React.FC<{frames: number; first: boolean; last: boolean; children: 
 };
 
 const POPS: [number, number][] = [
-  [0, 12], [0, 20], [0, 30], [0, 50], [1, 20], [1, 70], [2, 20], [2, 90], [3, 30], [3, 100], [4, 20], [4, 110], [5, 20], [5, 40], [5, 110],
-  [6, 20], [6, 100], [7, 20], [7, 100], [8, 30], [8, 90],
+  [0, 12], [0, 20], [0, 30], [0, 78], [1, 40], [1, 110], [2, 10], [2, 155], [3, 60], [3, 118], [4, 18], [4, 236], [5, 48], [5, 98], [5, 202],
+  [6, 45], [6, 200], [7, 72], [7, 150], [8, 60], [8, 160],
 ];
 
 export const MuseVsDuet: React.FC = () => {
