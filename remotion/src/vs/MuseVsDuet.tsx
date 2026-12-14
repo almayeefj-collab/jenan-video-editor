@@ -153,7 +153,7 @@ const Who: React.FC<S> = ({dark}) => {
   };
   const rows = [
     {at: 30, icon: <MuseTile size={120} />, name: 'Muse', txt: 'انتو تعطونه المهمة', c: BLUE, rev: false},
-    {at: 100, icon: <DuetIcon size={120} />, name: 'Duet', txt: 'هو يبادر ويدز لكم', c: ORANGE, rev: true},
+    {at: 100, icon: <DuetIcon size={120} />, name: 'Duet', txt: 'اهو يبادر ويدز لكم', c: ORANGE, rev: true},
   ];
   return (
     <>

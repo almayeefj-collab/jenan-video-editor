@@ -126,7 +126,7 @@ const Hook: React.FC<S> = ({dark}) => {
       <Rise at={18} style={abs(720)}>
         <div style={{fontFamily: 'Arial Black, Arial', fontWeight: 900, fontSize: 118, color: t.fg, direction: 'ltr', letterSpacing: -2}}>Claude Duet</div>
       </Rise>
-      <Headline dark={dark} text="وكيل ذكي *ييكم هو… بدل ما تروحون له" size={66} top={930} at={34} stagger={5} />
+      <Headline dark={dark} text="وكيل ذكي *ييكم اهو… بدل ما تروحون له" size={66} top={930} at={34} stagger={5} />
       <div style={abs(1260)}>
         <Rise at={70} dy={60}>
           <Notif at={70} w={800} />
@@ -162,7 +162,7 @@ const Built: React.FC<S> = ({dark}) => {
         </div>
       </Rise>
       <Rise at={78} style={abs(1360)}>
-        <Text dark={dark} size={40} weight={700} color={t.sub}>نفس ذكاء Claude… بس هو اللي يبادر</Text>
+        <Text dark={dark} size={40} weight={700} color={t.sub}>نفس ذكاء Claude… بس اهو اللي يبادر</Text>
       </Rise>
     </>
   );
@@ -173,7 +173,7 @@ const Diff: React.FC<S> = ({dark}) => {
   const t = theme(dark);
   const rows = [
     {at: 40, logo: <ClaudeTile size={120} />, name: 'Claude', txt: 'ينتظركم تفتحون محادثة', rtl: false, red: false},
-    {at: 110, logo: <DuetIcon size={120} />, name: 'Duet', txt: 'هو يبادر ويدز لكم', rtl: true, red: true},
+    {at: 110, logo: <DuetIcon size={120} />, name: 'Duet', txt: 'اهو يبادر ويدز لكم', rtl: true, red: true},
   ];
   return (
     <>
