@@ -18,7 +18,7 @@ export const SLOT = 4 * BAR;
 export const OUTRO = 4 * BAR;
 const VO_DELAY = 14;
 // مدة كل مقطع صوتي بالفريمات (vo00 انترو، vo01..vo15 التوصيات، vo16 الختام)
-const VO_SEC = [4.51, 7.26, 6.76, 6.16, 6.47, 5.22, 6.5, 6.16, 5.32, 5.87, 6.08, 6.58, 6.58, 6.13, 6.73];
+const VO_SEC = [4.51, 7.26, 6.76, 6.16, 6.47, 5.22, 6.5, 6.16, 5.32, 5.87, 6.08, 6.58, 6.58, 6.13, 5.40];
 const INTRO_VO_AT = 30;
 // مجلد ملفات التعليق الصوتي داخل public — يتغير بـ --props='{"voice":"c46/vo2"}'، وفاضي = بدون تعليق
 const VOICE: string = (getInputProps() as {voice?: string}).voice ?? 'kicd/vo';
