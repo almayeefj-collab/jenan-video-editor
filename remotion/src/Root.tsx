@@ -9,6 +9,7 @@ import {Teacher4} from './teacher4/Teacher4';
 import {FPS as C46_FPS, HEIGHT as C46_H, totalFrames as c46Frames, WIDTH as C46_W} from './conference46/config';
 import {Recommendations46} from './conference46/Recommendations';
 import {FPS as C46B_FPS, HEIGHT as C46B_H, Recommendations46V2, totalFrames as c46bFrames, WIDTH as C46B_W} from './conference46/v2/Recommendations2';
+import {FPS as KR_FPS, HEIGHT as KR_H, RecommendationsKICD, totalFrames as krFrames, WIDTH as KR_W} from './conference46/kicd/RecsKICD';
 import {Badge, HookCard, NEXT_FRAMES, PanelNext, FPS as PN_FPS, HEIGHT as PN_H, INTRO_FRAMES, LowerThird, OUTRO_FRAMES, PanelIntro, PanelOutro, QuestionCard, WIDTH as PN_W} from './panel/PanelSession';
 import {POST_H, POST_W, PostPeople, PostTitle} from './panel/PanelPosts';
 import {COVER_H, COVER_W, ReelCover} from './panel/ReelCover';
@@ -44,6 +45,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Recommendations46" component={Recommendations46} durationInFrames={c46Frames()} fps={C46_FPS} width={C46_W} height={C46_H} />
       {/* النسخة الثانية: تعليق صوتي + موسيقى رسمية + رسمة متحركة لكل توصية */}
       <Composition id="Recommendations46V2" component={Recommendations46V2} durationInFrames={c46bFrames()} fps={C46B_FPS} width={C46B_W} height={C46B_H} />
+      {/* توصيات مؤتمر الكويت الدولي الأول للتدريب والتطوير — شعار الطراروة وشعار المؤتمر */}
+      <Composition id="RecommendationsKICD" component={RecommendationsKICD} durationInFrames={krFrames()} fps={KR_FPS} width={KR_W} height={KR_H} />
       {/* ورشة المعلم 4.0 — من الثورة الصناعية الأولى إلى المعلم 4.0 */}
       <Composition id="Teacher4" component={Teacher4} durationInFrames={t4Frames()} fps={T4_FPS} width={T4_W} height={T4_H} />
       {/* حفل عشاء نجاح مؤتمر الكويت الدولي الأول للتدريب والتطوير — أ. سلوى الطراروة */}
