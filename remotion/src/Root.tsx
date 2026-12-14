@@ -14,6 +14,7 @@ import {Still} from 'remotion';
 import {MuseCover} from './muse/Cover';
 import {Duet, totalFrames as duFrames} from './duet/Duet';
 import {MuseVsDuet, totalFrames as vsFrames} from './vs/MuseVsDuet';
+import {DuetCover, VsCover} from './duet/Covers';
 import {FPS as MU_FPS, HEIGHT as MU_H, Muse, totalFrames as muFrames, WIDTH as MU_W} from './muse/Muse';
 import {FPS as PR_FPS, HEIGHT as PR_H, PRTeam, totalFrames as prFrames, WIDTH as PR_W} from './pr/PRTeam';
 
@@ -24,6 +25,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Muse" component={Muse} durationInFrames={muFrames()} fps={MU_FPS} width={MU_W} height={MU_H} />
       <Composition id="Duet" component={Duet} durationInFrames={duFrames()} fps={30} width={1080} height={1920} />
       <Composition id="MuseVsDuet" component={MuseVsDuet} durationInFrames={vsFrames()} fps={30} width={1080} height={1920} />
+      <Still id="DuetCover" component={DuetCover} width={1080} height={1920} />
+      <Still id="VsCover" component={VsCover} width={1080} height={1920} />
       <Still id="MuseCover" component={MuseCover} width={1080} height={1920} />
       {/* فريق العلاقات العامة — فاطمة الهاشمية، نسخة رسمية */}
       <Composition id="PRTeam" component={PRTeam} durationInFrames={prFrames()} fps={PR_FPS} width={PR_W} height={PR_H} />
