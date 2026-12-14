@@ -126,10 +126,10 @@ const Hook: React.FC<S> = ({dark}) => {
       <Rise at={18} style={abs(720)}>
         <div style={{fontFamily: 'Arial Black, Arial', fontWeight: 900, fontSize: 118, color: t.fg, direction: 'ltr', letterSpacing: -2}}>Claude Duet</div>
       </Rise>
-      <Headline dark={dark} text="وكيل ذكي *ييكم اهو… بدل ما تروحون له" size={66} top={930} at={34} stagger={5} />
+      <Headline dark={dark} text="وكيل ذكي *ييكم اهو… بدل ما تروحون له" size={66} top={930} at={160} stagger={5} />
       <div style={abs(1260)}>
-        <Rise at={70} dy={60}>
-          <Notif at={70} w={800} />
+        <Rise at={200} dy={60}>
+          <Notif at={200} w={800} />
         </Rise>
       </div>
     </>
@@ -156,12 +156,12 @@ const Built: React.FC<S> = ({dark}) => {
           <Text dark={dark} size={40} weight={900}>Duet</Text>
         </Rise>
       </div>
-      <Rise at={60} scale={0.6} style={abs(1200)}>
+      <Rise at={41} scale={0.6} style={abs(1200)}>
         <div style={{background: '#4FC3B5', borderRadius: 20, padding: '16px 40px', boxShadow: '0 14px 30px rgba(0,0,0,0.15)'}}>
           <div style={{fontFamily: 'Arial', fontWeight: 900, fontSize: 46, color: '#0E2A2E', direction: 'ltr'}}>Claude Opus 5.5</div>
         </div>
       </Rise>
-      <Rise at={78} style={abs(1360)}>
+      <Rise at={130} style={abs(1360)}>
         <Text dark={dark} size={40} weight={700} color={t.sub}>نفس ذكاء Claude… بس اهو اللي يبادر</Text>
       </Rise>
     </>
@@ -173,7 +173,7 @@ const Diff: React.FC<S> = ({dark}) => {
   const t = theme(dark);
   const rows = [
     {at: 40, logo: <ClaudeTile size={120} />, name: 'Claude', txt: 'ينتظركم تفتحون محادثة', rtl: false, red: false},
-    {at: 110, logo: <DuetIcon size={120} />, name: 'Duet', txt: 'اهو يبادر ويدز لكم', rtl: true, red: true},
+    {at: 144, logo: <DuetIcon size={120} />, name: 'Duet', txt: 'اهو يبادر ويدز لكم', rtl: true, red: true},
   ];
   return (
     <>
@@ -204,8 +204,8 @@ const Similar: React.FC<S> = ({dark}) => {
   const f = useF();
   const t = theme(dark);
   const apps = [
-    {at: 50, el: <Img src={staticFile('duet/grok_ic.png')} style={{width: 120}} />, bg: '#0F0F10', name: 'Grok Bot', sub: 'xAI'},
-    {at: 90, el: <Img src={staticFile('duet/openai_ic.png')} style={{width: 130}} />, bg: '#0F0F10', name: 'dots', sub: 'OpenAI'},
+    {at: 51, el: <Img src={staticFile('duet/grok_ic.png')} style={{width: 120}} />, bg: '#0F0F10', name: 'Grok Bot', sub: 'xAI'},
+    {at: 72, el: <Img src={staticFile('duet/openai_ic.png')} style={{width: 130}} />, bg: '#0F0F10', name: 'dots', sub: 'OpenAI'},
   ];
   return (
     <>
@@ -247,8 +247,8 @@ const Similar: React.FC<S> = ({dark}) => {
 // 05 — رسالة الصباح (لقطة حقيقية)
 const Morning: React.FC<S> = ({dark}) => {
   const f = useF();
-  const reveal = prog(f, 60, 26, EIO);
-  const zoom = prog(f, 110, 80, EIO);
+  const reveal = prog(f, 87, 26, EIO);
+  const zoom = prog(f, 131, 80, EIO);
   return (
     <>
       <Headline dark={dark} text="أنا كل *صباح… يدز لي *ملخص بأهم أموري" size={64} top={260} at={6} stagger={4} />
@@ -258,11 +258,11 @@ const Morning: React.FC<S> = ({dark}) => {
         </div>
       </Rise>
       <div style={abs(470)}>
-        <div style={{opacity: 1 - prog(f, 56, 10)}}>
+        <div style={{opacity: 1 - prog(f, 83, 10)}}>
           <Notif at={22} w={780} />
         </div>
       </div>
-      <Rise at={130} scale={0.6} style={abs(1590)}>
+      <Rise at={170} scale={0.6} style={abs(1590)}>
         <Chip dark={dark} red>☕ من تطبيقي · كل يوم الصبح</Chip>
       </Rise>
     </>
@@ -273,7 +273,7 @@ const Morning: React.FC<S> = ({dark}) => {
 const Cloud: React.FC<S> = ({dark}) => {
   const f = useF();
   const t = theme(dark);
-  const off = prog(f, 60, 16);
+  const off = prog(f, 127, 16);
   return (
     <>
       <Headline dark={dark} text="عنده *كمبيوتر سحابي… يكمّل الشغل حتى لو جهازكم *طافي" size={58} top={300} at={6} stagger={4} />
@@ -304,7 +304,7 @@ const Cloud: React.FC<S> = ({dark}) => {
           <Text dark={dark} size={32} weight={800} color={t.red} style={{textAlign: 'center', marginTop: 8}}>وهو يشتغل ✳</Text>
         </Rise>
       </div>
-      <Rise at={110} style={abs(1290)}>
+      <Rise at={148} style={abs(1290)}>
         <div style={{display: 'flex', alignItems: 'center', gap: 26, borderRadius: 34, background: t.card, border: `2px solid ${t.line}`, padding: '26px 44px'}}>
           <svg width={70} height={70} viewBox="0 0 24 24" fill="none" stroke={t.red} strokeWidth={2.4} strokeLinecap="round" style={{transform: `rotate(${f * 4}deg)`}}>
             <path d="M20 12 a8 8 0 1 1 -3 -6.2" />
@@ -321,7 +321,7 @@ const Cloud: React.FC<S> = ({dark}) => {
 const Tools: React.FC<S> = ({dark}) => {
   const f = useF();
   const t = theme(dark);
-  const n = Math.round(interpolate(f, [14, 60], [0, 6000], {...clamp, easing: EIO}));
+  const n = Math.round(interpolate(f, [40, 80], [0, 6000], {...clamp, easing: EIO}));
   const tools = [
     {n: 'Gmail', c: '#EA4335'},
     {n: 'Slack', c: '#4A154B'},
@@ -343,7 +343,7 @@ const Tools: React.FC<S> = ({dark}) => {
       </Rise>
       <div style={{position: 'absolute', top: 900, left: 90, right: 90, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 28, direction: 'ltr'}}>
         {tools.map((x, k) => (
-          <Rise key={x.n} at={64 + k * 9} scale={0.4} dy={20}>
+          <Rise key={x.n} at={90 + k * 8} scale={0.4} dy={20}>
             <div style={{display: 'flex', alignItems: 'center', gap: 16, padding: '18px 30px', borderRadius: 30, background: t.card, border: `2px solid ${t.line}`, boxShadow: '0 12px 26px rgba(0,0,0,0.12)', transform: `translateY(${Math.sin(f / 10 + k) * 5}px)`}}>
               <div style={{width: 44, height: 44, borderRadius: 12, background: x.c}} />
               <div style={{fontFamily: 'Arial', fontWeight: 900, fontSize: 38, color: t.fg}}>{x.n}</div>
@@ -362,11 +362,11 @@ const Tools: React.FC<S> = ({dark}) => {
 const Safe: React.FC<S> = ({dark}) => {
   const f = useF();
   const t = theme(dark);
-  const tap = prog(f, 80, 8);
-  const ok = f > 88;
+  const tap = prog(f, 149, 8);
+  const ok = f > 157;
   const bans = [
-    {at: 150, txt: 'ما يشوف كلمات مروركم'},
-    {at: 175, txt: 'ممنوع يتداول أسهم أو يحوّل فلوس'},
+    {at: 198, txt: 'ما يشوف كلمات مروركم'},
+    {at: 257, txt: 'ممنوع يتداول أسهم أو يحوّل فلوس'},
   ];
   return (
     <>
@@ -395,7 +395,7 @@ const Safe: React.FC<S> = ({dark}) => {
         </div>
       </Rise>
       {/* إصبع يضغط موافق */}
-      <div style={{position: 'absolute', top: 760 + (1 - prog(f, 60, 20)) * 300, right: 640, opacity: prog(f, 60, 10) * (1 - prog(f, 110, 10)), transform: `scale(${1 - tap * 0.15 + (ok ? 0.15 : 0)})`}}>
+      <div style={{position: 'absolute', top: 760 + (1 - prog(f, 125, 20)) * 300, right: 640, opacity: prog(f, 125, 10) * (1 - prog(f, 180, 10)), transform: `scale(${1 - tap * 0.15 + (ok ? 0.15 : 0)})`}}>
         <div style={{width: 70, height: 70, borderRadius: 35, background: 'rgba(255,255,255,0.85)', border: `4px solid ${t.red}`}} />
       </div>
       <div style={{position: 'absolute', top: 1080, left: 110, right: 110, display: 'flex', flexDirection: 'column', gap: 26}}>
@@ -425,7 +425,7 @@ const Memory: React.FC<S> = ({dark}) => {
         <Rise at={18} scale={0.5}><DuetIcon size={200} /></Rise>
       </div>
       {items.map((x, k) => {
-        const s = 34 + k * 16;
+        const s = 60 + k * 16;
         const p = prog(f, s, 30, EIO);
         return (
           <div key={x} style={{position: 'absolute', top: 690 + k * 70 - Math.sin(p * Math.PI) * 120, left: 200 + p * 380, opacity: p > 0 && p < 0.97 ? 1 : 0, transform: `scale(${0.7 + 0.3 * Math.sin(p * Math.PI)})`}}>
@@ -433,16 +433,16 @@ const Memory: React.FC<S> = ({dark}) => {
           </div>
         );
       })}
-      <Rise at={90} style={abs(1000)}>
+      <Rise at={100} style={abs(1000)}>
         <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 20, width: 860}}>
           {items.map((x, k) => (
-            <Rise key={x} at={92 + k * 8} scale={0.6}>
+            <Rise key={x} at={102 + k * 8} scale={0.6}>
               <Chip dark={dark} red={k === 0}>✓ {x}</Chip>
             </Rise>
           ))}
         </div>
       </Rise>
-      <Rise at={120} style={abs(1180)}>
+      <Rise at={144} style={abs(1180)}>
         <Text dark={dark} size={40} weight={700} color={t.sub}>ياخذها من حسابكم في Claude</Text>
       </Rise>
     </>
@@ -453,9 +453,9 @@ const Memory: React.FC<S> = ({dark}) => {
 const Avail: React.FC<S> = ({dark}) => {
   const t = theme(dark);
   const rows = [
-    {at: 40, k: 'متوفر', v: 'الحين بالكويت ✓'},
-    {at: 90, k: 'Claude المجاني', v: '✗ مو متوفر'},
-    {at: 130, k: 'بس لمشتركين', v: 'Pro أو Max'},
+    {at: 45, k: 'متوفر', v: 'الحين بالكويت ✓'},
+    {at: 184, k: 'Claude المجاني', v: '✗ مو متوفر'},
+    {at: 226, k: 'بس لمشتركين', v: 'Pro أو Max'},
   ];
   return (
     <>
@@ -472,12 +472,12 @@ const Avail: React.FC<S> = ({dark}) => {
       </div>
       <div style={abs(1150, {gap: 22, direction: 'ltr'})}>
         {['iOS', 'Android', 'Web'].map((x, k) => (
-          <Rise key={x} at={200 + k * 8} scale={0.5}>
+          <Rise key={x} at={288 + k * 8} scale={0.5}>
             <Chip dark={dark}>{x}</Chip>
           </Rise>
         ))}
       </div>
-      <Rise at={230} style={abs(1300)}>
+      <Rise at={310} style={abs(1300)}>
         <Text dark={dark} size={36} weight={700} color={t.sub}>ويصرف من حدود اشتراككم في Claude</Text>
       </Rise>
     </>
@@ -517,9 +517,9 @@ const End: React.FC<S> = ({dark}) => {
 
 // ===== الخط الزمني =====
 // قبل التسجيل: مدة تقديرية لكل جملة. بعد ما توصل التسجيلات: VO_SEC = مدد المقاطع الحقيقية و HAS_VO = true
-const VO_SEC = [5.0, 4.5, 5.0, 5.5, 6.0, 5.5, 4.5, 8.0, 4.5, 9.0, 2.8];
+const VO_SEC = [8.83, 6.1, 7.06, 7.06, 6.84, 6.94, 4.44, 11.38, 4.97, 11.23, 3.38];
 const VO_AT = 8;
-const HAS_VO = false;
+const HAS_VO = true;
 const OV = 8;
 type Sc = {C: React.FC<S>; dark: boolean; label: string; vo: number; sec?: number};
 const SCENES: Sc[] = [
@@ -562,8 +562,8 @@ const Shell: React.FC<{frames: number; first: boolean; last: boolean; children: 
 };
 
 const POPS: [number, number][] = [
-  [0, 8], [0, 70], [1, 10], [1, 36], [1, 60], [2, 40], [2, 110], [3, 10], [3, 50], [3, 90], [4, 22], [5, 30], [5, 110],
-  [6, 64], [6, 73], [6, 82], [7, 88], [7, 150], [7, 175], [8, 92], [9, 40], [9, 90], [9, 130],
+  [0, 8], [0, 200], [1, 10], [1, 36], [1, 41], [2, 40], [2, 144], [3, 10], [3, 51], [3, 72], [4, 22], [5, 30], [5, 148],
+  [6, 90], [6, 98], [6, 106], [7, 157], [7, 198], [7, 257], [8, 102], [9, 45], [9, 184], [9, 226],
 ];
 
 export const Duet: React.FC = () => {
