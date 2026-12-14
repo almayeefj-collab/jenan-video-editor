@@ -15,7 +15,7 @@ const abs = (top: number, extra: React.CSSProperties = {}): React.CSSProperties 
 
 // ===== عناصر الواجهة =====
 // أيقونة Muse (الدائرة الزرقاء بحرف m) مرسومة من جديد عشان تطلع واضحة
-const MuseIcon: React.FC<{size?: number}> = ({size = 62}) => (
+export const MuseIcon: React.FC<{size?: number}> = ({size = 62}) => (
   <svg width={size} height={size} viewBox="0 0 100 100">
     <circle cx={50} cy={50} r={50} fill="#0A47A8" />
     <path d="M30 60 C31 50 33 42 36 42 C40 42 37 58 40 58 C43 58 44 42 49 42 C53 42 51 58 55 58 C58 58 60 44 64 44 C67 44 66 56 70 56" fill="none" stroke="#E8EEF8" strokeWidth={6.5} strokeLinecap="round" strokeLinejoin="round" />
@@ -23,7 +23,7 @@ const MuseIcon: React.FC<{size?: number}> = ({size = 62}) => (
 );
 
 // شخصية Muse مقصوصة من الفيديو — تنط وتطفو وتتمايل
-const Mascot: React.FC<{at: number; w?: number; hello?: string; flip?: boolean}> = ({at, w = 380, hello, flip}) => {
+export const Mascot: React.FC<{at: number; w?: number; hello?: string; flip?: boolean}> = ({at, w = 380, hello, flip}) => {
   const f = useF();
   const t = Math.max(0, f - at);
   const pop = f < at ? 0 : 1 - Math.exp(-t / 5) * Math.cos(t / 2.6); // نطة بمرونة

@@ -16,7 +16,7 @@ const CLAUDE = '#D97757';
 const TEAL = '#1E3B40';
 
 // ===== عناصر =====
-const DuetIcon: React.FC<{size?: number; style?: React.CSSProperties}> = ({size = 160, style}) => (
+export const DuetIcon: React.FC<{size?: number; style?: React.CSSProperties}> = ({size = 160, style}) => (
   <Img src={staticFile('duet/icon.png')} style={{width: size, height: size, borderRadius: size * 0.24, boxShadow: '0 18px 40px rgba(0,0,0,0.25)', display: 'block', ...style}} />
 );
 
@@ -36,7 +36,7 @@ const ClaudeLogo: React.FC<{size?: number; spin?: number}> = ({size = 140, spin 
   );
 };
 
-const ClaudeTile: React.FC<{size?: number; spin?: number}> = ({size = 160, spin = 0}) => (
+export const ClaudeTile: React.FC<{size?: number; spin?: number}> = ({size = 160, spin = 0}) => (
   <div style={{width: size, height: size, borderRadius: size * 0.24, background: '#F5F0E8', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 18px 40px rgba(0,0,0,0.25)'}}>
     <ClaudeLogo size={size * 0.7} spin={spin} />
   </div>
