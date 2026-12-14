@@ -1,4 +1,4 @@
-// «Claude Duet» — وكيل Anthropic الجديد اللي يراسلك هو
+// «Claude Duet» — وكيل Anthropic الجديد اللي يدز لك هو
 // بهوية إنستقرام أ. جنان المعيبف (src/motion/kit): مشاهد كريمية وداكنة بالتناوب
 // لقطة الصباح الحقيقية من تطبيقها: public/duet/morning.png
 // التعليق الصوتي بصوتها (السكربت: scripts/duet-voiceover.md) — يتركّب لما توصل التسجيلات (HAS_VO)
@@ -173,7 +173,7 @@ const Diff: React.FC<S> = ({dark}) => {
   const t = theme(dark);
   const rows = [
     {at: 40, logo: <ClaudeTile size={120} />, name: 'Claude', txt: 'ينتظركم تفتحون محادثة', rtl: false, red: false},
-    {at: 110, logo: <DuetIcon size={120} />, name: 'Duet', txt: 'هو يبدأ ويراسلكم', rtl: true, red: true},
+    {at: 110, logo: <DuetIcon size={120} />, name: 'Duet', txt: 'هو يبادر ويدز لكم', rtl: true, red: true},
   ];
   return (
     <>
@@ -236,7 +236,7 @@ const Similar: React.FC<S> = ({dark}) => {
       </div>
       <Rise at={130} style={abs(1250)}>
         <div style={{width: 880, borderRadius: 34, background: t.card, border: `2px solid ${t.line}`, padding: '34px 40px', textAlign: 'center'}}>
-          <Text dark={dark} size={44} weight={900}>كأنه <span style={{color: t.red}}>سكرتير شخصي</span> تراسلونه</Text>
+          <Text dark={dark} size={44} weight={900}>كأنه <span style={{color: t.red}}>سكرتير شخصي</span> تدزون له</Text>
           <Text dark={dark} size={32} weight={600} color={t.sub} style={{marginTop: 12}}>كتابة أو صوت… ويكمّل لكم اللي تحتاجونه</Text>
         </div>
       </Rise>
@@ -449,17 +449,17 @@ const Memory: React.FC<S> = ({dark}) => {
   );
 };
 
-// 10 — مين يقدر يجربه
+// 10 — منو يقدر يجربه
 const Avail: React.FC<S> = ({dark}) => {
   const t = theme(dark);
   const rows = [
-    {at: 40, k: 'نسخة تجريبية', v: 'بقائمة انتظار'},
+    {at: 40, k: 'متوفر', v: 'الحين بالكويت ✓'},
     {at: 70, k: 'لمشتركين', v: 'Pro و Max'},
-    {at: 100, k: 'حالياً', v: 'في أمريكا'},
+    {at: 100, k: 'نسخة', v: 'تجريبية'},
   ];
   return (
     <>
-      <Headline dark={dark} text="مين يقدر *يجربه الحين؟" size={78} top={300} at={6} stagger={5} />
+      <Headline dark={dark} text="منو يقدر *يجربه الحين؟" size={78} top={300} at={6} stagger={5} />
       <div style={{position: 'absolute', top: 560, left: 100, right: 100, display: 'flex', flexDirection: 'column', gap: 24}}>
         {rows.map((r, k) => (
           <Rise key={k} at={r.at} dx={-70} dy={0}>
@@ -532,7 +532,7 @@ const SCENES: Sc[] = [
   {C: Tools, dark: true, label: 'تفاصيل', vo: 6},
   {C: Safe, dark: false, label: 'الأمان', vo: 7},
   {C: Memory, dark: true, label: 'تفاصيل', vo: 8},
-  {C: Avail, dark: false, label: 'مين يجربه؟', vo: 9},
+  {C: Avail, dark: false, label: 'منو يجربه؟', vo: 9},
   {C: End, dark: true, label: 'تابعوني', vo: 10, sec: 4},
 ];
 const timeline = () => {

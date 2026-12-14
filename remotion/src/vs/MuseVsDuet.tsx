@@ -89,7 +89,7 @@ const Hook: React.FC<S> = ({dark}) => {
     <>
       <Headline dark={dark} text="*Muse ولا *Claude Duet؟" size={92} top={300} at={6} stagger={6} />
       <Rise at={30} style={abs(470)}>
-        <Text dark={dark} size={46} weight={700} color={t.sub}>مين يناسبكم أكثر؟</Text>
+        <Text dark={dark} size={46} weight={700} color={t.sub}>منو يناسبكم أكثر؟</Text>
       </Rise>
       <div style={{position: 'absolute', top: 700, left: 0, right: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 70, direction: 'rtl'}}>
         <Rise at={12} scale={0.4} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20}}>
@@ -113,7 +113,7 @@ const Hook: React.FC<S> = ({dark}) => {
 const Brain: React.FC<S> = ({dark}) => (
   <Compare
     dark={dark}
-    title="أول شي: *مين وراه؟"
+    title="أول شي: *منو وراه؟"
     h={700}
     muse={{who: 'muse', at: 20, lines: ['من شركة Meta', 'ذكاء Muse Spark', 'نزل سبتمبر ٢٠٢٦'], gap: 14}}
     duet={{who: 'duet', at: 70, lines: ['من شركة Anthropic', 'ذكاء Claude Opus 5.5', 'نزل أكتوبر ٢٠٢٦'], gap: 14}}
@@ -138,7 +138,7 @@ const Where: React.FC<S> = ({dark}) => (
   />
 );
 
-// 04 — مين يبادر
+// 04 — منو يبادر
 const Who: React.FC<S> = ({dark}) => {
   const f = useF();
   const t = theme(dark);
@@ -153,11 +153,11 @@ const Who: React.FC<S> = ({dark}) => {
   };
   const rows = [
     {at: 30, icon: <MuseTile size={120} />, name: 'Muse', txt: 'انتو تعطونه المهمة', c: BLUE, rev: false},
-    {at: 100, icon: <DuetIcon size={120} />, name: 'Duet', txt: 'هو يبادر ويراسلكم', c: ORANGE, rev: true},
+    {at: 100, icon: <DuetIcon size={120} />, name: 'Duet', txt: 'هو يبادر ويدز لكم', c: ORANGE, rev: true},
   ];
   return (
     <>
-      <Headline dark={dark} text="الفرق *الأكبر: مين يبدأ؟" size={74} top={290} at={6} stagger={5} />
+      <Headline dark={dark} text="الفرق *الأكبر: منو يبدأ؟" size={74} top={290} at={6} stagger={5} />
       <div style={{position: 'absolute', top: 560, left: 70, right: 70, display: 'flex', flexDirection: 'column', gap: 46}}>
         {rows.map((r, k) => (
           <Rise key={k} at={r.at} dy={70}>
@@ -240,10 +240,10 @@ const Price: React.FC<S> = ({dark}) => {
 const Where2: React.FC<S> = ({dark}) => (
   <Compare
     dark={dark}
-    title="وين *متوفر الحين؟"
+    title="والثنين *متوفرين الحين *بالكويت!"
     h={680}
-    muse={{who: 'muse', at: 20, gap: 14, lines: ['في إنستقرام: أمريكا، كندا، المكسيك، اليابان، سنغافورة', 'بدأ من ٢٤ نوفمبر']}}
-    duet={{who: 'duet', at: 100, gap: 14, lines: ['نسخة تجريبية بقائمة انتظار', 'لمشتركين Pro و Max في أمريكا']}}
+    muse={{who: 'muse', at: 20, gap: 14, lines: ['متوفر الحين بالكويت ✓', 'داخل إنستقرام وبتطبيقه']}}
+    duet={{who: 'duet', at: 100, gap: 14, lines: ['متوفر الحين بالكويت ✓', 'لمشتركين Claude Pro و Max']}}
   />
 );
 
@@ -321,9 +321,9 @@ const OV = 8;
 type Sc = {C: React.FC<S>; dark: boolean; label: string; vo: number; sec?: number};
 const SCENES: Sc[] = [
   {C: Hook, dark: true, label: 'مقارنة', vo: 0},
-  {C: Brain, dark: false, label: 'مين وراه؟', vo: 1},
+  {C: Brain, dark: false, label: 'منو وراه؟', vo: 1},
   {C: Where, dark: true, label: 'وين تلقونه؟', vo: 2},
-  {C: Who, dark: false, label: 'مين يبدأ؟', vo: 3},
+  {C: Who, dark: false, label: 'منو يبدأ؟', vo: 3},
   {C: Strong, dark: true, label: 'شنو يسوي؟', vo: 4},
   {C: Safe, dark: false, label: 'الأمان', vo: 5},
   {C: Price, dark: true, label: 'السعر', vo: 6},
