@@ -31,7 +31,7 @@ const Column: React.FC<{dark: boolean; c: Col; h: number}> = ({dark, c, h}) => {
   const colorTxt = c.who === 'muse' ? (dark ? '#7FA8F0' : BLUE) : ORANGE;
   return (
     <Rise at={c.at} dy={80} style={{flex: 1, display: 'flex'}}>
-      <div style={{flex: 1, height: h, boxSizing: 'border-box', borderRadius: 36, background: t.card, borderTop: `10px solid ${color}`, padding: '30px 30px', boxShadow: '0 24px 50px rgba(0,0,0,0.22)', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+      <div style={{flex: 1, minHeight: h * 0 + 0, boxSizing: 'border-box', borderRadius: 36, background: t.card, borderTop: `10px solid ${color}`, padding: '30px 30px', boxShadow: '0 24px 50px rgba(0,0,0,0.22)', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 16, direction: 'ltr'}}>
           {c.who === 'muse' ? <MuseTile size={74} /> : <DuetIcon size={74} />}
           <div style={{fontFamily: 'Arial', fontWeight: 900, fontSize: 38, color: colorTxt}}>{c.who === 'muse' ? 'Muse' : 'Duet'}</div>
@@ -41,8 +41,8 @@ const Column: React.FC<{dark: boolean; c: Col; h: number}> = ({dark, c, h}) => {
           {c.lines.map((l, k) => (
             <Rise key={k} at={c.at + 14 + k * (c.gap ?? 12)} dx={c.who === 'muse' ? 40 : -40} dy={0}>
               <div style={{display: 'flex', gap: 12, alignItems: 'flex-start'}}>
-                <div style={{width: 12, height: 12, borderRadius: 6, background: color, marginTop: 20, flexShrink: 0}} />
-                <Text dark={dark} size={34} weight={800}>{l}</Text>
+                <div style={{width: 12, height: 12, borderRadius: 6, background: color, marginTop: 26, flexShrink: 0}} />
+                <Text dark={dark} size={42} weight={800}>{l}</Text>
               </div>
             </Rise>
           ))}
@@ -225,8 +225,8 @@ const Price: React.FC<S> = ({dark}) => {
       dark={dark}
       title="وكم *سعره؟"
       h={760}
-      muse={{who: 'muse', at: 20, gap: 14, big: big('Free', dark ? '#7FA8F0' : BLUE), lines: ['فيه نسخة مجانية', 'والمدفوع: ٢٠$ أو ١٠٠$ بالشهر']}}
-      duet={{who: 'duet', at: 100, gap: 14, big: big('$20+', ORANGE), lines: ['ما فيه مجاني', 'داخل اشتراك Claude: Pro أو Max']}}
+      muse={{who: 'muse', at: 20, gap: 14, big: big('Free', dark ? '#7FA8F0' : BLUE), lines: ['فيه نسخة مجانية', 'والمدفوع ٢٠ أو ١٠٠ دولار بالشهر']}}
+      duet={{who: 'duet', at: 100, gap: 14, big: big('$20+', ORANGE), lines: ['ما فيه مجاني', 'يجي مع اشتراك Claude', 'Pro أو Max']}}
       foot={
         <Rise at={170} style={abs(1360)}>
           <Text dark={dark} size={34} weight={700} color={t.sub}>Duet يصرف من حدود اشتراككم في Claude</Text>
@@ -242,7 +242,7 @@ const Where2: React.FC<S> = ({dark}) => (
     dark={dark}
     title="وين *متوفر الحين؟"
     h={680}
-    muse={{who: 'muse', at: 20, gap: 14, lines: ['في إنستقرام: أمريكا، كندا، المكسيك، اليابان، سنغافورة', 'وقاعد يتوسع']}}
+    muse={{who: 'muse', at: 20, gap: 14, lines: ['في إنستقرام: أمريكا، كندا، المكسيك، اليابان، سنغافورة', 'بدأ من ٢٤ نوفمبر']}}
     duet={{who: 'duet', at: 100, gap: 14, lines: ['نسخة تجريبية بقائمة انتظار', 'لمشتركين Pro و Max في أمريكا']}}
   />
 );
@@ -314,7 +314,7 @@ const End: React.FC<S> = ({dark}) => {
 };
 
 // ===== الخط الزمني =====
-const VO_SEC = [4.5, 6.0, 7.0, 6.5, 8.0, 7.0, 7.0, 6.5, 6.5, 3.0];
+const VO_SEC = [5.0, 7.0, 8.0, 7.5, 10.0, 8.5, 8.0, 7.5, 6.5, 3.0];
 const VO_AT = 8;
 const HAS_VO = false;
 const OV = 8;
