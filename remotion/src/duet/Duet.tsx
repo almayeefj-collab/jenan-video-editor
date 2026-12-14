@@ -517,8 +517,8 @@ const End: React.FC<S> = ({dark}) => {
 
 // ===== الخط الزمني =====
 // قبل التسجيل: مدة تقديرية لكل جملة. بعد ما توصل التسجيلات: VO_SEC = مدد المقاطع الحقيقية و HAS_VO = true
-const VO_SEC = [8.83, 6.1, 7.06, 7.06, 6.84, 6.94, 4.44, 11.38, 4.97, 11.23, 3.38];
-const VO_AT = 8;
+const VO_SEC = [8.47, 6.02, 6.96, 7.06, 6.43, 6.91, 4.32, 11.21, 4.87, 11.21, 3.05];
+const VO_AT = 2; // الصوت يبدأ على طول مع المشهد
 const HAS_VO = true;
 const OV = 8;
 type Sc = {C: React.FC<S>; dark: boolean; label: string; vo: number; sec?: number};
@@ -538,7 +538,7 @@ const SCENES: Sc[] = [
 const timeline = () => {
   let at = 0;
   return SCENES.map((s) => {
-    const frames = Math.max(Math.round((s.sec ?? 0) * FPS), VO_AT + Math.ceil(VO_SEC[s.vo] * FPS) + 18);
+    const frames = Math.max(Math.round((s.sec ?? 0) * FPS), VO_AT + Math.ceil(VO_SEC[s.vo] * FPS) + 2);
     const r = {...s, start: at, frames};
     at += frames;
     return r;

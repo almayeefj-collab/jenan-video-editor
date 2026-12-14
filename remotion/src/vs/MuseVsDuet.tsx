@@ -314,8 +314,8 @@ const End: React.FC<S> = ({dark}) => {
 };
 
 // ===== الخط الزمني =====
-const VO_SEC = [6.55, 8.74, 8.98, 8.66, 12.98, 10.01, 12.72, 7.32, 8.42, 2.76];
-const VO_AT = 8;
+const VO_SEC = [6.38, 8.18, 8.93, 8.50, 12.89, 9.79, 12.31, 7.25, 8.18, 2.45];
+const VO_AT = 2; // الصوت يبدأ على طول مع المشهد
 const HAS_VO = true;
 const OV = 8;
 type Sc = {C: React.FC<S>; dark: boolean; label: string; vo: number; sec?: number};
@@ -334,7 +334,7 @@ const SCENES: Sc[] = [
 const timeline = () => {
   let at = 0;
   return SCENES.map((s) => {
-    const frames = Math.max(Math.round((s.sec ?? 0) * FPS), VO_AT + Math.ceil(VO_SEC[s.vo] * FPS) + 18);
+    const frames = Math.max(Math.round((s.sec ?? 0) * FPS), VO_AT + Math.ceil(VO_SEC[s.vo] * FPS) + 2);
     const r = {...s, start: at, frames};
     at += frames;
     return r;
