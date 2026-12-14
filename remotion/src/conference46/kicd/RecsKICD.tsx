@@ -6,6 +6,8 @@ import {fontFamily, numberFamily} from '../../reel/font';
 import {C, CONF_LOGO, ORD, ORG, ORG_LOGO, RECS, TITLE} from './config';
 import {ICONS} from '../icons';
 import {ILLUSTRATIONS} from '../v2/Illustrations';
+import {GulfArt} from './Gulf';
+import {KICD_ART} from './Art';
 
 export const FPS = 30;
 export const WIDTH = 1080;
@@ -51,27 +53,42 @@ const Sfx: React.FC<{at: number; src: string; v: number; dur?: number}> = ({at, 
   </Sequence>
 );
 
-// ===== الخلفية =====
-const STARS = new Array(150).fill(0).map((_, i) => ({
-  x: random(`x${i}`) * 1080, y: random(`y${i}`) * 1920, r: 0.8 + random(`r${i}`) * 1.8, o: 0.25 + random(`o${i}`) * 0.6, ph: random(`p${i}`) * 6.3,
+// ===== الخلفية: بيج فاتح بزخرفة ذهبية خفيفة وجزيئات تطفو، وتحت موجتين كحلي وأزرق بخط ذهبي =====
+const K = {bg1: '#FCF8F0', bg2: '#EDE1C8', navy: '#0E2A66', blue: '#2C64A3', gold: '#B8862F', sky: '#7FB5E6'};
+const DOTS = new Array(70).fill(0).map((_, i) => ({
+  x: random(`x${i}`) * 1080, y: random(`y${i}`) * 1920, r: 1.5 + random(`r${i}`) * 3, o: 0.15 + random(`o${i}`) * 0.35, ph: random(`p${i}`) * 6.3,
 }));
+const wave = (f: number, base: number, amp: number, len: number, speed: number, ph: number) => {
+  let d = `M0 1920 L0 ${base}`;
+  for (let x = 0; x <= 1080; x += 20) d += ` L${x} ${base + Math.sin((x / len) * Math.PI * 2 + f * speed + ph) * amp}`;
+  return d + ' L1080 1920 Z';
+};
 
 const Sky: React.FC = () => {
   const f = useCurrentFrame();
   return (
-    <AbsoluteFill style={{background: `radial-gradient(120% 70% at 50% 30%, #174c9a 0%, ${C.navy} 38%, #071c45 70%, ${C.deep} 100%)`}}>
+    <AbsoluteFill style={{background: `radial-gradient(110% 70% at 50% 28%, ${K.bg1} 0%, #F6EEDD 55%, ${K.bg2} 100%)`}}>
       <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
-        {STARS.map((s, i) => (
-          <circle key={i} cx={s.x} cy={(s.y - f * (0.03 + s.r * 0.03) + 1920) % 1920} r={s.r} fill="#fff" opacity={s.o * (0.6 + 0.4 * Math.sin(f / 14 + s.ph))} />
+        <defs>
+          <pattern id="geo" width="120" height="120" patternUnits="userSpaceOnUse">
+            <path d="M60 0 L120 60 L60 120 L0 60 Z" fill="none" stroke={K.gold} strokeWidth="1" />
+            <circle cx="60" cy="60" r="3" fill={K.gold} />
+          </pattern>
+          <radialGradient id="fadeGeo" cx="50%" cy="35%" r="70%">
+            <stop offset="0%" stopColor="#fff" stopOpacity="0" />
+            <stop offset="100%" stopColor="#fff" stopOpacity="1" />
+          </radialGradient>
+          <mask id="geoMask"><rect width="1080" height="1920" fill="url(#fadeGeo)" /></mask>
+        </defs>
+        <rect width="1080" height="1920" fill="url(#geo)" opacity={0.13} mask="url(#geoMask)" />
+        {DOTS.map((s, i) => (
+          <circle key={i} cx={s.x} cy={(s.y - f * (0.15 + s.r * 0.08) + 1920) % 1920} r={s.r} fill={i % 3 ? K.gold : K.blue} opacity={s.o * (0.6 + 0.4 * Math.sin(f / 14 + s.ph))} />
         ))}
+        <path d={wave(f, 1755, 16, 900, 0.025, 0)} fill={K.sky} opacity={0.55} />
+        <path d={wave(f, 1778, 12, 700, -0.03, 1.5)} fill={K.blue} />
+        <path d={wave(f, 1800, 10, 1100, 0.02, 3)} fill={K.navy} />
+        <path d={wave(f, 1800, 10, 1100, 0.02, 3).replace(/ L1080 1920 Z$/, '').replace(/^M0 1920 L0/, 'M0')} fill="none" stroke={K.gold} strokeWidth={3} />
       </svg>
-      <div
-        style={{
-          position: 'absolute', left: -420, right: -420, top: 1770, height: 1200, borderRadius: '50%',
-          background: 'radial-gradient(60% 40% at 50% 0%, #1d52a6 0%, #0a2350 60%, #05132d 100%)', borderTop: '2px solid rgba(200,240,255,.9)',
-          boxShadow: `0 -8px 34px rgba(140,210,255,${0.5 + Math.sin(f / 25) * 0.12}), 0 -50px 140px rgba(60,140,255,.35)`,
-        }}
-      />
     </AbsoluteFill>
   );
 };
@@ -122,10 +139,10 @@ const Logos: React.FC = () => {
         style={{
           position: 'absolute', height: c.h, width: c.h * CONF_RATIO, left: c.cx - (c.h * CONF_RATIO) / 2, top: c.cy - c.h / 2,
           clipPath: `inset(${(1 - reveal) * 100}% 0 0 0)`, transform: `scale(${confScale})`,
-          filter: `drop-shadow(0 0 ${18 + 10 * Math.sin(f / 12)}px rgba(127,230,242,.35))`,
+          filter: `drop-shadow(0 0 ${18 + 10 * Math.sin(f / 12)}px rgba(184,134,47,.35))`,
         }}
       />
-      <div style={{position: 'absolute', left: 539, top: 122 - 70, width: 2, height: 140, background: `linear-gradient(${C.cyan}, ${C.gold})`, opacity: divider, transform: `scaleY(${divider})`}} />
+      <div style={{position: 'absolute', left: 539, top: 122 - 70, width: 2, height: 140, background: `linear-gradient(${K.blue}, ${K.gold})`, opacity: divider, transform: `scaleY(${divider})`}} />
     </>
   );
 };
@@ -136,7 +153,7 @@ const Header: React.FC = () => {
   const vis = pr(f, INTRO - 10, 20) * (1 - pr(f, o, 14));
   return (
     <div style={{position: 'absolute', top: 222, left: 30, right: 30, textAlign: 'center', direction: 'rtl', fontFamily, opacity: vis}}>
-      <div style={{fontSize: 30, fontWeight: 800, color: C.cyan}}>توصيات <span style={{color: C.gold}}>{TITLE}</span></div>
+      <div style={{fontSize: 30, fontWeight: 800, color: K.navy}}>توصيات <span style={{color: K.gold}}>{TITLE}</span></div>
     </div>
   );
 };
@@ -151,7 +168,7 @@ const Footer: React.FC = () => {
     <div style={{position: 'absolute', left: 0, right: 0, bottom: 40, textAlign: 'center', direction: 'rtl', fontFamily, opacity: vis}}>
       <div style={{display: 'flex', justifyContent: 'center', gap: 10, marginBottom: 16, opacity: dots}}>
         {RECS.map((_, i) => (
-          <div key={i} style={{width: i === cur ? 40 : 11, height: 11, borderRadius: 6, background: i < cur ? 'rgba(127,230,242,.75)' : i === cur ? C.gold : 'rgba(255,255,255,.28)', boxShadow: i === cur ? `0 0 12px ${C.gold}` : undefined}} />
+          <div key={i} style={{width: i === cur ? 40 : 11, height: 11, borderRadius: 6, background: i < cur ? K.sky : i === cur ? C.gold : 'rgba(255,255,255,.3)', boxShadow: i === cur ? `0 0 12px ${C.gold}` : undefined}} />
         ))}
       </div>
       <div style={{fontSize: 26, fontWeight: 700, color: '#e9f4ff'}}>
@@ -212,7 +229,7 @@ const Wipe: React.FC<{i: number}> = ({i}) => {
   const f = useCurrentFrame();
   const k = interpolate(f, [0, 24], [0, 1], clamp);
   const style = i % 3;
-  const colors = [C.gold, C.cyan, '#ffffff'];
+  const colors = [K.gold, K.blue, K.navy];
   if (style === 0) {
     return (
       <AbsoluteFill style={{overflow: 'hidden'}}>
@@ -228,7 +245,7 @@ const Wipe: React.FC<{i: number}> = ({i}) => {
     return (
       <AbsoluteFill>
         <div style={{position: 'absolute', left: 540 - r, top: 900 - r, width: r * 2, height: r * 2, borderRadius: '50%', border: `${40 * (1 - k)}px solid ${C.gold}`, opacity: 1 - k}} />
-        <div style={{position: 'absolute', left: 540 - r * 0.7, top: 900 - r * 0.7, width: r * 1.4, height: r * 1.4, borderRadius: '50%', border: `${24 * (1 - k)}px solid ${C.cyan}`, opacity: 1 - k}} />
+        <div style={{position: 'absolute', left: 540 - r * 0.7, top: 900 - r * 0.7, width: r * 1.4, height: r * 1.4, borderRadius: '50%', border: `${24 * (1 - k)}px solid ${K.blue}`, opacity: 1 - k}} />
       </AbsoluteFill>
     );
   }
@@ -236,7 +253,7 @@ const Wipe: React.FC<{i: number}> = ({i}) => {
     <AbsoluteFill style={{overflow: 'hidden'}}>
       {new Array(6).fill(0).map((_, b) => {
         const y = interpolate(k, [b * 0.05, 0.6 + b * 0.05], [1920, -400], clamp);
-        return <div key={b} style={{position: 'absolute', left: b * 180, top: y, width: 180, height: 300, background: b % 2 ? C.cyan : C.gold, opacity: 0.85}} />;
+        return <div key={b} style={{position: 'absolute', left: b * 180, top: y, width: 180, height: 300, background: b % 2 ? K.blue : K.navy, opacity: 0.9}} />;
       })}
     </AbsoluteFill>
   );
@@ -247,7 +264,7 @@ const RecScene: React.FC<{i: number}> = ({i}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const r = RECS[i];
-  const Art = ILLUSTRATIONS[r.art];
+  const Art = r.art === 99 ? GulfArt : KICD_ART[r.art] ?? ILLUSTRATIONS[r.art];
   const enter = ENTERS[i](pr(f, 0, ENTER_DUR, out));
   const ex = pr(f, SLOT - EXIT_DUR, EXIT_DUR);
   const exitStyle: React.CSSProperties = [
@@ -263,6 +280,7 @@ const RecScene: React.FC<{i: number}> = ({i}) => {
       <AbsoluteFill style={exitStyle}>
         <AbsoluteFill style={enter}>
           {/* الرسمة المتحركة */}
+          <div style={{position: 'absolute', left: 540 - 375, top: 692 - 375, width: 750, height: 750, borderRadius: '50%', background: `radial-gradient(circle at 50% 40%, #1d4f97 0%, ${K.navy} 62%, #08183d 100%)`, border: `6px solid ${K.gold}`, boxShadow: `0 0 0 14px rgba(184,134,47,.15), 0 30px 70px rgba(14,42,102,.35)`, transform: `scale(${pr(f, 0, 18, out)})`}} />
           <svg viewBox="0 0 800 640" width={980} height={784} style={{position: 'absolute', left: 50, top: 300}}>
             <Art f={f} />
           </svg>
@@ -277,10 +295,10 @@ const RecScene: React.FC<{i: number}> = ({i}) => {
             >
               <span style={{fontFamily: numberFamily, fontSize: 64, fontWeight: 900, color: '#3b1d02', fontVariantNumeric: 'lining-nums'}}>{String(i + 1).padStart(2, '0')}</span>
             </div>
-            <div style={{fontSize: 40, fontWeight: 800, color: C.cyan, ...reveal(f, 22)}}>التوصية {ORD[i]}</div>
+            <div style={{fontSize: 40, fontWeight: 800, color: K.blue, ...reveal(f, 22)}}>التوصية {ORD[i]}</div>
           </div>
           {/* العنوان كلمة كلمة */}
-          <div style={{position: 'absolute', top: 1240, left: 60, right: 60, textAlign: 'center', fontSize: 62, fontWeight: 900, color: '#fff', lineHeight: 1.4, textShadow: '0 6px 30px rgba(0,0,0,.5)'}}>
+          <div style={{position: 'absolute', top: 1240, left: 60, right: 60, textAlign: 'center', fontSize: 62, fontWeight: 900, color: K.navy, lineHeight: 1.4, textShadow: '0 4px 18px rgba(184,134,47,.18)'}}>
             {titleWords.map((w, k) => {
               const q = pr(f, VO_DELAY + 18 + k * 4, 12, out);
               return (
@@ -301,14 +319,14 @@ const RecScene: React.FC<{i: number}> = ({i}) => {
                   key={k}
                   style={{
                     flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, padding: '18px 12px', borderRadius: 24,
-                    background: 'linear-gradient(180deg, rgba(127,230,242,.18), rgba(127,230,242,.04))', border: '1.5px solid rgba(127,230,242,.4)',
+                    background: 'linear-gradient(180deg, #ffffff, #F4ECDD)', border: `1.5px solid rgba(44,100,163,.35)`, boxShadow: '0 10px 26px rgba(14,42,102,.12)',
                     opacity: Math.min(1, q * 1.5), transform: `translateY(${(1 - q) * 80}px) scale(${0.6 + 0.4 * q})`,
                   }}
                 >
-                  <div style={{width: 70, height: 70, borderRadius: '50%', background: '#0b2a62', border: `2px solid ${C.cyan2}`, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+                  <div style={{width: 70, height: 70, borderRadius: '50%', background: '#0b2a62', border: `2px solid ${K.gold}`, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
                     <Icon name={ic} size={38} color="#fff" p={pr(f, d + 6, 20)} />
                   </div>
-                  <div style={{fontSize: 25, fontWeight: 800, color: '#fff', textAlign: 'center', lineHeight: 1.35}}>{t}</div>
+                  <div style={{fontSize: 25, fontWeight: 800, color: K.navy, textAlign: 'center', lineHeight: 1.35}}>{t}</div>
                 </div>
               );
             })}
@@ -345,18 +363,18 @@ const Intro: React.FC = () => {
   return (
     <AbsoluteFill style={{direction: 'rtl', fontFamily, textAlign: 'center'}}>
       <div style={{position: 'absolute', top: 1150, left: 40, right: 40, opacity: exit}}>
-        <div style={{fontSize: 64, fontWeight: 900, color: '#fff', textShadow: '0 0 40px rgba(127,230,242,.35)', ...reveal(f, 40, 20)}}>توصيات المؤتمر</div>
+        <div style={{fontSize: 64, fontWeight: 900, color: K.navy, ...reveal(f, 40, 20)}}>توصيات المؤتمر</div>
         <div style={{display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 24, marginTop: 40}}>
           <div style={{width: 150, height: 150, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: `radial-gradient(circle at 35% 30%, #ffd796, ${C.gold} 45%, ${C.gold2})`, boxShadow: '0 0 0 10px rgba(246,182,91,.18), 0 14px 40px rgba(232,138,44,.5)', transform: `scale(${num})`}}>
             <span style={{fontFamily: numberFamily, fontSize: 88, fontWeight: 900, color: '#3b1d02', fontVariantNumeric: 'lining-nums'}}>{count}</span>
           </div>
           <div style={{textAlign: 'right', ...reveal(f, 118)}}>
-            <div style={{fontSize: 54, fontWeight: 900, color: '#fff'}}>توصية</div>
-            <div style={{fontSize: 30, fontWeight: 700, color: C.cyan}}>{TITLE}</div>
+            <div style={{fontSize: 54, fontWeight: 900, color: K.navy}}>توصية</div>
+            <div style={{fontSize: 30, fontWeight: 700, color: K.blue}}>{TITLE}</div>
           </div>
         </div>
       </div>
-      <AbsoluteFill style={{background: C.deep, opacity: 1 - pr(f, 0, 16)}} />
+      <AbsoluteFill style={{background: K.bg1, opacity: 1 - pr(f, 0, 16)}} />
       <Sequence from={INTRO_VO_AT}>
         <Vo n={0} />
       </Sequence>
@@ -373,11 +391,11 @@ const Outro: React.FC = () => {
   return (
     <AbsoluteFill style={{direction: 'rtl', fontFamily, textAlign: 'center'}}>
       <div style={{position: 'absolute', top: 870, left: 40, right: 40}}>
-        <div style={{fontSize: 72, fontWeight: 900, color: '#fff', ...reveal(f, 26, 20)}}>{ORG}</div>
-        <div style={{fontSize: 44, fontWeight: 800, color: C.gold, marginTop: 8, lineHeight: 1.35, ...reveal(f, 40)}}>{TITLE}</div>
-        <div style={{fontSize: 36, fontWeight: 700, color: C.cyan, marginTop: 16, ...reveal(f, 52)}}>شكراً لكم</div>
+        <div style={{fontSize: 72, fontWeight: 900, color: K.navy, ...reveal(f, 26, 20)}}>{ORG}</div>
+        <div style={{fontSize: 44, fontWeight: 800, color: '#9A6B1E', marginTop: 8, lineHeight: 1.35, ...reveal(f, 40)}}>{TITLE}</div>
+        <div style={{fontSize: 36, fontWeight: 700, color: K.blue, marginTop: 16, ...reveal(f, 52)}}>شكراً لكم</div>
       </div>
-      <AbsoluteFill style={{background: C.deep, opacity: pr(f, OUTRO - 36, 36)}} />
+      <AbsoluteFill style={{background: K.bg1, opacity: pr(f, OUTRO - 36, 36)}} />
       <Sequence from={OUTRO_VO_AT}>
         <Vo n={RECS.length + 1} />
       </Sequence>
@@ -403,7 +421,7 @@ const musicVolume = (f: number) => {
 };
 
 export const RecommendationsKICD: React.FC = () => (
-  <AbsoluteFill style={{background: C.deep}}>
+  <AbsoluteFill style={{background: K.bg1}}>
     <Sky />
     <Sequence durationInFrames={INTRO}>
       <Intro />
