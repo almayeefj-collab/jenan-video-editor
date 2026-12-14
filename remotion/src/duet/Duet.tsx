@@ -454,8 +454,8 @@ const Avail: React.FC<S> = ({dark}) => {
   const t = theme(dark);
   const rows = [
     {at: 40, k: 'متوفر', v: 'الحين بالكويت ✓'},
-    {at: 70, k: 'لمشتركين', v: 'Pro و Max'},
-    {at: 100, k: 'نسخة', v: 'تجريبية'},
+    {at: 90, k: 'Claude المجاني', v: '✗ مو متوفر'},
+    {at: 130, k: 'بس لمشتركين', v: 'Pro أو Max'},
   ];
   return (
     <>
@@ -463,21 +463,21 @@ const Avail: React.FC<S> = ({dark}) => {
       <div style={{position: 'absolute', top: 560, left: 100, right: 100, display: 'flex', flexDirection: 'column', gap: 24}}>
         {rows.map((r, k) => (
           <Rise key={k} at={r.at} dx={-70} dy={0}>
-            <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '28px 40px', borderRadius: 30, background: t.card, border: `2px solid ${k === 1 ? t.red : t.line}`}}>
+            <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '28px 40px', borderRadius: 30, border: `${k ? 4 : 2}px solid ${k ? t.red : t.line}`, background: k === 1 ? `rgba(${BRAND.accentRgb},0.10)` : t.card}}>
               <Text dark={dark} size={40} weight={700} color={t.sub}>{r.k}</Text>
-              <Text dark={dark} size={46} weight={900} color={k === 1 ? t.red : t.fg}>{r.v}</Text>
+              <Text dark={dark} size={46} weight={900} color={k ? t.red : t.fg}>{r.v}</Text>
             </div>
           </Rise>
         ))}
       </div>
       <div style={abs(1150, {gap: 22, direction: 'ltr'})}>
         {['iOS', 'Android', 'Web'].map((x, k) => (
-          <Rise key={x} at={140 + k * 8} scale={0.5}>
+          <Rise key={x} at={200 + k * 8} scale={0.5}>
             <Chip dark={dark}>{x}</Chip>
           </Rise>
         ))}
       </div>
-      <Rise at={175} style={abs(1300)}>
+      <Rise at={230} style={abs(1300)}>
         <Text dark={dark} size={36} weight={700} color={t.sub}>ويصرف من حدود اشتراككم في Claude</Text>
       </Rise>
     </>
@@ -517,7 +517,7 @@ const End: React.FC<S> = ({dark}) => {
 
 // ===== الخط الزمني =====
 // قبل التسجيل: مدة تقديرية لكل جملة. بعد ما توصل التسجيلات: VO_SEC = مدد المقاطع الحقيقية و HAS_VO = true
-const VO_SEC = [5.0, 4.5, 5.0, 5.5, 6.0, 5.5, 4.5, 8.0, 4.5, 7.0, 2.8];
+const VO_SEC = [5.0, 4.5, 5.0, 5.5, 6.0, 5.5, 4.5, 8.0, 4.5, 9.0, 2.8];
 const VO_AT = 8;
 const HAS_VO = false;
 const OV = 8;
@@ -563,7 +563,7 @@ const Shell: React.FC<{frames: number; first: boolean; last: boolean; children: 
 
 const POPS: [number, number][] = [
   [0, 8], [0, 70], [1, 10], [1, 36], [1, 60], [2, 40], [2, 110], [3, 10], [3, 50], [3, 90], [4, 22], [5, 30], [5, 110],
-  [6, 64], [6, 73], [6, 82], [7, 88], [7, 150], [7, 175], [8, 92], [9, 40], [9, 70], [9, 100],
+  [6, 64], [6, 73], [6, 82], [7, 88], [7, 150], [7, 175], [8, 92], [9, 40], [9, 90], [9, 130],
 ];
 
 export const Duet: React.FC = () => {

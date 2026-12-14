@@ -243,7 +243,7 @@ const Where2: React.FC<S> = ({dark}) => (
     title="والثنين *متوفرين الحين *بالكويت!"
     h={680}
     muse={{who: 'muse', at: 20, gap: 14, lines: ['متوفر الحين بالكويت ✓', 'داخل إنستقرام وبتطبيقه']}}
-    duet={{who: 'duet', at: 100, gap: 14, lines: ['متوفر الحين بالكويت ✓', 'لمشتركين Claude Pro و Max']}}
+    duet={{who: 'duet', at: 100, gap: 14, lines: ['متوفر الحين بالكويت ✓', 'لمشتركين Claude Pro أو Max']}}
   />
 );
 
