@@ -226,7 +226,7 @@ const Price: React.FC<S> = ({dark}) => {
       title="وكم *سعره؟"
       h={760}
       muse={{who: 'muse', at: 20, gap: 14, big: big('Free', dark ? '#7FA8F0' : BLUE), lines: ['فيه نسخة مجانية', 'والمدفوع ٢٠ أو ١٠٠ دولار بالشهر']}}
-      duet={{who: 'duet', at: 100, gap: 14, big: big('$20+', ORANGE), lines: ['ما فيه مجاني', 'يجي مع اشتراك Claude', 'Pro أو Max']}}
+      duet={{who: 'duet', at: 100, gap: 14, big: big('$20+', ORANGE), lines: ['ما فيه مجاني', 'يي مع اشتراك Claude', 'Pro أو Max']}}
       foot={
         <Rise at={170} style={abs(1360)}>
           <Text dark={dark} size={34} weight={700} color={t.sub}>Duet يصرف من حدود اشتراككم في Claude</Text>

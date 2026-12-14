@@ -126,7 +126,7 @@ const Hook: React.FC<S> = ({dark}) => {
       <Rise at={18} style={abs(720)}>
         <div style={{fontFamily: 'Arial Black, Arial', fontWeight: 900, fontSize: 118, color: t.fg, direction: 'ltr', letterSpacing: -2}}>Claude Duet</div>
       </Rise>
-      <Headline dark={dark} text="وكيل ذكي *يجيكم هو… بدل ما تروحون له" size={66} top={930} at={34} stagger={5} />
+      <Headline dark={dark} text="وكيل ذكي *ييكم هو… بدل ما تروحون له" size={66} top={930} at={34} stagger={5} />
       <div style={abs(1260)}>
         <Rise at={70} dy={60}>
           <Notif at={70} w={800} />
