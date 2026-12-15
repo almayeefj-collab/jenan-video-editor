@@ -80,31 +80,148 @@ const Compare: React.FC<{dark: boolean; title: string; muse: Col; duet: Col; h?:
 
 // ===== المشاهد =====
 
-// 01 — الهوك
-const Hook: React.FC<S> = ({dark}) => {
+// 01 — الهوك الجديد (6 ثواني، كل ثانية فيها حركة):
+// 0–2: شاشة مقسومة (Muse يرتب محفوظات | Duet إشعار 7 الصبح) + «وكيل يفهم حياتك؟ ولا يرتّب يومك؟»
+// 2–4: الشعارين + VS + «Muse ولا Claude Duet؟» (صوتها)
+// 4–6: «الفرق مو منو أذكى… الفرق منو يناسبك» (صوتها: «بس منو يناسبكم أكثر؟»)
+const HOOK_B = 60;
+const HOOK_C = 120;
+const HOOK_FRAMES = 180;
+const BigLine: React.FC<{at: number; children: React.ReactNode; size?: number; top: number; out?: number}> = ({at, children, size = 96, top, out = 9999}) => {
   const f = useF();
-  const t = theme(dark);
-  const bob = (k: number) => Math.sin(f / 12 + k) * 10;
+  const p = f < at ? 0 : 1 - Math.exp(-(f - at) / 4) * Math.cos((f - at) / 2.4);
+  const o = prog(f, out, 8);
+  const breathe = 1 + Math.sin((f - at) / 7) * 0.015;
+  return (
+    <div style={{position: 'absolute', top, left: 30, right: 30, textAlign: 'center', opacity: Math.min(1, p * 2) * (1 - o), transform: `scale(${(0.6 + 0.4 * p) * breathe}) translateY(${(1 - Math.min(1, p)) * 40 - o * 60}px)`, filter: `blur(${o * 12}px)`}}>
+      <Text dark size={size} weight={900}>{children}</Text>
+    </div>
+  );
+};
+const Hi: React.FC<{c: string; children: React.ReactNode}> = ({c, children}) => (
+  <span style={{position: 'relative', display: 'inline-block', color: c}}>
+    <span style={{position: 'absolute', left: -6, right: -6, bottom: '0.1em', height: '0.38em', background: c, opacity: 0.22, borderRadius: 6}} />
+    <span style={{position: 'relative'}}>{children}</span>
+  </span>
+);
+
+const Hook: React.FC<S> = () => {
+  const f = useF();
+  const RD = '#D9604E';
+  // —— الجزء أ: الشاشة المقسومة ——
+  const aIn = prog(f, 0, 10);
+  const aOut = prog(f, HOOK_B - 4, 10, EIO);
+  const sort = prog(f, 10, 28, EIO);
+  const notif = prog(f, 12, 14);
+  const shake = f > 40 && f < 54 ? Math.sin(f * 2.2) * 6 : 0;
+  const tiles = ['#F3E3DC', '#C44C3C', '#D9A441', '#7FA8F0'];
+  // —— الجزء ب: الشعارين ——
+  const bOut = prog(f, HOOK_C - 4, 10, EIO);
+  const mIn = prog(f, HOOK_B + 2, 14);
+  const dIn = prog(f, HOOK_B + 8, 14);
+  const clash = f > HOOK_B + 30 ? Math.sin(((f - HOOK_B - 30) / 30) * Math.PI) * 30 : 0;
+  const swap = f > HOOK_B + 45 ? 1 + Math.sin((f - HOOK_B - 45) / 3) * Math.exp(-(f - HOOK_B - 45) / 8) * 0.12 : 1;
+  // —— الجزء ج: الفرق ——
+  const strike = prog(f, HOOK_C + 18, 10, EIO);
+  const pulse = f > HOOK_C + 45 ? 1 + Math.sin((f - HOOK_C - 45) / 4) * 0.03 : 1;
   return (
     <>
-      <Headline dark={dark} text="*Muse ولا *Claude Duet؟" size={92} top={300} at={6} stagger={6} />
-      <Rise at={150} style={abs(470)}>
-        <Text dark={dark} size={46} weight={700} color={t.sub}>منو يناسبكم أكثر؟</Text>
-      </Rise>
-      <div style={{position: 'absolute', top: 700, left: 0, right: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 70, direction: 'rtl'}}>
-        <Rise at={12} scale={0.4} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20}}>
-          <div style={{transform: `translateY(${bob(0)}px) rotate(-4deg)`}}><MuseTile size={250} /></div>
-          <Mono color={dark ? '#7FA8F0' : BLUE} size={24}>META</Mono>
-        </Rise>
-        <VsBadge at={30} dark={dark} />
-        <Rise at={20} scale={0.4} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20}}>
-          <div style={{transform: `translateY(${bob(2)}px) rotate(4deg)`}}><DuetIcon size={250} /></div>
-          <Mono color={ORANGE} size={24}>ANTHROPIC</Mono>
-        </Rise>
-      </div>
-      <div style={{position: 'absolute', top: 1110, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
-        <Mascot at={78} w={300} hello="Hi!" />
-      </div>
+      {/* ===== أ ===== */}
+      {f < HOOK_B + 8 ? (
+        <div style={{position: 'absolute', inset: 0, opacity: 1 - aOut, transform: `scale(${1 + aOut * 0.08})`, filter: `blur(${aOut * 14}px)`}}>
+          {/* النصفين */}
+          <div style={{position: 'absolute', top: 560, bottom: 260, right: 0, width: 540, background: 'rgba(10,71,168,0.20)', transform: `translateX(${(1 - aIn) * 540}px)`}} />
+          <div style={{position: 'absolute', top: 560, bottom: 260, left: 0, width: 540, background: 'rgba(217,119,87,0.16)', transform: `translateX(${(1 - aIn) * -540}px)`}} />
+          <div style={{position: 'absolute', top: 560, left: 538, width: 4, height: 1100 * aIn, background: 'rgba(255,255,255,0.5)'}} />
+          {/* Muse: محفوظات تترتب */}
+          <div style={{position: 'absolute', top: 600, right: 0, width: 540, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+            <div style={{display: 'flex', alignItems: 'center', gap: 14, direction: 'ltr', transform: `scale(${aIn})`}}>
+              <MuseTile size={80} />
+              <div style={{fontFamily: 'Arial', fontWeight: 900, fontSize: 44, color: '#9DBBF5'}}>Muse</div>
+            </div>
+            <div style={{position: 'relative', width: 420, height: 520, marginTop: 30}}>
+              <div style={{position: 'absolute', left: 60, top: 300, width: 300, height: 190, borderRadius: 28, background: '#2A2628', border: `4px solid ${BLUE}`, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: 18, boxSizing: 'border-box', transform: `scale(${1 + (f > 38 && f < 48 ? 0.06 : 0)})`}}>
+                <Text dark size={36} weight={900}>رحلة ✈️</Text>
+              </div>
+              {tiles.map((c, k) => {
+                const kk = interpolate(sort, [k * 0.12, 0.6 + k * 0.12], [0, 1], {...clamp, easing: EIO});
+                const sx = [10, 280, 40, 300][k], sy = [0, 20, 150, 170][k];
+                const tx = 92 + k * 60, ty = 318;
+                return (
+                  <div key={k} style={{position: 'absolute', left: sx + (tx - sx) * kk, top: sy + (ty - sy) * kk, width: 100 - 30 * kk, height: 130 - 40 * kk, borderRadius: 14, background: c, border: '3px solid #fff', transform: `rotate(${(k % 2 ? 12 : -10) * (1 - kk)}deg)`, opacity: prog(f, 2 + k * 2, 8), boxShadow: '0 10px 22px rgba(0,0,0,0.3)'}} />
+                );
+              })}
+              <div style={{position: 'absolute', left: 120, top: 220, transform: `scale(${prog(f, 42, 10)})`, padding: '8px 24px', borderRadius: 30, background: '#3BA55C'}}>
+                <Text dark size={30} weight={900}>✓ ترتّبت</Text>
+              </div>
+            </div>
+          </div>
+          {/* Duet: إشعار 7 الصبح */}
+          <div style={{position: 'absolute', top: 600, left: 0, width: 540, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+            <div style={{display: 'flex', alignItems: 'center', gap: 14, direction: 'ltr', transform: `scale(${aIn})`}}>
+              <DuetIcon size={80} />
+              <div style={{fontFamily: 'Arial', fontWeight: 900, fontSize: 44, color: ORANGE}}>Duet</div>
+            </div>
+            <div style={{position: 'relative', width: 440, height: 520, marginTop: 30, borderRadius: 50, background: '#0E0E0F', border: '6px solid #333', overflow: 'hidden'}}>
+              <div style={{position: 'absolute', top: 36, left: 0, right: 0, textAlign: 'center', fontFamily: 'Arial', fontWeight: 700, fontSize: 96, color: '#fff', direction: 'ltr', letterSpacing: -2}}>7:00</div>
+              <div style={{position: 'absolute', top: 200, left: 20, right: 20, borderRadius: 26, background: 'rgba(250,247,242,0.96)', padding: '16px 18px', transform: `translateY(${(1 - notif) * -260 + shake}px)`, opacity: notif}}>
+                <div style={{display: 'flex', alignItems: 'center', gap: 12, direction: 'ltr'}}>
+                  <Img src={staticFile('duet/appmark.png')} style={{width: 54, height: 54, borderRadius: 14}} />
+                  <div style={{fontFamily: 'Arial', fontWeight: 900, fontSize: 24, color: '#1C1B1D'}}>Claude Duet</div>
+                </div>
+                <Text dark={false} size={30} weight={800}>صباح الخير ☕</Text>
+                <div style={{opacity: prog(f, 32, 8)}}>
+                  <Text dark={false} size={26} weight={700} color="#8A817A">٣ أشياء مهمة اليوم</Text>
+                </div>
+              </div>
+            </div>
+          </div>
+          {/* النص الكبير */}
+          <BigLine at={3} top={250} size={92}>وكيل يفهم <Hi c="#9DBBF5">حياتك؟</Hi></BigLine>
+          <BigLine at={30} top={390} size={92}>ولا يرتّب <Hi c={RD}>يومك؟</Hi></BigLine>
+        </div>
+      ) : null}
+
+      {/* ===== ب ===== */}
+      {f >= HOOK_B - 4 && f < HOOK_C + 8 ? (
+        <div style={{position: 'absolute', inset: 0, opacity: 1 - bOut, filter: `blur(${bOut * 14}px)`, transform: `scale(${1 - bOut * 0.1})`}}>
+          <BigLine at={HOOK_B + 2} top={330} size={104}><span style={{color: '#9DBBF5'}}>Muse</span> ولا</BigLine>
+          <BigLine at={HOOK_B + 10} top={480} size={104}><Hi c={RD}>Claude&nbsp;Duet؟</Hi></BigLine>
+          <div style={{position: 'absolute', top: 800, left: 0, right: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 60, direction: 'rtl'}}>
+            <div style={{transform: `translateX(${(1 - mIn) * 600 - clash}px) rotate(${-6 + Math.sin(f / 9) * 4}deg) scale(${mIn * swap})`, opacity: mIn}}>
+              <MuseTile size={300} />
+            </div>
+            <VsBadge at={HOOK_B + 14} dark />
+            <div style={{transform: `translateX(${(1 - dIn) * -600 + clash}px) rotate(${6 + Math.sin(f / 9 + 1) * 4}deg) scale(${dIn * swap})`, opacity: dIn}}>
+              <DuetIcon size={300} />
+            </div>
+          </div>
+          <div style={{position: 'absolute', top: 1200, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 260, direction: 'rtl', opacity: prog(f, HOOK_B + 24, 10)}}>
+            <Mono color="#9DBBF5" size={30}>META</Mono>
+            <Mono color={ORANGE} size={30}>ANTHROPIC</Mono>
+          </div>
+        </div>
+      ) : null}
+
+      {/* ===== ج ===== */}
+      {f >= HOOK_C - 4 ? (
+        <>
+          <BigLine at={HOOK_C + 2} top={560} size={92}>
+            الفرق مو منو{' '}
+            <span style={{position: 'relative', display: 'inline-block', color: 'rgba(246,240,234,0.55)'}}>
+              أذكى…
+              <span style={{position: 'absolute', left: -6, top: '52%', height: 10, width: `${strike * 104}%`, background: RD, borderRadius: 5, right: 'auto'}} />
+            </span>
+          </BigLine>
+          <div style={{position: 'absolute', inset: 0, transform: `scale(${pulse})`}}>
+            <BigLine at={HOOK_C + 30} top={780} size={120}>الفرق منو <Hi c={RD}>يناسبك</Hi></BigLine>
+          </div>
+          <div style={{position: 'absolute', top: 1090, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 40, direction: 'rtl', opacity: prog(f, HOOK_C + 40, 10)}}>
+            <div style={{transform: `translateY(${Math.sin(f / 6) * 10}px)`}}><MuseTile size={120} /></div>
+            <div style={{transform: `translateY(${Math.sin(f / 6 + 2) * 10}px)`}}><DuetIcon size={120} /></div>
+          </div>
+        </>
+      ) : null}
     </>
   );
 };
@@ -113,10 +230,10 @@ const Hook: React.FC<S> = ({dark}) => {
 const Brain: React.FC<S> = ({dark}) => (
   <Compare
     dark={dark}
-    title="أول شي: *منو وراه؟"
-    h={700}
-    muse={{who: 'muse', at: 40, lines: ['من شركة Meta', 'ذكاء Muse Spark', 'نزل سبتمبر ٢٠٢٦'], gap: 12}}
-    duet={{who: 'duet', at: 110, lines: ['من شركة Anthropic', 'ذكاء Claude Opus 5.5', 'نزل أكتوبر ٢٠٢٦'], gap: 14}}
+    title="*منو وراه؟"
+    h={420}
+    muse={{who: 'muse', at: 2, lines: ['من شركة Meta'], gap: 12}}
+    duet={{who: 'duet', at: 70, lines: ['من شركة Anthropic', 'مبني على Claude Opus 5.5'], gap: 12}}
   />
 );
 
@@ -314,13 +431,13 @@ const End: React.FC<S> = ({dark}) => {
 };
 
 // ===== الخط الزمني =====
-const VO_SEC = [6.38, 8.18, 8.93, 8.50, 12.89, 9.79, 12.31, 7.25, 8.18, 2.45];
+const VO_SEC = [0, 4.51, 8.93, 8.50, 12.89, 9.79, 12.31, 7.25, 8.18, 2.45];
 const VO_AT = 2; // الصوت يبدأ على طول مع المشهد
 const HAS_VO = true;
 const OV = 8;
 type Sc = {C: React.FC<S>; dark: boolean; label: string; vo: number; sec?: number};
 const SCENES: Sc[] = [
-  {C: Hook, dark: true, label: 'مقارنة', vo: 0},
+  {C: Hook, dark: true, label: 'مقارنة', vo: 0, sec: HOOK_FRAMES / 30},
   {C: Brain, dark: false, label: 'منو وراه؟', vo: 1},
   {C: Where, dark: true, label: 'وين تلقونه؟', vo: 2},
   {C: Who, dark: false, label: 'منو يبدأ؟', vo: 3},
@@ -358,7 +475,7 @@ const Shell: React.FC<{frames: number; first: boolean; last: boolean; children: 
 };
 
 const POPS: [number, number][] = [
-  [0, 12], [0, 20], [0, 30], [0, 78], [1, 40], [1, 110], [2, 10], [2, 155], [3, 60], [3, 118], [4, 18], [4, 236], [5, 48], [5, 98], [5, 202],
+  [0, 12], [0, 30], [0, 42], [0, 62], [0, 74], [0, 138], [0, 150], [1, 4], [1, 72], [2, 10], [2, 155], [3, 60], [3, 118], [4, 18], [4, 236], [5, 48], [5, 98], [5, 202],
   [6, 45], [6, 200], [7, 72], [7, 150], [8, 60], [8, 160],
 ];
 
@@ -382,10 +499,25 @@ export const MuseVsDuet: React.FC = () => {
           </Sequence>
         );
       })}
+      {/* صوت الهوك: «ميوز ولا كلود ديو-ات؟» عند ثانيتين، و«بس منو يناسبكم أكثر؟» عند 4 ثواني */}
+      <Sequence from={HOOK_B - 2} durationInFrames={80}>
+        <Audio src={staticFile('vs/jenan/hookA.mp3')} />
+      </Sequence>
+      <Sequence from={HOOK_C + 2} durationInFrames={56}>
+        <Audio src={staticFile('vs/jenan/hookB.mp3')} />
+      </Sequence>
+      <Sequence from={0} durationInFrames={30}>
+        <Audio src={staticFile('sfx/whoosh.wav')} volume={0.3} />
+      </Sequence>
+      {[HOOK_B, HOOK_C].map((x) => (
+        <Sequence key={`hw${x}`} from={x - 4} durationInFrames={30}>
+          <Audio src={staticFile('sfx/swoosh-up.wav')} volume={0.25} />
+        </Sequence>
+      ))}
       {tl.map((s, i) =>
-        !HAS_VO ? null : (
+        !HAS_VO || i === 0 ? null : (
           <Sequence key={`v${i}`} from={s.start + VO_AT} durationInFrames={Math.ceil(VO_SEC[s.vo] * FPS) + 6}>
-            <Audio src={staticFile(`vs/jenan/vo${String(s.vo).padStart(2, '0')}.mp3`)} />
+            <Audio src={staticFile(s.vo === 1 ? 'vs/jenan/vo01s.mp3' : `vs/jenan/vo${String(s.vo).padStart(2, '0')}.mp3`)} />
           </Sequence>
         ),
       )}
