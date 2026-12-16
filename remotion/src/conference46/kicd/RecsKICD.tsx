@@ -54,7 +54,7 @@ const Sfx: React.FC<{at: number; src: string; v: number; dur?: number}> = ({at, 
 );
 
 // ===== الخلفية: بيج فاتح بزخرفة ذهبية خفيفة وجزيئات تطفو، وتحت موجتين كحلي وأزرق بخط ذهبي =====
-const K = {bg1: '#FCF8F0', bg2: '#EDE1C8', navy: '#0E2A66', blue: '#2C64A3', gold: '#B8862F', sky: '#7FB5E6'};
+export const K = {bg1: '#FCF8F0', bg2: '#EDE1C8', navy: '#0E2A66', blue: '#2C64A3', gold: '#B8862F', sky: '#7FB5E6'};
 const DOTS = new Array(70).fill(0).map((_, i) => ({
   x: random(`x${i}`) * 1080, y: random(`y${i}`) * 1920, r: 1.5 + random(`r${i}`) * 3, o: 0.15 + random(`o${i}`) * 0.35, ph: random(`p${i}`) * 6.3,
 }));
@@ -64,7 +64,7 @@ const wave = (f: number, base: number, amp: number, len: number, speed: number, 
   return d + ' L1080 1920 Z';
 };
 
-const Sky: React.FC = () => {
+export const Sky: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{background: `radial-gradient(110% 70% at 50% 28%, ${K.bg1} 0%, #F6EEDD 55%, ${K.bg2} 100%)`}}>
