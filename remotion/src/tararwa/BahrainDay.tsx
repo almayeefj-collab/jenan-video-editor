@@ -1,6 +1,6 @@
 // تهنئة شركة الطراروة الدولية لمملكة البحرين بالعيد الوطني — ريل عمودي
 // الثيم (حسب مرجع العميل): سماء بيج دافية، علم البحرين يرفرف فوق يسار، «البحرين» بخط الرقعة بالأحمر،
-// تحت: معالم البحرين (مركز التجارة العالمي، القلعة، المسجد) على البحر مع سفينة شراعية، والنهاية تعتيم مع الشعار
+// تحت: صورة معالم البحرين (مولّدة بـ Higgsfield: مركز التجارة العالمي، القلعة، مسجد الفاتح، سفينة)، والنهاية تعتيم مع الشعار
 import React from 'react';
 import {loadFont} from '@remotion/fonts';
 import {AbsoluteFill, Audio, Easing, Img, interpolate, random, staticFile, useCurrentFrame} from 'remotion';
@@ -18,7 +18,6 @@ loadFont({family: RUQAA, url: staticFile('fonts/ArefRuqaa-Bold.woff2'), weight: 
 const RED = '#C8102E';
 const DEEP = '#8E0C22';
 const INK = '#4A2C20';
-const SAND = '#E7CFAE';
 const LOGO = 'brand/tararwa-logo.png';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -29,19 +28,21 @@ const rise = (f: number, a: number, d = 20, dist = 40): React.CSSProperties => {
   return {opacity: k, transform: `translateY(${(1 - k) * dist}px)`, filter: `blur(${(1 - k) * 8}px)`};
 };
 
-// ===== السماء =====
-const CLOUDS = new Array(9).fill(0).map((_, i) => ({
-  x: random(`cx${i}`) * 1400 - 160, y: 260 + random(`cy${i}`) * 900, w: 360 + random(`cw${i}`) * 420, h: 90 + random(`ch${i}`) * 70, s: 0.15 + random(`cs${i}`) * 0.25,
+// ===== الخلفية: صورة معالم البحرين (مولّدة بـ Higgsfield) + غيوم خفيفة تمشي =====
+const CLOUDS = new Array(6).fill(0).map((_, i) => ({
+  x: random(`cx${i}`) * 1400 - 160, y: 200 + random(`cy${i}`) * 700, w: 380 + random(`cw${i}`) * 420, h: 80 + random(`ch${i}`) * 60, s: 0.2 + random(`cs${i}`) * 0.3,
 }));
-const Sky: React.FC = () => {
+const Background: React.FC = () => {
   const f = useCurrentFrame();
+  const z = interpolate(f, [0, totalFrames()], [1.0, 1.06]);
   return (
-    <AbsoluteFill style={{background: 'linear-gradient(180deg, #EEE6DC 0%, #F5EEE4 35%, #F7E9D6 62%, #F2D6B4 74%, #E9C9A2 80%)'}}>
+    <AbsoluteFill style={{background: '#EFE3D2'}}>
+      <Img src={staticFile('bahrain/skyline.png')} style={{position: 'absolute', left: -28, top: 0, width: 1136, height: 2020, transform: `scale(${z})`, transformOrigin: '50% 62%'}} />
       {CLOUDS.map((c, i) => (
-        <div key={i} style={{position: 'absolute', left: c.x + f * c.s, top: c.y, width: c.w, height: c.h, borderRadius: '50%', background: 'rgba(255,255,255,.55)', filter: 'blur(28px)'}} />
+        <div key={i} style={{position: 'absolute', left: c.x + f * c.s, top: c.y, width: c.w, height: c.h, borderRadius: '50%', background: 'rgba(255,250,242,.35)', filter: 'blur(30px)'}} />
       ))}
-      {/* هالة الشمس عند الأفق */}
-      <div style={{position: 'absolute', left: 540 - 520, top: 1180 - 300, width: 1040, height: 600, borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(255,236,200,.9), rgba(255,236,200,0))'}} />
+      {/* لمعة خفيفة على الماي */}
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1560, height: 360, background: `linear-gradient(90deg, transparent ${((f * 0.6) % 160) - 40}%, rgba(255,240,215,.18) ${((f * 0.6) % 160) - 20}%, transparent ${(f * 0.6) % 160}%)`}} />
     </AbsoluteFill>
   );
 };
@@ -107,107 +108,6 @@ const Flag: React.FC = () => {
   );
 };
 
-// ===== المعالم =====
-const Skyline: React.FC<{f: number}> = ({f}) => {
-  const sail = (side: number) => {
-    const x = 455 + side * 70;
-    return `M${x} 1560 L${x} 1215 Q${x + side * 90} 1330 ${x + side * 105} 1560 Z`;
-  };
-  const turbine = (y: number) => (
-    <g key={y}>
-      <rect x={455} y={y - 6} width={140} height={12} fill="#D7C2A6" />
-      <circle cx={525} cy={y} r={30} fill="none" stroke="#9C8A74" strokeWidth={4} />
-      <g transform={`rotate(${f * 6} 525 ${y})`} stroke="#7a6a58" strokeWidth={4}>
-        <line x1={525} y1={y - 28} x2={525} y2={y + 28} /><line x1={500} y1={y + 14} x2={550} y2={y - 14} /><line x1={500} y1={y - 14} x2={550} y2={y + 14} />
-      </g>
-    </g>
-  );
-  return (
-    <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
-      <defs>
-        <linearGradient id="sandL" x1="0" x2="1"><stop offset="0" stopColor="#E9D3B2" /><stop offset="1" stopColor="#C9A77F" /></linearGradient>
-        <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stopColor="#B9C6CF" /><stop offset="0.5" stopColor="#E6EDF0" /><stop offset="1" stopColor="#9FB0BC" /></linearGradient>
-        <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#E7D8C6" /><stop offset="1" stopColor="#D9C3A6" /></linearGradient>
-      </defs>
-      {/* مباني بعيدة */}
-      {[[300, 1400, 40, 150], [610, 1380, 46, 180], [670, 1420, 34, 140], [880, 1430, 40, 130], [990, 1410, 46, 150], [250, 1440, 30, 120]].map(([x, y, w, h], i) => (
-        <rect key={i} x={x} y={y} width={w} height={h + 40} fill="url(#far)" opacity={0.85} />
-      ))}
-      {/* مركز البحرين التجاري العالمي */}
-      <path d={sail(-1)} fill="url(#glass)" />
-      <path d={sail(1)} fill="url(#glass)" />
-      <path d={`M455 1560 L455 1215`} stroke="#8B9BA6" strokeWidth={3} />
-      <path d={`M595 1560 L595 1215`} stroke="#8B9BA6" strokeWidth={3} />
-      {[1295, 1385, 1475].map(turbine)}
-      {/* المسجد */}
-      <g>
-        <rect x={720} y={1460} width={260} height={100} fill="url(#sandL)" />
-        <path d="M770 1460 Q850 1360 930 1460 Z" fill="#E8D5B8" />
-        <rect x={846} y={1378} width={8} height={26} fill="#C8A26B" />
-        {[740, 960].map((x) => (
-          <g key={x}>
-            <rect x={x - 12} y={1370} width={24} height={190} fill="url(#sandL)" />
-            <rect x={x - 18} y={1410} width={36} height={10} fill="#C9A77F" />
-            <path d={`M${x - 12} 1370 L${x} 1335 L${x + 12} 1370 Z`} fill="#C9A77F" />
-          </g>
-        ))}
-        {[760, 800, 900, 940].map((x) => (<path key={x} d={`M${x} 1560 V1505 Q${x + 12} 1488 ${x + 24} 1505 V1560`} fill="#B48F63" />))}
-      </g>
-      {/* القلعة */}
-      <g>
-        <rect x={20} y={1430} width={290} height={130} fill="url(#sandL)" />
-        {new Array(12).fill(0).map((_, i) => (<rect key={i} x={22 + i * 24} y={1418} width={14} height={14} fill="#D9BE98" />))}
-        <rect x={60} y={1360} width={70} height={200} fill="#E2C9A6" />
-        {new Array(3).fill(0).map((_, i) => (<rect key={i} x={62 + i * 24} y={1348} width={14} height={14} fill="#D9BE98" />))}
-        <rect x={200} y={1380} width={90} height={180} rx={10} fill="#DCC29C" />
-        <rect x={150} y={1480} width={30} height={80} rx={14} fill="#8E6B48" />
-        <line x1={95} y1={1360} x2={95} y2={1290} stroke="#7a5b3d" strokeWidth={4} />
-        <path d={`M95 1292 L${135 + Math.sin(f / 5) * 4} ${1302 + Math.sin(f / 4) * 3} L95 1314 Z`} fill={RED} />
-      </g>
-      {/* الشاطئ */}
-      <rect x={0} y={1552} width={1080} height={14} fill="#CFAE84" />
-    </svg>
-  );
-};
-
-const Dhow: React.FC<{f: number}> = ({f}) => {
-  const x = 610 + f * 0.25;
-  const y = 1690 + Math.sin(f / 11) * 5;
-  const r = Math.sin(f / 13) * 2;
-  return (
-    <g transform={`translate(${x} ${y}) rotate(${r})`}>
-      <path d="M-120 0 Q-60 40 90 30 L140 -14 L-140 -20 Z" fill="#7A3E1E" />
-      <path d="M-130 -18 L140 -14" stroke="#B5763F" strokeWidth={6} />
-      <line x1={0} y1={-20} x2={10} y2={-150} stroke="#5A3218" strokeWidth={6} />
-      <path d="M8 -146 Q80 -90 60 -24 L4 -24 Z" fill="#F3E8D6" opacity={0.95} />
-      <rect x={-90} y={-40} width={60} height={22} fill="#8E4F28" />
-    </g>
-  );
-};
-
-const Water: React.FC = () => {
-  const f = useCurrentFrame();
-  return (
-    <>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 1566, bottom: 0, background: 'linear-gradient(180deg, #E8CDA9 0%, #D9B892 30%, #B9A38C 70%, #9E8E80 100%)'}} />
-      {/* انعكاس المعالم */}
-      <div style={{position: 'absolute', left: 0, top: 1566, width: 1080, height: 354, overflow: 'hidden', opacity: 0.38, filter: 'blur(3px)'}}>
-        <div style={{position: 'absolute', left: 0, top: -1566, width: 1080, height: 1920, transform: 'scaleY(-1)', transformOrigin: '50% 1566px'}}>
-          <Skyline f={f} />
-        </div>
-      </div>
-      <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
-        {new Array(16).fill(0).map((_, i) => {
-          const y = 1590 + i * 20;
-          const off = ((f * (1 + i * 0.1)) % 200) - 100;
-          return <path key={i} d={`M${-100 + off} ${y} Q${200 + off} ${y - 5} ${500 + off} ${y} T${1100 + off} ${y} T${1700 + off} ${y}`} stroke="rgba(255,248,235,.35)" strokeWidth={2} fill="none" />;
-        })}
-        <Dhow f={f} />
-      </svg>
-    </>
-  );
-};
-
 const END = 290;
 
 // ===== النصوص =====
@@ -217,10 +117,12 @@ const Titles: React.FC = () => {
   const wipe = pr(f, 18, 34);
   const shine = interpolate(f, [60, 110], [-30, 130], clamp);
   return (
-    <div style={{position: 'absolute', top: 440, left: 40, right: 40, textAlign: 'center', direction: 'rtl', opacity: out}}>
+    <div style={{position: 'absolute', top: 425, left: 40, right: 40, textAlign: 'center', direction: 'rtl', opacity: out}}>
       <div style={{fontFamily: RUQAA, fontSize: 70, color: RED, lineHeight: 1, ...rise(f, 12)}}>اليوم الوطني</div>
-      <div style={{position: 'relative', fontFamily: RUQAA, fontSize: 250, lineHeight: 1.15, clipPath: `inset(0 0 0 ${(1 - wipe) * 100}%)`}}>
-        <span style={{background: `linear-gradient(100deg, ${DEEP} 0%, ${RED} ${shine - 12}%, #F0A3A3 ${shine}%, ${RED} ${shine + 12}%, ${DEEP} 100%)`, WebkitBackgroundClip: 'text', color: 'transparent', padding: '0 20px 30px'}}>البحرين</span>
+      <div style={{position: 'relative', fontFamily: RUQAA, fontSize: 230, lineHeight: 1.12, clipPath: `inset(0 0 0 ${(1 - wipe) * 100}%)`}}>
+        <span style={{color: RED, padding: '0 20px 30px', textShadow: '0 6px 18px rgba(142,12,34,.18)'}}>البحرين</span>
+        {/* لمعة تمشي على الكلمة (قص عادي بدل background-clip عشان ما يطلع مربع أحمر بالرندر) */}
+        <span style={{position: 'absolute', left: 0, right: 0, top: 0, color: '#F08A98', padding: '0 20px 30px', clipPath: `inset(0 ${Math.max(0, 100 - shine - 5)}% 0 ${Math.max(0, shine - 5)}%)`, opacity: shine > -5 && shine < 105 ? 0.9 : 0}}>البحرين</span>
       </div>
       <div style={{fontFamily, fontSize: 26, fontWeight: 700, letterSpacing: 8, color: DEEP, marginTop: -26, direction: 'ltr', ...rise(f, 40)}}>BAHRAIN NATIONAL DAY · 16 DECEMBER</div>
       <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16, margin: '26px 0 22px', opacity: pr(f, 48, 16)}}>
@@ -259,16 +161,9 @@ const EndCard: React.FC = () => {
 export const BahrainDay: React.FC = () => {
   const f = useCurrentFrame();
   const total = totalFrames();
-  const scene = interpolate(f, [0, total], [1.0, 1.05]);
   return (
     <AbsoluteFill style={{background: '#F5EEE4', overflow: 'hidden'}}>
-      <AbsoluteFill style={{transform: `scale(${scene})`, transformOrigin: '50% 80%'}}>
-        <Sky />
-        <div style={{position: 'absolute', inset: 0, transform: `translateY(${(1 - pr(f, 0, 40, Easing.out(Easing.cubic))) * 120}px)`}}>
-          <Skyline f={f} />
-        </div>
-        <Water />
-      </AbsoluteFill>
+      <Background />
       <Flag />
       <Img src={staticFile(LOGO)} style={{position: 'absolute', right: 48, top: 56, width: 170, height: 170, borderRadius: '50%', boxShadow: '0 10px 30px rgba(110,60,30,.3)', ...rise(f, 8, 18, -30)}} />
       <Titles />
