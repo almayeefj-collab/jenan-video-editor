@@ -9,6 +9,7 @@ import {Teacher4} from './teacher4/Teacher4';
 import {FPS as C46_FPS, HEIGHT as C46_H, totalFrames as c46Frames, WIDTH as C46_W} from './conference46/config';
 import {Recommendations46} from './conference46/Recommendations';
 import {FPS as C46B_FPS, HEIGHT as C46B_H, Recommendations46V2, totalFrames as c46bFrames, WIDTH as C46B_W} from './conference46/v2/Recommendations2';
+import {BahrainDay, FPS as BH_FPS, HEIGHT as BH_H, totalFrames as bhFrames, WIDTH as BH_W} from './tararwa/BahrainDay';
 import {RecsPost, RP_H, RP_W} from './conference46/kicd/Posts';
 import {COVER_H as KRC_H, COVER_W as KRC_W, RecsCover} from './conference46/kicd/Cover';
 import {FPS as KR_FPS, HEIGHT as KR_H, RecommendationsKICD, totalFrames as krFrames, WIDTH as KR_W} from './conference46/kicd/RecsKICD';
@@ -39,6 +40,8 @@ export const RemotionRoot: React.FC = () => {
       <Still id="PanelBadge" component={Badge} width={PN_W} height={PN_H} defaultProps={{part: 1, parts: 16}} />
       {/* عضوية الطراروة — فيديو مصوّر + موشن جرافيك */}
       <Composition id="TararwaMembership" component={Membership} durationInFrames={tmFrames()} fps={TM_FPS} width={TM_W} height={TM_H} />
+      {/* تهنئة الطراروة بالعيد الوطني البحريني */}
+      <Composition id="BahrainNationalDay" component={BahrainDay} durationInFrames={bhFrames()} fps={BH_FPS} width={BH_W} height={BH_H} />
       {/* فريق العلاقات العامة — فاطمة الهاشمية، نسخة رسمية */}
       <Composition id="PRTeam" component={PRTeam} durationInFrames={prFrames()} fps={PR_FPS} width={PR_W} height={PR_H} />
       {/* ريل مستقبل التعليم بكلمة — جمعية المعلمين الكويتية */}
