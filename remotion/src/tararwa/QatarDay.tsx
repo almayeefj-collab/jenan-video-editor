@@ -1,6 +1,6 @@
 // تهنئة شركة الطراروة الدولية لدولة قطر باليوم الوطني (18 ديسمبر) — ريل عمودي + بوست ثابت
 // الثيم (حسب مرجع العميل): خلفية بيضاء، خط عربي بالعنابي «عاد عيدك كل عام»، QATAR NATIONAL DAY بسيريف،
-// وتحت صورة أبيض وأسود (مولّدة بـ Higgsfield) لرجل بالغترة والبشت يطالع أفق الدوحة — بدون أي شخصية حقيقية
+// وتحت الصورة الرسمية لسمو الأمير (من العميل) أبيض وأسود على خلفية بيضاء
 import React from 'react';
 import {loadFont} from '@remotion/fonts';
 import {AbsoluteFill, Audio, Easing, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
@@ -28,18 +28,16 @@ const rise = (f: number, a: number, d = 22, dist = 30): React.CSSProperties => {
 };
 
 const Card: React.FC<{f: number; still?: boolean}> = ({f, still}) => {
-  const z = still ? 1 : interpolate(f, [0, totalFrames()], [1.08, 1.0]);
+  const z = still ? 1 : interpolate(f, [0, totalFrames()], [1.05, 1.0]);
   const line = pr(f, 50, 24);
   const out = still ? 1 : 1 - pr(f, END, 15);
   return (
     <AbsoluteFill style={{background: '#FFFFFF', direction: 'rtl'}}>
-      <Img src={staticFile('qatar/bg.png')} style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, objectFit: 'cover', transform: `scale(${z})`, transformOrigin: '50% 75%', opacity: still ? 1 : pr(f, 0, 30)}} />
-      {/* تبييض أعلى الصورة عشان النص يكون واضح */}
-      <AbsoluteFill style={{background: 'linear-gradient(180deg, #fff 0%, rgba(255,255,255,.92) 30%, rgba(255,255,255,0) 42%)'}} />
-      <div style={{position: 'absolute', top: 70, width: '100%', display: 'flex', justifyContent: 'center', ...rise(f, 6)}}>
-        <Img src={staticFile(LOGO)} style={{width: 150, height: 150, objectFit: 'contain'}} />
+      <Img src={staticFile('qatar/emir.png')} style={{position: 'absolute', left: 0, top: 575, width: 1080, height: 1485, transform: `scale(${z})`, transformOrigin: '50% 20%', opacity: still ? 1 : pr(f, 0, 30)}} />
+      <div style={{position: 'absolute', top: 50, width: '100%', display: 'flex', justifyContent: 'center', ...rise(f, 6)}}>
+        <Img src={staticFile(LOGO)} style={{width: 125, height: 125, objectFit: 'contain'}} />
       </div>
-      <div style={{position: 'absolute', top: 245, width: '100%', textAlign: 'center', opacity: out}}>
+      <div style={{position: 'absolute', top: 195, width: '100%', textAlign: 'center', opacity: out}}>
         <div style={{fontFamily: RUQAA, fontSize: 128, color: MAROON, lineHeight: 1.25, ...rise(f, 16, 26, 40)}}>عاد عيدك كل عام</div>
         <div style={{fontFamily: numberFamily, fontSize: 58, color: MAROON, letterSpacing: 4, direction: 'ltr', marginTop: 6, ...rise(f, 34)}}>QATAR NATIONAL DAY</div>
         <div style={{display: 'flex', direction: 'ltr', alignItems: 'center', justifyContent: 'center', gap: 26, marginTop: 10, ...rise(f, 44)}}>
@@ -47,7 +45,7 @@ const Card: React.FC<{f: number; still?: boolean}> = ({f, still}) => {
           <div style={{fontFamily: numberFamily, fontSize: 36, color: MAROON, letterSpacing: 2}}>December 18th</div>
           <div style={{width: 160 * line, height: 3, background: MAROON}} />
         </div>
-        <div style={{fontFamily, fontWeight: 600, fontSize: 31, color: '#3A2A2E', lineHeight: 1.6, marginTop: 30, ...rise(f, 62)}}>
+        <div style={{fontFamily, fontWeight: 600, fontSize: 31, color: '#3A2A2E', lineHeight: 1.6, marginTop: 22, ...rise(f, 62)}}>
           شركة الطراروة الدولية تهنئ دولة قطر الشقيقة
           <br />
           أميراً وحكومةً وشعباً بمناسبة اليوم الوطني المجيد
