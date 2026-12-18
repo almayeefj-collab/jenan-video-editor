@@ -34,7 +34,7 @@ const Card: React.FC<{f: number; still?: boolean}> = ({f, still}) => {
   return (
     <AbsoluteFill style={{background: '#FFFFFF', direction: 'rtl'}}>
       <Img src={staticFile('qatar/emir.png')} style={{position: 'absolute', left: 0, top: 615, width: 1080, height: 1485, transform: `scale(${z})`, transformOrigin: '50% 20%', opacity: still ? 1 : pr(f, 0, 30)}} />
-      <div style={{position: 'absolute', top: 38, width: '100%', display: 'flex', justifyContent: 'center', ...rise(f, 6)}}>
+      <div style={{position: 'absolute', top: 38, width: '100%', display: 'flex', justifyContent: 'center', ...rise(f, 6), opacity: Math.min(pr(f, 6, 22), out)}}>
         <Img src={staticFile(LOGO)} style={{width: 190, height: 190, objectFit: 'contain'}} />
       </div>
       <div style={{position: 'absolute', top: 240, width: '100%', textAlign: 'center', opacity: out}}>
