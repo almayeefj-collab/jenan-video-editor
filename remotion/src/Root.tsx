@@ -9,6 +9,7 @@ import {Teacher4} from './teacher4/Teacher4';
 import {FPS as C46_FPS, HEIGHT as C46_H, totalFrames as c46Frames, WIDTH as C46_W} from './conference46/config';
 import {Recommendations46} from './conference46/Recommendations';
 import {FPS as C46B_FPS, HEIGHT as C46B_H, Recommendations46V2, totalFrames as c46bFrames, WIDTH as C46B_W} from './conference46/v2/Recommendations2';
+import {QatarDay, QatarDayPost, FPS as QA_FPS, totalFrames as qaFrames} from './tararwa/QatarDay';
 import {BahrainDay, FPS as BH_FPS, HEIGHT as BH_H, totalFrames as bhFrames, WIDTH as BH_W} from './tararwa/BahrainDay';
 import {RecsPost, RP_H, RP_W} from './conference46/kicd/Posts';
 import {COVER_H as KRC_H, COVER_W as KRC_W, RecsCover} from './conference46/kicd/Cover';
@@ -41,6 +42,8 @@ export const RemotionRoot: React.FC = () => {
       {/* عضوية الطراروة — فيديو مصوّر + موشن جرافيك */}
       <Composition id="TararwaMembership" component={Membership} durationInFrames={tmFrames()} fps={TM_FPS} width={TM_W} height={TM_H} />
       {/* تهنئة الطراروة بالعيد الوطني البحريني */}
+      <Composition id="QatarNationalDay" component={QatarDay} durationInFrames={qaFrames()} fps={QA_FPS} width={1080} height={1920} />
+      <Still id="QatarNationalDayPost" component={QatarDayPost} width={1080} height={1920} />
       <Composition id="BahrainNationalDay" component={BahrainDay} durationInFrames={bhFrames()} fps={BH_FPS} width={BH_W} height={BH_H} />
       {/* فريق العلاقات العامة — فاطمة الهاشمية، نسخة رسمية */}
       <Composition id="PRTeam" component={PRTeam} durationInFrames={prFrames()} fps={PR_FPS} width={PR_W} height={PR_H} />
