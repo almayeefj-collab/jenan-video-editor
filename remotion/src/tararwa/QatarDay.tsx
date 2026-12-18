@@ -33,11 +33,11 @@ const Card: React.FC<{f: number; still?: boolean}> = ({f, still}) => {
   const out = still ? 1 : 1 - pr(f, END, 15);
   return (
     <AbsoluteFill style={{background: '#FFFFFF', direction: 'rtl'}}>
-      <Img src={staticFile('qatar/emir.png')} style={{position: 'absolute', left: 0, top: 575, width: 1080, height: 1485, transform: `scale(${z})`, transformOrigin: '50% 20%', opacity: still ? 1 : pr(f, 0, 30)}} />
-      <div style={{position: 'absolute', top: 50, width: '100%', display: 'flex', justifyContent: 'center', ...rise(f, 6)}}>
-        <Img src={staticFile(LOGO)} style={{width: 125, height: 125, objectFit: 'contain'}} />
+      <Img src={staticFile('qatar/emir.png')} style={{position: 'absolute', left: 0, top: 615, width: 1080, height: 1485, transform: `scale(${z})`, transformOrigin: '50% 20%', opacity: still ? 1 : pr(f, 0, 30)}} />
+      <div style={{position: 'absolute', top: 38, width: '100%', display: 'flex', justifyContent: 'center', ...rise(f, 6)}}>
+        <Img src={staticFile(LOGO)} style={{width: 190, height: 190, objectFit: 'contain'}} />
       </div>
-      <div style={{position: 'absolute', top: 195, width: '100%', textAlign: 'center', opacity: out}}>
+      <div style={{position: 'absolute', top: 240, width: '100%', textAlign: 'center', opacity: out}}>
         <div style={{fontFamily: RUQAA, fontSize: 128, color: MAROON, lineHeight: 1.25, ...rise(f, 16, 26, 40)}}>عاد عيدك كل عام</div>
         <div style={{fontFamily: numberFamily, fontSize: 58, color: MAROON, letterSpacing: 4, direction: 'ltr', marginTop: 6, ...rise(f, 34)}}>QATAR NATIONAL DAY</div>
         <div style={{display: 'flex', direction: 'ltr', alignItems: 'center', justifyContent: 'center', gap: 26, marginTop: 10, ...rise(f, 44)}}>
